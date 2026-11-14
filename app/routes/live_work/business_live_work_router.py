@@ -64,9 +64,13 @@ async def available_workers(
     lat: float = Query(ge=-90, le=90),
     lng: float = Query(ge=-180, le=180),
     category: str | None = Query(default=None, max_length=64),
+    fresh_only: bool = Query(
+        default=True,
+        description="When false, include available workers whose last location is still inside the radius.",
+    ),
 ) -> LiveAvailableWorkers:
     return await live_work_service.available_workers(
-        user, category_slug=category, latitude=lat, longitude=lng
+        user, category_slug=category, latitude=lat, longitude=lng, fresh_only=fresh_only
     )
 
 

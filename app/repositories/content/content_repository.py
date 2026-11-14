@@ -17,8 +17,10 @@ from app.repositories.content.content_queries import (
     ADMIN_UPSERT_TERMS,
     GET_CONTENT_PAGE,
     INSERT_SUPPORT_TICKET,
+    ACTIVE_BUSINESS_NAMES,
     LIST_ACTIVE_ADMIN_USER_IDS,
     LIST_FAQS,
+    PRESENCE_COUNTS,
     USER_CAN_SEE_SHIFT,
 )
 
@@ -120,3 +122,12 @@ async def insert_support_ticket(
 
 async def list_active_admin_user_ids(conn: asyncpg.Connection) -> list[UUID]:
     return [r["user_id"] for r in await conn.fetch(LIST_ACTIVE_ADMIN_USER_IDS)]
+
+
+async def presence_counts(conn: asyncpg.Connection) -> asyncpg.Record:
+    return await conn.fetchrow(PRESENCE_COUNTS)
+
+
+async def active_business_names(conn: asyncpg.Connection) -> list[str]:
+    rows = await conn.fetch(ACTIVE_BUSINESS_NAMES)
+    return [row["business_name"] for row in rows]

@@ -85,3 +85,32 @@ LIST_ACTIVE_ADMIN_USER_IDS = """
 SELECT r.user_id FROM user_roles r JOIN users u ON u.id = r.user_id
 WHERE r.role = 'admin' AND r.status = 'active' AND u.is_active
 """
+
+PRESENCE_COUNTS = """
+SELECT
+    (
+        SELECT count(*)::int
+        FROM users u
+        JOIN user_roles r ON r.user_id = u.id
+        WHERE u.is_active AND r.role = 'business' AND r.status = 'active'
+    ) AS active_businesses,
+    (
+        SELECT count(*)::int
+        FROM users u
+        JOIN user_roles r ON r.user_id = u.id
+        WHERE u.is_active AND r.role = 'worker' AND r.status = 'active'
+    ) AS active_workers
+"""
+
+ACTIVE_BUSINESS_NAMES = """
+SELECT btrim(bp.business_name) AS business_name
+FROM users u
+JOIN user_roles r ON r.user_id = u.id
+JOIN business_profiles bp ON bp.user_id = u.id AND bp.is_primary
+WHERE u.is_active
+  AND r.role = 'business'
+  AND r.status = 'active'
+  AND btrim(bp.business_name) <> ''
+ORDER BY u.last_login_at DESC NULLS LAST, u.created_at DESC
+LIMIT 8
+"""

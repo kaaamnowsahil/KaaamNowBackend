@@ -17,6 +17,7 @@ from app.constants.content.content_route_strings import (
     OPENAPI_TAG_SUPPORT,
     PATH_EMERGENCY,
     PATH_FAQS,
+    PATH_PRESENCE,
     PATH_TERMS,
     PATH_TICKETS,
     SUPPORT_ROUTE_PREFIX,
@@ -27,6 +28,7 @@ from app.schemas.content.content_schemas import (
     ContentPage,
     EmergencyTicketCreate,
     FaqList,
+    MarketplacePresence,
     SupportTicketCreate,
     SupportTicketResponse,
 )
@@ -43,6 +45,15 @@ support_router = APIRouter(prefix=SUPPORT_ROUTE_PREFIX, tags=[OPENAPI_TAG_SUPPOR
 )
 async def terms(user: OptionalUser, audience: Audience | None = None) -> ContentPage:
     return await content_service.get_terms(content_service.resolve_audience(audience, user))
+
+
+@router.get(
+    PATH_PRESENCE,
+    response_model=MarketplacePresence,
+    summary=swagger_summary("Active businesses and workers", SWAGGER_ROLE_PUBLIC),
+)
+async def presence() -> MarketplacePresence:
+    return await content_service.marketplace_presence()
 
 
 @router.get(

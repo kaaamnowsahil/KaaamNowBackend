@@ -7356,7 +7356,7 @@ components:
           minLength: 3
           title: Email
           examples:
-          - admin@kaaamnow.com
+          - admin@kaaamnow.in
         password:
           type: string
           maxLength: 128

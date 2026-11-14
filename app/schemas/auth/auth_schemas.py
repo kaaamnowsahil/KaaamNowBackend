@@ -52,7 +52,7 @@ class PasswordLoginRequest(BaseModel):
 class AdminLoginRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    email: str = Field(min_length=3, max_length=254, examples=["admin@kaaamnow.com"])
+    email: str = Field(min_length=3, max_length=254, examples=["admin@kaaamnow.in"])
     password: str = Field(min_length=1, max_length=128)
 
 

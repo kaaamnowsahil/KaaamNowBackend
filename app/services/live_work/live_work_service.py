@@ -171,7 +171,12 @@ async def quote(user: AuthenticatedUser, body: LiveWorkQuoteRequest) -> LivePric
 
 
 async def available_workers(
-    user: AuthenticatedUser, *, category_slug: str | None, latitude: float, longitude: float
+    user: AuthenticatedUser,
+    *,
+    category_slug: str | None,
+    latitude: float,
+    longitude: float,
+    fresh_only: bool = True,
 ) -> LiveAvailableWorkers:
     now = utc_now()
     async with get_pool().acquire() as conn:
@@ -188,6 +193,7 @@ async def available_workers(
             category_id=category_id,
             business_user_id=user.user_id,
             now=now,
+            fresh_only=fresh_only,
         )
     return LiveAvailableWorkers(
         count=count,

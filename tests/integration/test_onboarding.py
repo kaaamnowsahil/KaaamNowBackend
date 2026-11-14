@@ -221,6 +221,11 @@ async def test_content_sections_and_audience(app_client: httpx.AsyncClient) -> N
     assert faqs["items"][0]["slug"] == "how-do-i-pay-for-a-shift"
     assert len(faqs["support_emails"]) == 2
 
+    presence = (await app_client.get(f"{API}/content/presence")).json()
+    assert presence["active_businesses"] >= 0
+    assert presence["active_workers"] >= 0
+    assert isinstance(presence["businesses"], list)
+
 
 async def test_payout_account_edit(app_client: httpx.AsyncClient) -> None:
     phone = next_phone()

@@ -37,6 +37,12 @@ class FaqItem(BaseModel):
     answer: str
 
 
+class MarketplacePresence(BaseModel):
+    active_businesses: int
+    active_workers: int
+    businesses: list[str]
+
+
 class FaqList(BaseModel):
     items: list[FaqItem]
     support_email: str = Field(description="Comma-separated; prefer support_emails.")

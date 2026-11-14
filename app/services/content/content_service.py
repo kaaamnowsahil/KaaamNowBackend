@@ -23,6 +23,7 @@ from app.schemas.content.content_schemas import (
     EmergencyTicketCreate,
     FaqItem,
     FaqList,
+    MarketplacePresence,
     SupportTicketCreate,
     SupportTicketResponse,
 )
@@ -66,6 +67,19 @@ async def get_terms(audience: str) -> ContentPage:
         raise not_found("content_not_found", MSG_CONTENT_NOT_FOUND)
     data = dict(row)
     return ContentPage(**data, sections=split_sections(data["body_markdown"]))
+
+
+async def marketplace_presence() -> MarketplacePresence:
+    async with get_pool().acquire() as conn:
+        counts = await content_repository.presence_counts(conn)
+        businesses = await content_repository.active_business_names(conn)
+    if counts is None:
+        return MarketplacePresence(active_businesses=0, active_workers=0, businesses=[])
+    return MarketplacePresence(
+        active_businesses=counts["active_businesses"],
+        active_workers=counts["active_workers"],
+        businesses=businesses,
+    )
 
 
 async def list_faqs(audience: str, search: str | None) -> FaqList:

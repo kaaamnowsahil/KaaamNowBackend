@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 from collections import defaultdict
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from uuid import UUID
 
@@ -237,16 +237,22 @@ async def _available_workers_query(
     category_id: UUID | None,
     business_user_id: UUID,
     now: datetime,
+    fresh_only: bool = True,
 ) -> AvailableWorkersQuery:
     settings = load_settings()
     radius = (await catalog_service.search_radii(conn)).live_max_km
     lat_delta, lng_delta = bounding_box_deltas(latitude, radius)
+    fresh_since = (
+        now - timedelta(seconds=settings.location_freshness_seconds)
+        if fresh_only
+        else datetime(2000, 1, 1, tzinfo=timezone.utc)
+    )
     return AvailableWorkersQuery(
         latitude=latitude,
         longitude=longitude,
         radius_km=radius,
         require_verified=settings.require_verified_workers,
-        fresh_since=now - timedelta(seconds=settings.location_freshness_seconds),
+        fresh_since=fresh_since,
         lat_delta=lat_delta,
         lng_delta=lng_delta,
         category_id=category_id,
@@ -288,6 +294,7 @@ async def available_worker_map(
     category_id: UUID | None,
     business_user_id: UUID,
     now: datetime,
+    fresh_only: bool = True,
 ) -> tuple[int, float, list[tuple[float, float]]]:
     query = await _available_workers_query(
         conn,
@@ -296,6 +303,7 @@ async def available_worker_map(
         category_id=category_id,
         business_user_id=business_user_id,
         now=now,
+        fresh_only=fresh_only,
     )
     count = await live_work_repository.count_available_workers(conn, query)
     rows = await live_work_repository.list_available_worker_points(conn, query, MAP_POINT_LIMIT)

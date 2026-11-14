@@ -13,6 +13,7 @@ OPENAPI_TAG_SUPPORT: Final[str] = "support"
 
 PATH_TERMS: Final[str] = "/terms"
 PATH_FAQS: Final[str] = "/faqs"
+PATH_PRESENCE: Final[str] = "/presence"
 PATH_TICKETS: Final[str] = "/tickets"
 PATH_EMERGENCY: Final[str] = "/emergency"
 TOPIC_EMERGENCY: Final[str] = "emergency"
