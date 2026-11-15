@@ -11,7 +11,7 @@ from app.constants.application.application_constants import LOG_DATABASE_BOOTSTR
 from app.db.advisory_locks import BOOTSTRAP_ADVISORY_LOCK_KEY, SWEEP_ADVISORY_LOCK_KEY
 from app.db.schema_apply_order import SCHEMA_SQL_RELATIVE_PATHS
 from app.observability.logging import get_logger, log_extra
-from app.paths import SEED_SQL, SQL_DIR
+from app.paths import CATEGORY_TRANSLATIONS_SQL, SEED_SQL, SQL_DIR
 
 log = get_logger(__name__)
 
@@ -40,7 +40,8 @@ def _sql_files() -> list[Path]:
     for path in files:
         if not path.is_file():
             raise FileNotFoundError(f"schema SQL missing: {path}")
-    return files + ([SEED_SQL] if SEED_SQL.is_file() else [])
+    seeds = [path for path in (SEED_SQL, CATEGORY_TRANSLATIONS_SQL) if path.is_file()]
+    return files + seeds
 
 
 def sql_fingerprint(files: list[Path]) -> str:

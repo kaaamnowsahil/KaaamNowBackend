@@ -14,6 +14,7 @@ SCHEMA_SQL_RELATIVE_PATHS: Final[tuple[str, ...]] = (
     # Reference catalogs
     "tables/languages.sql",
     "tables/work_categories.sql",
+    "tables/work_category_translations.sql",
     "tables/business_types.sql",
     "tables/shift_filter_options.sql",
     "tables/platform_fee_policies.sql",
@@ -76,6 +77,7 @@ SCHEMA_SQL_RELATIVE_PATHS: Final[tuple[str, ...]] = (
     "tables/admin_overrides.sql",
     # Foreign keys (parent__child naming)
     "relations/languages__users.sql",
+    "relations/work_categories__translations.sql",
     "relations/users__auth.sql",
     "relations/users__account_deletion.sql",
     "relations/users__business_profiles.sql",

@@ -93,6 +93,16 @@ INSERT INTO work_categories (slug, name, icon, sort_order) VALUES
     ('it-technician',           'Computer / IT Technician',        'laptop',          72),
     ('tutor',                   'Tutor / Home Tutor',              'book-open',       73),
     ('waste-collection',        'Waste Collection Worker',         'trash-2',         74),
+    ('bartender',               'Bartender',                       'wine',            75),
+    ('bike-driver',             'Bike Driver',                     'bike',            76),
+    ('sweeper',                 'Sweeper',                         'brush',           77),
+    ('parking-attendant',       'Parking Attendant',               'square-parking',  78),
+    ('lift-operator',           'Lift Operator',                   'arrow-up-down',   79),
+    ('room-service',            'Room Service',                    'concierge-bell',  80),
+    ('floor-cleaner',           'Floor Cleaner',                   'sparkles',        81),
+    ('banquet-helper',          'Banquet Helper',                  'utensils',        82),
+    ('counter-staff',           'Counter Staff',                   'store',           83),
+    ('helper',                  'Helper',                          'hand-helping',    84),
     ('other',            'Other',                    'more-horizontal', 99)
 ON CONFLICT (slug) DO NOTHING;
 

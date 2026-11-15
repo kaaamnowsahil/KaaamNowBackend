@@ -150,3 +150,38 @@ async def test_lookup_crud_drives_signup(
     missing = await app_client.get(f"{base}/{uuid4()}", headers=admin.headers)
     assert missing.status_code == 404
     assert missing.json()["code"] == f"{prefix}_not_found"
+
+
+async def test_work_category_names_follow_language(
+    app_client: httpx.AsyncClient, db: asyncpg.Connection
+) -> None:
+    admin = await _admin(app_client, db)
+    base = f"{API}/work-categories"
+    slug = f"named-{uuid4().hex[:6]}"
+    created = await app_client.post(
+        base,
+        headers=admin.headers,
+        json={
+            "slug": slug,
+            "name": "Bike Driver",
+            "names": {"hi": "बाइक ड्राइवर", "ta": "பைக் ஓட்டுநர்"},
+        },
+    )
+    assert created.status_code == 201, created.text
+    assert created.json()["names"]["hi"] == "बाइक ड्राइवर"
+
+    hindi = await app_client.get(base, params={"lang": "hi", "q": slug})
+    match = next(item for item in hindi.json() if item["slug"] == slug)
+    assert match["name"] == "बाइक ड्राइवर"
+    assert match["names"]["ta"] == "பைக் ஓட்டுநர்"
+
+    english = await app_client.get(base, params={"q": slug})
+    assert next(item for item in english.json() if item["slug"] == slug)["name"] == "Bike Driver"
+
+    unknown = await app_client.patch(
+        f"{base}/{created.json()['id']}",
+        headers=admin.headers,
+        json={"names": {"xx": "no"}},
+    )
+    assert unknown.status_code == 400
+    assert unknown.json()["code"] == "lookup_unknown_language"

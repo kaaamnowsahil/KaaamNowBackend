@@ -24,6 +24,7 @@ class LookupItem(BaseModel):
     is_active: bool
     created_at: datetime
     updated_at: datetime
+    names: dict[str, str] = Field(default_factory=dict)
 
 
 class LookupCreate(BaseModel):
@@ -32,6 +33,7 @@ class LookupCreate(BaseModel):
     icon: str = Field(default="", max_length=ICON_MAX_LENGTH, examples=["coffee"])
     sort_order: int = Field(default=0, ge=0)
     is_active: bool = True
+    names: dict[str, str] | None = None
 
 
 class LookupUpdate(BaseModel):
@@ -40,3 +42,4 @@ class LookupUpdate(BaseModel):
     icon: str | None = Field(default=None, max_length=ICON_MAX_LENGTH)
     sort_order: int | None = Field(default=None, ge=0)
     is_active: bool | None = None
+    names: dict[str, str] | None = None

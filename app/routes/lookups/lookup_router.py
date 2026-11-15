@@ -65,10 +65,13 @@ def build_lookup_router(resource: LookupResource) -> APIRouter:
         user: OptionalUser,
         include_inactive: bool = Query(default=False),
         q: str | None = Query(default=None, max_length=SEARCH_MAX_LENGTH),
+        lang: str | None = Query(default=None, max_length=8),
     ) -> list[LookupItem]:
         if include_inactive:
             _require_admin_read(user)
-        return await lookup_service.list_items(resource, include_inactive=include_inactive, q=q)
+        return await lookup_service.list_items(
+            resource, include_inactive=include_inactive, q=q, lang=lang
+        )
 
     @router.post(
         "",
