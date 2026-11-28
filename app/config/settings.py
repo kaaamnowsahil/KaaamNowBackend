@@ -139,6 +139,9 @@ class KaaamNowSettings(BaseSettings):
     feed_radius_km: float
     # Hard cap: workers never see or apply to shifts farther than this from their own location.
     worker_max_shift_distance_km: float
+    # Workers registered within this distance before a business may post a shift or Live Work.
+    locality_min_registered_workers: int = Field(default=1, ge=0, le=100)
+    locality_radius_km: float = Field(default=5, ge=0.5, le=100)
     # A live location this recent beats the saved profile address (worker moved city).
     worker_location_valid_hours: int = Field(ge=1)
     selection_confirm_hours: int

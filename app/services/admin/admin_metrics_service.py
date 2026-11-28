@@ -13,6 +13,7 @@ from app.constants.admin.admin_route_strings import (
     WITHDRAWAL_PENDING_STATUSES,
     WITHDRAWAL_STATUS_PAID,
 )
+from app.constants.billing.billing_route_strings import PROVIDER_RAZORPAY
 from app.db.pool import get_pool
 from app.repositories.admin import admin_repository
 from app.schemas.admin.admin_schemas import AdminCount, AdminMetricsOverview
@@ -31,6 +32,7 @@ async def overview() -> AdminMetricsOverview:
             paid_withdrawal_status=WITHDRAWAL_STATUS_PAID,
             paid_invoice_status=INVOICE_STATUS_PAID,
             succeeded_payment_status=PAYMENT_STATUS_SUCCEEDED,
+            payment_provider=PROVIDER_RAZORPAY,
         )
         workers = await admin_repository.workers_by_verification(conn)
         businesses = await admin_repository.businesses_by_verification(conn)

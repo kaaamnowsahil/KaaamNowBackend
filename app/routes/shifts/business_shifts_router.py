@@ -22,6 +22,7 @@ from app.constants.shifts.shift_route_strings import (
     PATH_BUSINESS_ASSIGNMENT_CANCEL,
     PATH_BUSINESS_ASSIGNMENT_CANCEL_PREVIEW,
     PATH_DASHBOARD,
+    PATH_POSTING_GATE,
     PATH_SHIFT,
     PATH_SHIFT_APPLICATIONS,
     PATH_SHIFT_CANCEL,
@@ -67,11 +68,34 @@ from app.schemas.shifts.shift_schemas import (
     ShiftStatus,
     ShiftType,
 )
+from app.schemas.locality_schemas import LocalityPostingGate
+from app.services.locality.locality_posting_service import gate_for_business
 from app.services.shifts import application_service, assignment_service, shift_service
 from app.services.shifts.assignment_service import PARTY_BUSINESS
 
 router = APIRouter(prefix=BUSINESS_ROUTE_PREFIX, tags=[OPENAPI_TAG_BUSINESS_SHIFTS])
 live_router = APIRouter(prefix=BUSINESS_ROUTE_PREFIX, tags=[OPENAPI_TAG_BUSINESS_LIVE])
+
+
+@router.get(
+    PATH_POSTING_GATE,
+    response_model=LocalityPostingGate,
+    summary=swagger_summary(
+        "Whether this locality has enough registered workers to post", SWAGGER_ROLE_BUSINESS
+    ),
+)
+async def posting_gate(
+    user: RequireShiftsRead,
+    latitude: float | None = Query(default=None, ge=-90, le=90),
+    longitude: float | None = Query(default=None, ge=-180, le=180),
+    business_profile_id: UUID | None = Query(default=None, description=DESC_ENTITY_FILTER),
+) -> LocalityPostingGate:
+    return await gate_for_business(
+        user,
+        latitude=latitude,
+        longitude=longitude,
+        business_profile_id=business_profile_id,
+    )
 
 
 @router.get(

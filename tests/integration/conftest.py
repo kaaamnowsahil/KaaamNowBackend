@@ -42,6 +42,8 @@ async def _recreate_database(url: str) -> None:
 @pytest_asyncio.fixture(scope="session", loop_scope="session")
 async def app_client() -> AsyncIterator[httpx.AsyncClient]:
     settings = load_settings()
+    # Production default is 1. Tests opt out unless a case saves the admin row.
+    object.__setattr__(settings, "locality_min_registered_workers", 0)
     await _recreate_database(settings.database_url)
     auth_service.new_numeric_code = lambda _length: TEST_OTP  # type: ignore[assignment]
 

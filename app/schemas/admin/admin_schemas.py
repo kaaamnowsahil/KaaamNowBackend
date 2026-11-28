@@ -81,6 +81,14 @@ class AdminSearchRadius(BaseModel):
     source: Literal["admin", "default"]
 
 
+class AdminLocalityPosting(BaseModel):
+    """Workers required nearby before a business can post. ``source`` is ``default`` until saved."""
+
+    min_registered_workers: int
+    radius_km: float
+    source: Literal["admin", "default"]
+
+
 class AdminPayoutSettings(BaseModel):
     """Withdrawal rules in effect now; ``source`` = ``default`` until an admin saves them."""
 

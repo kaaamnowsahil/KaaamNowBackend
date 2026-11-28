@@ -87,6 +87,12 @@ ADMIN_RESOURCES: Final[tuple[AdminResource, ...]] = (
         audited=True,
     ),
     _resource(
+        "locality_posting_settings",
+        operations=frozenset({OP_CREATE, OP_UPDATE}),
+        read_only=frozenset({"singleton"}),
+        audited=True,
+    ),
+    _resource(
         "payout_settings",
         operations=frozenset({OP_CREATE, OP_UPDATE}),
         read_only=frozenset({"singleton"}),

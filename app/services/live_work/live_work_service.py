@@ -47,6 +47,7 @@ from app.services.attendance import completion_codes
 from app.services.cancellations import cancellation_service
 from app.services.cancellations.cancellation_rules import SeatQuote
 from app.services.catalog import catalog_service
+from app.services.locality.locality_posting_service import require_workers_nearby
 from app.services.live_work import (
     live_refund_service,
     live_work_billing,
@@ -233,6 +234,7 @@ async def _create_locked(
         )
         if existing is not None:
             return existing
+    await require_workers_nearby(conn, body.latitude, body.longitude)
     await terms_service.require_accepted(conn, user.user_id, ROLE_BUSINESS)
     terms = _terms(body)
     rates = await active_rates(conn)

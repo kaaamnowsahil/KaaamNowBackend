@@ -23,6 +23,7 @@ OPENAPI_TAG_ASSIGNMENTS: Final[str] = "assignments"
 
 # --- Business paths ---
 PATH_DASHBOARD: Final[str] = "/dashboard"
+PATH_POSTING_GATE: Final[str] = "/posting-gate"
 PATH_SHIFTS: Final[str] = "/shifts"
 PATH_SHIFT: Final[str] = "/shifts/{shift_id}"
 PATH_SHIFT_ESTIMATE: Final[str] = "/shifts/estimate"

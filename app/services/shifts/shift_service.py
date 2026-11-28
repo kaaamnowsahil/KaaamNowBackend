@@ -88,6 +88,7 @@ from app.services.cancellations.cancellation_rules import (
 )
 from app.services.catalog import catalog_service
 from app.services.live_work import live_work_hooks
+from app.services.locality.locality_posting_service import require_workers_nearby
 from app.services.notifications.notification_service import notify_many
 from app.services.profiles.profile_lookup import (
     business_scope,
@@ -242,12 +243,28 @@ async def _notify_nearby_scheduled(conn: asyncpg.Connection, shift: asyncpg.Reco
     )
 
 
+async def _require_local_workers(conn: asyncpg.Connection, shift: asyncpg.Record) -> None:
+    latitude, longitude = shift["latitude"], shift["longitude"]
+    if latitude is None or longitude is None:
+        business = await profile_repository.get_business_profile(
+            conn, shift["business_profile_id"]
+        )
+        if business is not None:
+            latitude, longitude = business["latitude"], business["longitude"]
+    await require_workers_nearby(
+        conn,
+        None if latitude is None else float(latitude),
+        None if longitude is None else float(longitude),
+    )
+
+
 async def _publish_locked(
     conn: asyncpg.Connection, shift: asyncpg.Record, actor: AuthenticatedUser, now: datetime
 ) -> None:
     settings = load_settings()
     if shift["status"] != SHIFT_DRAFT:
         raise conflict("shift_not_draft", MSG_SHIFT_NOT_DRAFT)
+    await _require_local_workers(conn, shift)
     await terms_service.require_accepted(conn, actor.user_id, ROLE_BUSINESS)
     await promo_service.reserve_for_shift(conn, shift, actor.user_id, now)
     starts_at, ends_at = shift["starts_at"], shift["ends_at"]

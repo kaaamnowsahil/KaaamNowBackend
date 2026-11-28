@@ -87,7 +87,9 @@ SELECT
     (SELECT COALESCE(sum(platform_fee_minor), 0) FROM shift_invoices
      WHERE status = $4 AND invoice_kind = 'final')
         AS platform_fees_minor,
-    (SELECT COALESCE(sum(amount_minor), 0) FROM payments WHERE status = $5)
+    (SELECT COALESCE(sum(amount_minor), 0) FROM payments
+     WHERE status = $5 AND provider = $6
+       AND provider_payment_id IS NOT NULL AND provider_payment_id <> '')
         AS payments_succeeded_minor
 """
 

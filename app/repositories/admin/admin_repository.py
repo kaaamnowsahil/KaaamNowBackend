@@ -238,6 +238,7 @@ async def metrics_scalars(
     paid_withdrawal_status: str,
     paid_invoice_status: str,
     succeeded_payment_status: str,
+    payment_provider: str,
 ) -> asyncpg.Record:
     return await conn.fetchrow(
         METRICS_SCALARS,
@@ -246,6 +247,7 @@ async def metrics_scalars(
         paid_withdrawal_status,
         paid_invoice_status,
         succeeded_payment_status,
+        payment_provider,
     )
 
 
