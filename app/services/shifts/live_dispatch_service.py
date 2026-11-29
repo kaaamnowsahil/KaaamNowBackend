@@ -203,12 +203,12 @@ async def list_live_requests(user: AuthenticatedUser) -> list[LiveRequestItem]:
 async def _eligible_distance(
     conn: asyncpg.Connection, worker: asyncpg.Record, shift: asyncpg.Record, now: datetime
 ) -> float:
-    """A Worker accepts only while Live with location on: a recent fix inside the search radius."""
+    """A registered Worker accepts with a recent fix inside the search radius."""
     settings = load_settings()
     location = await profile_repository.get_worker_location(conn, worker["id"])
     max_age = min(settings.location_freshness_seconds, LIVE_ACCEPT_LOCATION_MAX_AGE_SECONDS)
     fresh_since = now - timedelta(seconds=max_age)
-    if location is None or location["recorded_at"] < fresh_since or not worker["is_available"]:
+    if location is None or location["recorded_at"] < fresh_since:
         raise bad_request("location_stale", MSG_LOCATION_STALE)
     distance = haversine_km(
         location["latitude"], location["longitude"], shift["latitude"], shift["longitude"]

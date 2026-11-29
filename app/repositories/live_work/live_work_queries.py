@@ -201,8 +201,7 @@ SELECT * FROM live_dispatches WHERE shift_id = $1 AND worker_profile_id = $2
 _AVAILABLE_WORKERS_FROM = f"""
 FROM worker_profiles wp
 JOIN worker_locations wl ON wl.worker_profile_id = wp.id
-WHERE wp.is_available
-  AND wp.banned_at IS NULL
+WHERE wp.banned_at IS NULL
   AND ($4::boolean IS FALSE OR wp.verification_status = 'verified')
   AND wl.recorded_at >= $5
   AND wl.latitude BETWEEN $1::float8 - $6::float8 AND $1::float8 + $6::float8

@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS worker_profiles (
     verification_note       VARCHAR(500),
     verified_at             TIMESTAMPTZ,
     verified_by_user_id     UUID,
-    is_available            BOOLEAN NOT NULL DEFAULT false,
+    is_available            BOOLEAN NOT NULL DEFAULT true,
     availability_changed_at TIMESTAMPTZ,
     rating_avg              NUMERIC(3, 2) NOT NULL DEFAULT 0,
     rating_count            INTEGER NOT NULL DEFAULT 0,
@@ -33,3 +33,12 @@ ALTER TABLE worker_profiles
 
 CREATE INDEX IF NOT EXISTS worker_profiles_home_geo_idx
     ON worker_profiles (latitude, longitude) WHERE verification_status = 'verified';
+
+-- Registration is the opt-in. Existing rows stay available; a ban is the off switch.
+ALTER TABLE worker_profiles ALTER COLUMN is_available SET DEFAULT true;
+
+UPDATE worker_profiles
+SET is_available = true,
+    availability_changed_at = COALESCE(availability_changed_at, now())
+WHERE is_available = false
+  AND banned_at IS NULL;

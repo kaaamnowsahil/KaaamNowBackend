@@ -345,17 +345,23 @@ async def update_location(user: AuthenticatedUser, body: LocationRequest) -> Ava
     now = utc_now()
     async with get_pool().acquire() as conn:
         worker = await require_worker_profile(conn, user.user_id)
-        await profile_repository.upsert_worker_location(
-            conn,
-            worker["id"],
-            latitude=body.latitude,
-            longitude=body.longitude,
-            accuracy_m=body.accuracy_m,
-            recorded_at=now,
-        )
+        async with conn.transaction():
+            await profile_repository.upsert_worker_location(
+                conn,
+                worker["id"],
+                latitude=body.latitude,
+                longitude=body.longitude,
+                accuracy_m=body.accuracy_m,
+                recorded_at=now,
+            )
+            if worker["banned_at"] is None and not worker["is_available"]:
+                await profile_repository.set_worker_availability(
+                    conn, worker["id"], is_available=True, now=now
+                )
+    available = worker["banned_at"] is None
     return AvailabilityResponse(
-        is_available=worker["is_available"],
-        availability_changed_at=worker["availability_changed_at"],
+        is_available=available,
+        availability_changed_at=now if available else worker["availability_changed_at"],
         location_recorded_at=now,
     )
 

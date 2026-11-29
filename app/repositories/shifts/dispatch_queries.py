@@ -11,7 +11,7 @@ SELECT wp.id AS worker_profile_id, wp.user_id,
        kn_haversine_km($1, $2, wl.latitude, wl.longitude) AS distance_km
 FROM worker_profiles wp
 JOIN worker_locations wl ON wl.worker_profile_id = wp.id
-WHERE wp.is_available
+WHERE wp.banned_at IS NULL
   AND ($4::boolean IS FALSE OR wp.verification_status = 'verified')
   AND wl.recorded_at >= $5
   AND wl.latitude BETWEEN $1 - $6 AND $1 + $6

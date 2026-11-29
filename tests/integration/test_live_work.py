@@ -1023,13 +1023,5 @@ async def test_offered_worker_cannot_accept_once_location_is_off(  # type: ignor
     assert stale.json()["code"] == "location_stale"
 
     await _place_worker(app_client, worker, lat, lng)
-    await db.execute(
-        "UPDATE worker_profiles SET is_available = false WHERE id = $1", worker.profile_id
-    )
-    offline = await app_client.post(url, headers=worker.headers)
-    assert offline.status_code == 400, offline.text
-    assert offline.json()["code"] == "location_stale"
-
-    await _place_worker(app_client, worker, lat, lng)
     accepted = await app_client.post(url, headers=worker.headers)
     assert accepted.status_code == 200, accepted.text
