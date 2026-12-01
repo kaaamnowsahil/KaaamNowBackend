@@ -365,7 +365,12 @@ async def add_role(user: AuthenticatedUser, body: RoleAddRequest) -> OtpVerifyRe
                 catalog=catalog,
             )
             await user_repository.set_active_role(conn, user.user_id, role)
-            tokens, _ = await issue_token_pair(conn, user_id=user.user_id, phone=user.phone)
+            tokens, _ = await issue_token_pair(
+                conn,
+                user_id=user.user_id,
+                phone=user.phone,
+                session_id=user.session_id,
+            )
             me = await user_service.build_me(conn, user.user_id)
     return OtpVerifyResponse(tokens=tokens, is_new_user=False, needs_role_selection=False, me=me)
 
@@ -547,6 +552,7 @@ async def logout_user(user_id: UUID) -> None:
         async with conn.transaction():
             await auth_repository.revoke_refresh_tokens_for_user(conn, user_id, now)
             await auth_repository.revoke_auth_sessions_for_user(conn, user_id, now)
+            await user_repository.set_signed_in(conn, user_id, False)
 
 
 async def logout(user_id: UUID, refresh_token: str) -> None:

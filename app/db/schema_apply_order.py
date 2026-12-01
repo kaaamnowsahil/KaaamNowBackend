@@ -27,6 +27,7 @@ SCHEMA_SQL_RELATIVE_PATHS: Final[tuple[str, ...]] = (
     "tables/user_roles.sql",
     "tables/otp_challenges.sql",
     "tables/refresh_tokens.sql",
+    "tables/user_signed_in.sql",
     "tables/auth_sessions.sql",
     "tables/user_devices.sql",
     "tables/account_deletion_requests.sql",

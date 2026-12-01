@@ -50,6 +50,10 @@ WHERE id = $1
 
 TOUCH_LAST_LOGIN = "UPDATE users SET last_login_at = $2 WHERE id = $1"
 
+IS_SIGNED_IN = "SELECT signed_in FROM users WHERE id = $1"
+
+SET_SIGNED_IN = "UPDATE users SET signed_in = $2, updated_at = now() WHERE id = $1"
+
 GET_USER_BY_ID = f"SELECT {_USER_COLUMNS} FROM users u WHERE u.id = $1"
 
 LOCK_USER_BY_ID = "SELECT id FROM users WHERE id = $1 FOR UPDATE"

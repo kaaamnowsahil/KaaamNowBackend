@@ -18,6 +18,7 @@ from app.repositories.users.user_queries import (
     GET_PHONE_STATUS,
     GET_PROFILE_IMAGE_URLS,
     GET_USER_BY_ID,
+    IS_SIGNED_IN,
     IS_USER_ACTIVE,
     LANGUAGE_IS_ACTIVE,
     LIST_ACTIVE_PUSH_TOKENS,
@@ -27,6 +28,7 @@ from app.repositories.users.user_queries import (
     SET_ACTIVE_ROLE,
     SET_PASSWORD_BY_PHONE,
     SET_PASSWORD_IF_MISSING,
+    SET_SIGNED_IN,
     TOUCH_LAST_LOGIN,
     UPDATE_USER_FIELDS,
     UPSERT_DEVICE,
@@ -60,6 +62,14 @@ async def set_password_if_missing(
 
 async def touch_last_login(conn: asyncpg.Connection, user_id: UUID, now: datetime) -> None:
     await conn.execute(TOUCH_LAST_LOGIN, user_id, now)
+
+
+async def is_signed_in(conn: asyncpg.Connection, user_id: UUID) -> bool:
+    return bool(await conn.fetchval(IS_SIGNED_IN, user_id))
+
+
+async def set_signed_in(conn: asyncpg.Connection, user_id: UUID, signed_in: bool) -> None:
+    await conn.execute(SET_SIGNED_IN, user_id, signed_in)
 
 
 async def get_user(conn: asyncpg.Connection, user_id: UUID) -> asyncpg.Record | None:

@@ -109,7 +109,7 @@ async def revoke_refresh_tokens_for_user(
 async def revoke_website_sessions(
     conn: asyncpg.Connection, user_id: UUID, now: datetime
 ) -> None:
-    """End previous website logins. App refresh tokens have no session and stay valid."""
+    """Revoke website auth sessions and the refresh tokens tied to them."""
     await conn.execute(REVOKE_AUTH_SESSIONS_FOR_USER, user_id, now)
     await conn.execute(REVOKE_WEBSITE_REFRESH_TOKENS, user_id, now)
 
