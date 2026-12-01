@@ -13,10 +13,3 @@ CREATE TABLE IF NOT EXISTS promo_banners (
 
 CREATE INDEX IF NOT EXISTS promo_banners_surface_idx
     ON promo_banners (surface, sort_order);
-
-INSERT INTO promo_banners (surface, title, message, sort_order)
-SELECT surface, 'Workers use KaaamNow free',
-       'The platform charge for workers is ₹0. You keep the pay on the job. Cancellation fines still follow the rules.',
-       0
-FROM (VALUES ('landing'), ('web'), ('app')) AS surfaces(surface)
-WHERE NOT EXISTS (SELECT 1 FROM promo_banners);

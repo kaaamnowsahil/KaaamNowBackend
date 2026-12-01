@@ -78,6 +78,7 @@ SCHEMA_SQL_RELATIVE_PATHS: Final[tuple[str, ...]] = (
     "tables/promo_banners.sql",
     "tables/promo_banner_audience.sql",
     "tables/promo_banner_image.sql",
+    "tables/promo_banner_drop_seed.sql",
     "tables/worker_platform_free.sql",
     "tables/support_tickets.sql",
     "tables/admin_overrides.sql",
