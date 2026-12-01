@@ -1,4 +1,4 @@
-"""WhatsApp and email after login, signup, or a completed job. Never fails the action."""
+"""WhatsApp and email after login, signup, approval, or a completed job. Never fails the action."""
 
 from __future__ import annotations
 
@@ -35,7 +35,7 @@ from app.services.auth.login_notice_copy import (
 log = get_logger(__name__)
 
 _IST = ZoneInfo("Asia/Kolkata")
-_EVENTS = ("login", "signup", "order_complete")
+_EVENTS = ("login", "signup", "order_complete", "account_approved")
 
 _LOOKUP = """
 SELECT subject, body
@@ -392,6 +392,40 @@ async def notify_order_completed(user_id: UUID, job_title: str) -> None:
         role=role,
         language_code=row["language_code"],
         job=job_title,
+        user_id=user_id,
+    )
+
+
+async def notify_account_approved(user_id: UUID, role: str) -> None:
+    """Tell the person an admin approved their worker or business account."""
+    if role not in (ROLE_BUSINESS, ROLE_WORKER):
+        return
+    try:
+        pool = get_pool()
+    except RuntimeError:
+        return
+    try:
+        async with pool.acquire() as conn:
+            row = await conn.fetchrow(
+                """
+                SELECT u.phone, u.full_name, u.email, u.language_code
+                FROM users u
+                WHERE u.id = $1
+                """,
+                user_id,
+            )
+    except (asyncpg.PostgresError, OSError) as exc:
+        log.warning("approval notice lookup failed", extra=log_extra(error=type(exc).__name__))
+        return
+    if row is None:
+        return
+    await _deliver(
+        event="account_approved",
+        phone=row["phone"],
+        email=row["email"] or "",
+        name=row["full_name"] or "",
+        role=role,
+        language_code=row["language_code"],
         user_id=user_id,
     )
 

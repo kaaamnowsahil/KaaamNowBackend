@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from uuid import UUID
 
+from app.constants.application.application_constants import ROLE_BUSINESS, ROLE_WORKER
 from app.constants.notifications.notification_route_strings import KIND_VERIFICATION_UPDATED
 from app.constants.profiles.profile_route_strings import (
     MSG_BUSINESS_NOT_FOUND,
@@ -20,6 +21,7 @@ from app.schemas.profiles.profile_schemas import (
     WorkerProfileResponse,
 )
 from app.security.authenticated_user import AuthenticatedUser
+from app.services.auth.login_notice import notify_account_approved
 from app.services.notifications.notification_service import notify
 from app.services.profiles.profile_service import (
     business_profile_response,
@@ -72,6 +74,8 @@ async def decide_worker(
                 {"profile": "worker", "status": body.status},
             )
             row = await profile_repository.get_worker_profile(conn, worker_profile_id)
+    if body.status == "verified":
+        await notify_account_approved(user_id, ROLE_WORKER)
     return worker_profile_response(row)
 
 
@@ -99,4 +103,6 @@ async def decide_business(
                 {"profile": "business", "status": body.status},
             )
             row = await profile_repository.get_business_profile(conn, business_profile_id)
+    if body.status == "verified":
+        await notify_account_approved(user_id, ROLE_BUSINESS)
     return business_profile_response(row)

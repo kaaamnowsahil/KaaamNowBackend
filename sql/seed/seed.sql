@@ -3679,3 +3679,569 @@ If something about this completion looks wrong, tell {support}. We''re the Kaaam
 ہم KaaamNow ٹیم ہیں۔ اٹکو تو ہمیں لکھو۔ {support}'
       )
 );
+
+
+INSERT INTO customer_messages (event, language_code, channel, audience, subject, body)
+SELECT seed.event::varchar, seed.language_code::varchar, seed.channel::varchar,
+       seed.audience::varchar, seed.subject::varchar, seed.body
+FROM (VALUES
+($$ev$account_approved$ev$,$lang$en$lang$,$ch$whatsapp$ch$,$aud$worker$aud$,$sub$✅ YOU'RE APPROVED!$sub$,$body${greeting}
+{hype}
+Admin said YES. Your {role} account is approved. ✅
+Work can find you now.
+Stuck? {support}
+{voice}
+{closer}$body$),
+($$ev$account_approved$ev$,$lang$en$lang$,$ch$email$ch$,$aud$worker$aud$,$sub$✅ {name}, YOU'RE OFFICIALLY APPROVED!$sub$,$body${greeting}
+
+{hype}
+
+An admin just approved your {role} account. That's a real yes. ✅
+
+You're verified on KaaamNow. Work can find you now, and you can go find it too.
+
+If this looks wrong, write to {support}.
+
+{voice}
+
+{closer}
+
+Lots of loveeeeee,
+Team KaaamNow ❤️$body$),
+($$ev$account_approved$ev$,$lang$en$lang$,$ch$whatsapp$ch$,$aud$business$aud$,$sub$✅ Account APPROVED!$sub$,$body${greeting}
+{hype}
+Admin said YES. Your {role} account is approved. ✅
+Workers can see you now.
+Stuck? {support}
+{voice}
+{closer}$body$),
+($$ev$account_approved$ev$,$lang$en$lang$,$ch$email$ch$,$aud$business$aud$,$sub$✅ {name}, your business is APPROVED!$sub$,$body${greeting}
+
+{hype}
+
+An admin just approved your {role} account. That's a real yes. ✅
+
+You're verified on KaaamNow. Workers can see you, and the work can start moving.
+
+If this looks wrong, write to {support}.
+
+{voice}
+
+{closer}
+
+Lots of loveeeeee,
+Team KaaamNow ❤️$body$),
+($$ev$account_approved$ev$,$lang$hi$lang$,$ch$whatsapp$ch$,$aud$worker$aud$,$sub$✅ तुम अप्रूव हो!$sub$,$body${greeting}
+{hype}
+एडमिन ने हाँ बोल दिया। तुम्हारा {role} अकाउंट अप्रूव है। ✅
+अब काम तुम्हें ढूंढ सकता है।
+अटको तो {support}
+{voice}
+{closer}$body$),
+($$ev$account_approved$ev$,$lang$hi$lang$,$ch$email$ch$,$aud$worker$aud$,$sub$✅ {name}, तुम आधिकारिक तौर पर अप्रूव हो!$sub$,$body${greeting}
+
+{hype}
+
+एडमिन ने अभी तुम्हारा {role} अकाउंट अप्रूव किया। यह असली हाँ है। ✅
+
+तुम KaaamNow पर वेरिफाइड हो। काम तुम्हें ढूंढ सकता है, और तुम भी काम ढूंढ सकते हो।
+
+गलत लगे तो {support} को लिखो।
+
+{voice}
+
+{closer}
+
+प्यार सहित,
+टीम KaaamNow ❤️$body$),
+($$ev$account_approved$ev$,$lang$hi$lang$,$ch$whatsapp$ch$,$aud$business$aud$,$sub$✅ अकाउंट अप्रूव!$sub$,$body${greeting}
+{hype}
+एडमिन ने हाँ बोल दिया। तुम्हारा {role} अकाउंट अप्रूव है। ✅
+अब वर्कर तुम्हें देख सकते हैं।
+अटको तो {support}
+{voice}
+{closer}$body$),
+($$ev$account_approved$ev$,$lang$hi$lang$,$ch$email$ch$,$aud$business$aud$,$sub$✅ {name}, तुम्हारा बिज़नेस अप्रूव है!$sub$,$body${greeting}
+
+{hype}
+
+एडमिन ने अभी तुम्हारा {role} अकाउंट अप्रूव किया। यह असली हाँ है। ✅
+
+तुम KaaamNow पर वेरिफाइड हो। वर्कर तुम्हें देख सकते हैं, और काम आगे बढ़ सकता है।
+
+गलत लगे तो {support} को लिखो।
+
+{voice}
+
+{closer}
+
+प्यार सहित,
+टीम KaaamNow ❤️$body$),
+($$ev$account_approved$ev$,$lang$ta$lang$,$ch$whatsapp$ch$,$aud$worker$aud$,$sub$✅ அக்கவுண்ட் அப்ரூவ்!$sub$,$body${greeting}
+{hype}
+அட்மின் ஆமாம் சொன்னாங்க. உங்க {role} அக்கவுண்ட் அப்ரூவ். ✅
+இப்போ வேலை உங்களை தேடலாம்.
+சிக்கினா {support}
+{voice}
+{closer}$body$),
+($$ev$account_approved$ev$,$lang$ta$lang$,$ch$email$ch$,$aud$worker$aud$,$sub$✅ {name}, அக்கவுண்ட் அப்ரூவ் ஆச்சு!$sub$,$body${greeting}
+
+{hype}
+
+அட்மின் உங்க {role} அக்கவுண்ட்டை அப்ரூவ் பண்ணிட்டாங்க. இது உண்மையான ஆமாம். ✅
+
+நீங்க KaaamNowல வெரிபை ஆகிட்டீங்க. வேலை உங்களை தேடலாம், நீங்களும் வேலை பார்க்கலாம்.
+
+தவறா தெரிஞ்சா {support}க்கு எழுதுங்க.
+
+{voice}
+
+{closer}
+
+அன்புடன்,
+KaaamNow குழு ❤️$body$),
+($$ev$account_approved$ev$,$lang$ta$lang$,$ch$whatsapp$ch$,$aud$business$aud$,$sub$✅ அக்கவுண்ட் அப்ரூவ்!$sub$,$body${greeting}
+{hype}
+அட்மின் ஆமாம் சொன்னாங்க. உங்க {role} அக்கவுண்ட் அப்ரூவ். ✅
+இப்போ வொர்க்கர் உங்களை பார்க்கலாம்.
+சிக்கினா {support}
+{voice}
+{closer}$body$),
+($$ev$account_approved$ev$,$lang$ta$lang$,$ch$email$ch$,$aud$business$aud$,$sub$✅ {name}, பிஸினஸ் அப்ரூவ் ஆச்சு!$sub$,$body${greeting}
+
+{hype}
+
+அட்மின் உங்க {role} அக்கவுண்ட்டை அப்ரூவ் பண்ணிட்டாங்க. இது உண்மையான ஆமாம். ✅
+
+நீங்க KaaamNowல வெரிபை ஆகிட்டீங்க. வொர்க்கர் உங்களை பார்க்கலாம், வேலையும் நகரலாம்.
+
+தவறா தெரிஞ்சா {support}க்கு எழுதுங்க.
+
+{voice}
+
+{closer}
+
+அன்புடன்,
+KaaamNow குழு ❤️$body$),
+($$ev$account_approved$ev$,$lang$te$lang$,$ch$whatsapp$ch$,$aud$worker$aud$,$sub$✅ అకౌంట్ అప్రూవ్!$sub$,$body${greeting}
+{hype}
+అడ్మిన్ అవునన్నారు. మీ {role} అకౌంట్ అప్రూవ్. ✅
+ఇప్పుడు పని మిమ్మల్ని వెతకొచ్చు.
+ఇరుక్కుంటే {support}
+{voice}
+{closer}$body$),
+($$ev$account_approved$ev$,$lang$te$lang$,$ch$email$ch$,$aud$worker$aud$,$sub$✅ {name}, అకౌంట్ అప్రూవ్ అయింది!$sub$,$body${greeting}
+
+{hype}
+
+అడ్మిన్ ఇప్పుడే మీ {role} అకౌంట్‌ను అప్రూవ్ చేశారు. ఇది నిజమైన అవును. ✅
+
+మీరు KaaamNowలో వెరిఫై అయ్యారు. పని మిమ్మల్ని వెతకొచ్చు, మీరూ పని చూడొచ్చు.
+
+తప్పుగా అనిపిస్తే {support}కి రాయండి.
+
+{voice}
+
+{closer}
+
+ప్రేమతో,
+KaaamNow బృందం ❤️$body$),
+($$ev$account_approved$ev$,$lang$te$lang$,$ch$whatsapp$ch$,$aud$business$aud$,$sub$✅ అకౌంట్ అప్రూవ్!$sub$,$body${greeting}
+{hype}
+అడ్మిన్ అవునన్నారు. మీ {role} అకౌంట్ అప్రూవ్. ✅
+ఇప్పుడు వర్కర్లు మిమ్మల్ని చూడొచ్చు.
+ఇరుక్కుంటే {support}
+{voice}
+{closer}$body$),
+($$ev$account_approved$ev$,$lang$te$lang$,$ch$email$ch$,$aud$business$aud$,$sub$✅ {name}, బిజినెస్ అప్రూవ్ అయింది!$sub$,$body${greeting}
+
+{hype}
+
+అడ్మిన్ ఇప్పుడే మీ {role} అకౌంట్‌ను అప్రూవ్ చేశారు. ఇది నిజమైన అవును. ✅
+
+మీరు KaaamNowలో వెరిఫై అయ్యారు. వర్కర్లు మిమ్మల్ని చూడొచ్చు, పని ముందుకు వెళ్లొచ్చు.
+
+తప్పుగా అనిపిస్తే {support}కి రాయండి.
+
+{voice}
+
+{closer}
+
+ప్రేమతో,
+KaaamNow బృందం ❤️$body$),
+($$ev$account_approved$ev$,$lang$kn$lang$,$ch$whatsapp$ch$,$aud$worker$aud$,$sub$✅ ಖಾತೆ ಅಪ್ರೂವ್!$sub$,$body${greeting}
+{hype}
+ಅಡ್ಮಿನ್ ಹೌದು ಅಂದ್ರು. ನಿಮ್ಮ {role} ಖಾತೆ ಅಪ್ರೂವ್. ✅
+ಈಗ ಕೆಲಸ ನಿಮ್ಮನ್ನು ಹುಡುಕಬಹುದು.
+ಸಿಕ್ಕಿದರೆ {support}
+{voice}
+{closer}$body$),
+($$ev$account_approved$ev$,$lang$kn$lang$,$ch$email$ch$,$aud$worker$aud$,$sub$✅ {name}, ಖಾತೆ ಅಪ್ರೂವ್ ಆಯ್ತು!$sub$,$body${greeting}
+
+{hype}
+
+ಅಡ್ಮಿನ್ ಈಗಷ್ಟೇ ನಿಮ್ಮ {role} ಖಾತೆಯನ್ನು ಅಪ್ರೂವ್ ಮಾಡಿದ್ರು. ಇದು ನಿಜವಾದ ಹೌದು. ✅
+
+ನೀವು KaaamNowನಲ್ಲಿ ವೆರಿಫೈ ಆಗಿದ್ದೀರಿ. ಕೆಲಸ ನಿಮ್ಮನ್ನು ಹುಡುಕಬಹುದು, ನೀವೂ ಕೆಲಸ ನೋಡಬಹುದು.
+
+ತಪ್ಪು ಅನಿಸಿದರೆ {support}ಗೆ ಬರೆಯಿರಿ.
+
+{voice}
+
+{closer}
+
+ಪ್ರೀತಿಯಿಂದ,
+KaaamNow ತಂಡ ❤️$body$),
+($$ev$account_approved$ev$,$lang$kn$lang$,$ch$whatsapp$ch$,$aud$business$aud$,$sub$✅ ಖಾತೆ ಅಪ್ರೂವ್!$sub$,$body${greeting}
+{hype}
+ಅಡ್ಮಿನ್ ಹೌದು ಅಂದ್ರು. ನಿಮ್ಮ {role} ಖಾತೆ ಅಪ್ರೂವ್. ✅
+ಈಗ ವರ್ಕರ್ ನಿಮ್ಮನ್ನು ನೋಡಬಹುದು.
+ಸಿಕ್ಕಿದರೆ {support}
+{voice}
+{closer}$body$),
+($$ev$account_approved$ev$,$lang$kn$lang$,$ch$email$ch$,$aud$business$aud$,$sub$✅ {name}, ಬಿಸಿನೆಸ್ ಅಪ್ರೂವ್ ಆಯ್ತು!$sub$,$body${greeting}
+
+{hype}
+
+ಅಡ್ಮಿನ್ ಈಗಷ್ಟೇ ನಿಮ್ಮ {role} ಖಾತೆಯನ್ನು ಅಪ್ರೂವ್ ಮಾಡಿದ್ರು. ಇದು ನಿಜವಾದ ಹೌದು. ✅
+
+ನೀವು KaaamNowನಲ್ಲಿ ವೆರಿಫೈ ಆಗಿದ್ದೀರಿ. ವರ್ಕರ್ ನಿಮ್ಮನ್ನು ನೋಡಬಹುದು, ಕೆಲಸ ಮುಂದೆ ಹೋಗಬಹುದು.
+
+ತಪ್ಪು ಅನಿಸಿದರೆ {support}ಗೆ ಬರೆಯಿರಿ.
+
+{voice}
+
+{closer}
+
+ಪ್ರೀತಿಯಿಂದ,
+KaaamNow ತಂಡ ❤️$body$),
+($$ev$account_approved$ev$,$lang$ml$lang$,$ch$whatsapp$ch$,$aud$worker$aud$,$sub$✅ അക്കൗണ്ട് അപ്രൂവ്!$sub$,$body${greeting}
+{hype}
+അഡ്മിൻ അതെ എന്നു പറഞ്ഞു. നിങ്ങളുടെ {role} അക്കൗണ്ട് അപ്രൂവ്. ✅
+ഇനി ജോലി നിങ്ങളെ തിരയാം.
+കുഴഞ്ഞാൽ {support}
+{voice}
+{closer}$body$),
+($$ev$account_approved$ev$,$lang$ml$lang$,$ch$email$ch$,$aud$worker$aud$,$sub$✅ {name}, അക്കൗണ്ട് അപ്രൂവ് ആയി!$sub$,$body${greeting}
+
+{hype}
+
+അഡ്മിൻ ഇപ്പോൾ നിങ്ങളുടെ {role} അക്കൗണ്ട് അപ്രൂവ് ചെയ്തു. ഇത് ശരിക്കുമുള്ള അതെ ആണ്. ✅
+
+നിങ്ങൾ KaaamNowൽ വെരിഫൈ ആയി. ജോലി നിങ്ങളെ തിരയാം, നിങ്ങൾക്കും ജോലി നോക്കാം.
+
+തെറ്റാണെന്ന് തോന്നിയാൽ {support}ന് എഴുതുക.
+
+{voice}
+
+{closer}
+
+സ്നേഹത്തോടെ,
+KaaamNow ടീം ❤️$body$),
+($$ev$account_approved$ev$,$lang$ml$lang$,$ch$whatsapp$ch$,$aud$business$aud$,$sub$✅ അക്കൗണ്ട് അപ്രൂവ്!$sub$,$body${greeting}
+{hype}
+അഡ്മിൻ അതെ എന്നു പറഞ്ഞു. നിങ്ങളുടെ {role} അക്കൗണ്ട് അപ്രൂവ്. ✅
+ഇനി വർക്കർമാർ നിങ്ങളെ കാണാം.
+കുഴഞ്ഞാൽ {support}
+{voice}
+{closer}$body$),
+($$ev$account_approved$ev$,$lang$ml$lang$,$ch$email$ch$,$aud$business$aud$,$sub$✅ {name}, ബിസിനസ് അപ്രൂവ് ആയി!$sub$,$body${greeting}
+
+{hype}
+
+അഡ്മിൻ ഇപ്പോൾ നിങ്ങളുടെ {role} അക്കൗണ്ട് അപ്രൂവ് ചെയ്തു. ഇത് ശരിക്കുമുള്ള അതെ ആണ്. ✅
+
+നിങ്ങൾ KaaamNowൽ വെരിഫൈ ആയി. വർക്കർമാർ നിങ്ങളെ കാണാം, ജോലി മുന്നോട്ട് പോകാം.
+
+തെറ്റാണെന്ന് തോന്നിയാൽ {support}ന് എഴുതുക.
+
+{voice}
+
+{closer}
+
+സ്നേഹത്തോടെ,
+KaaamNow ടീം ❤️$body$),
+($$ev$account_approved$ev$,$lang$mr$lang$,$ch$whatsapp$ch$,$aud$worker$aud$,$sub$✅ अकाउंट अप्रूव्ह!$sub$,$body${greeting}
+{hype}
+अॅडमिनने हो म्हटलं. तुझा {role} अकाउंट अप्रूव्ह आहे. ✅
+आता काम तुला शोधू शकतं.
+अडकलंस तर {support}
+{voice}
+{closer}$body$),
+($$ev$account_approved$ev$,$lang$mr$lang$,$ch$email$ch$,$aud$worker$aud$,$sub$✅ {name}, अकाउंट अप्रूव्ह झालं!$sub$,$body${greeting}
+
+{hype}
+
+अॅडमिनने आत्ताच तुझा {role} अकाउंट अप्रूव्ह केला. हे खरं हो आहे. ✅
+
+तू KaaamNow वर व्हेरिफाइड आहेस. काम तुला शोधू शकतं, आणि तूही काम शोधू शकतोस.
+
+चुकलं वाटलं तर {support} ला लिही.
+
+{voice}
+
+{closer}
+
+प्रेमाने,
+टीम KaaamNow ❤️$body$),
+($$ev$account_approved$ev$,$lang$mr$lang$,$ch$whatsapp$ch$,$aud$business$aud$,$sub$✅ अकाउंट अप्रूव्ह!$sub$,$body${greeting}
+{hype}
+अॅडमिनने हो म्हटलं. तुझा {role} अकाउंट अप्रूव्ह आहे. ✅
+आता वर्कर तुला पाहू शकतात.
+अडकलंस तर {support}
+{voice}
+{closer}$body$),
+($$ev$account_approved$ev$,$lang$mr$lang$,$ch$email$ch$,$aud$business$aud$,$sub$✅ {name}, बिझनेस अप्रूव्ह झालं!$sub$,$body${greeting}
+
+{hype}
+
+अॅडमिनने आत्ताच तुझा {role} अकाउंट अप्रूव्ह केला. हे खरं हो आहे. ✅
+
+तू KaaamNow वर व्हेरिफाइड आहेस. वर्कर तुला पाहू शकतात, आणि काम पुढे जाऊ शकतं.
+
+चुकलं वाटलं तर {support} ला लिही.
+
+{voice}
+
+{closer}
+
+प्रेमाने,
+टीम KaaamNow ❤️$body$),
+($$ev$account_approved$ev$,$lang$bn$lang$,$ch$whatsapp$ch$,$aud$worker$aud$,$sub$✅ অ্যাকাউন্ট অ্যাপ্রুভ!$sub$,$body${greeting}
+{hype}
+অ্যাডমিন হ্যাঁ বলেছেন। তোমার {role} অ্যাকাউন্ট অ্যাপ্রুভ। ✅
+এখন কাজ তোমাকে খুঁজতে পারে।
+আটকালে {support}
+{voice}
+{closer}$body$),
+($$ev$account_approved$ev$,$lang$bn$lang$,$ch$email$ch$,$aud$worker$aud$,$sub$✅ {name}, অ্যাকাউন্ট অ্যাপ্রুভ হয়ে গেছে!$sub$,$body${greeting}
+
+{hype}
+
+অ্যাডমিন এইমাত্র তোমার {role} অ্যাকাউন্ট অ্যাপ্রুভ করেছেন। এটা সত্যিকারের হ্যাঁ। ✅
+
+তুমি KaaamNow-তে ভেরিফাইড। কাজ তোমাকে খুঁজতে পারে, তুমিও কাজ খুঁজতে পারো।
+
+ভুল লাগলে {support}-কে লিখো।
+
+{voice}
+
+{closer}
+
+ভালোবেসে,
+টিম KaaamNow ❤️$body$),
+($$ev$account_approved$ev$,$lang$bn$lang$,$ch$whatsapp$ch$,$aud$business$aud$,$sub$✅ অ্যাকাউন্ট অ্যাপ্রুভ!$sub$,$body${greeting}
+{hype}
+অ্যাডমিন হ্যাঁ বলেছেন। তোমার {role} অ্যাকাউন্ট অ্যাপ্রুভ। ✅
+এখন ওয়ার্কার তোমাকে দেখতে পারে।
+আটকালে {support}
+{voice}
+{closer}$body$),
+($$ev$account_approved$ev$,$lang$bn$lang$,$ch$email$ch$,$aud$business$aud$,$sub$✅ {name}, বিজনেস অ্যাপ্রুভ হয়ে গেছে!$sub$,$body${greeting}
+
+{hype}
+
+অ্যাডমিন এইমাত্র তোমার {role} অ্যাকাউন্ট অ্যাপ্রুভ করেছেন। এটা সত্যিকারের হ্যাঁ। ✅
+
+তুমি KaaamNow-তে ভেরিফাইড। ওয়ার্কার তোমাকে দেখতে পারে, আর কাজ এগোতে পারে।
+
+ভুল লাগলে {support}-কে লিখো।
+
+{voice}
+
+{closer}
+
+ভালোবেসে,
+টিম KaaamNow ❤️$body$),
+($$ev$account_approved$ev$,$lang$gu$lang$,$ch$whatsapp$ch$,$aud$worker$aud$,$sub$✅ એકાઉન્ટ અપ્રૂવ!$sub$,$body${greeting}
+{hype}
+એડમિને હા કહી. તમારું {role} એકાઉન્ટ અપ્રૂવ છે. ✅
+હવે કામ તમને શોધી શકે.
+અટકો તો {support}
+{voice}
+{closer}$body$),
+($$ev$account_approved$ev$,$lang$gu$lang$,$ch$email$ch$,$aud$worker$aud$,$sub$✅ {name}, એકાઉન્ટ અપ્રૂવ થઈ ગયું!$sub$,$body${greeting}
+
+{hype}
+
+એડમિને હમણાં તમારું {role} એકાઉન્ટ અપ્રૂવ કર્યું. આ સાચી હા છે. ✅
+
+તમે KaaamNow પર વેરિફાઇડ છો. કામ તમને શોધી શકે, અને તમે પણ કામ શોધી શકો.
+
+ખોટું લાગે તો {support} ને લખો.
+
+{voice}
+
+{closer}
+
+પ્રેમથી,
+ટીમ KaaamNow ❤️$body$),
+($$ev$account_approved$ev$,$lang$gu$lang$,$ch$whatsapp$ch$,$aud$business$aud$,$sub$✅ એકાઉન્ટ અપ્રૂવ!$sub$,$body${greeting}
+{hype}
+એડમિને હા કહી. તમારું {role} એકાઉન્ટ અપ્રૂવ છે. ✅
+હવે વર્કર તમને જોઈ શકે.
+અટકો તો {support}
+{voice}
+{closer}$body$),
+($$ev$account_approved$ev$,$lang$gu$lang$,$ch$email$ch$,$aud$business$aud$,$sub$✅ {name}, બિઝનેસ અપ્રૂવ થઈ ગયો!$sub$,$body${greeting}
+
+{hype}
+
+એડમિને હમણાં તમારું {role} એકાઉન્ટ અપ્રૂવ કર્યું. આ સાચી હા છે. ✅
+
+તમે KaaamNow પર વેરિફાઇડ છો. વર્કર તમને જોઈ શકે, અને કામ આગળ વધી શકે.
+
+ખોટું લાગે તો {support} ને લખો.
+
+{voice}
+
+{closer}
+
+પ્રેમથી,
+ટીમ KaaamNow ❤️$body$),
+($$ev$account_approved$ev$,$lang$pa$lang$,$ch$whatsapp$ch$,$aud$worker$aud$,$sub$✅ ਅਕਾਊਂਟ ਅਪਰੂਵ!$sub$,$body${greeting}
+{hype}
+ਐਡਮਿਨ ਨੇ ਹਾਂ ਕਿਹਾ। ਤੁਹਾਡਾ {role} ਅਕਾਊਂਟ ਅਪਰੂਵ ਹੈ। ✅
+ਹੁਣ ਕੰਮ ਤੁਹਾਨੂੰ ਲੱਭ ਸਕਦਾ ਹੈ।
+ਅਟਕੋ ਤਾਂ {support}
+{voice}
+{closer}$body$),
+($$ev$account_approved$ev$,$lang$pa$lang$,$ch$email$ch$,$aud$worker$aud$,$sub$✅ {name}, ਅਕਾਊਂਟ ਅਪਰੂਵ ਹੋ ਗਿਆ!$sub$,$body${greeting}
+
+{hype}
+
+ਐਡਮਿਨ ਨੇ ਹੁਣੇ ਤੁਹਾਡਾ {role} ਅਕਾਊਂਟ ਅਪਰੂਵ ਕੀਤਾ। ਇਹ ਸੱਚੀ ਹਾਂ ਹੈ। ✅
+
+ਤੁਸੀਂ KaaamNow ਤੇ ਵੈਰੀਫਾਈਡ ਹੋ। ਕੰਮ ਤੁਹਾਨੂੰ ਲੱਭ ਸਕਦਾ ਹੈ, ਅਤੇ ਤੁਸੀਂ ਵੀ ਕੰਮ ਲੱਭ ਸਕਦੇ ਹੋ।
+
+ਗਲਤ ਲੱਗੇ ਤਾਂ {support} ਨੂੰ ਲਿਖੋ।
+
+{voice}
+
+{closer}
+
+ਪਿਆਰ ਸਹਿਤ,
+ਟੀਮ KaaamNow ❤️$body$),
+($$ev$account_approved$ev$,$lang$pa$lang$,$ch$whatsapp$ch$,$aud$business$aud$,$sub$✅ ਅਕਾਊਂਟ ਅਪਰੂਵ!$sub$,$body${greeting}
+{hype}
+ਐਡਮਿਨ ਨੇ ਹਾਂ ਕਿਹਾ। ਤੁਹਾਡਾ {role} ਅਕਾਊਂਟ ਅਪਰੂਵ ਹੈ। ✅
+ਹੁਣ ਵਰਕਰ ਤੁਹਾਨੂੰ ਵੇਖ ਸਕਦੇ ਹਨ।
+ਅਟਕੋ ਤਾਂ {support}
+{voice}
+{closer}$body$),
+($$ev$account_approved$ev$,$lang$pa$lang$,$ch$email$ch$,$aud$business$aud$,$sub$✅ {name}, ਬਿਜ਼ਨਸ ਅਪਰੂਵ ਹੋ ਗਿਆ!$sub$,$body${greeting}
+
+{hype}
+
+ਐਡਮਿਨ ਨੇ ਹੁਣੇ ਤੁਹਾਡਾ {role} ਅਕਾਊਂਟ ਅਪਰੂਵ ਕੀਤਾ। ਇਹ ਸੱਚੀ ਹਾਂ ਹੈ। ✅
+
+ਤੁਸੀਂ KaaamNow ਤੇ ਵੈਰੀਫਾਈਡ ਹੋ। ਵਰਕਰ ਤੁਹਾਨੂੰ ਵੇਖ ਸਕਦੇ ਹਨ, ਅਤੇ ਕੰਮ ਅੱਗੇ ਵਧ ਸਕਦਾ ਹੈ।
+
+ਗਲਤ ਲੱਗੇ ਤਾਂ {support} ਨੂੰ ਲਿਖੋ।
+
+{voice}
+
+{closer}
+
+ਪਿਆਰ ਸਹਿਤ,
+ਟੀਮ KaaamNow ❤️$body$),
+($$ev$account_approved$ev$,$lang$or$lang$,$ch$whatsapp$ch$,$aud$worker$aud$,$sub$✅ ଆକାଉଣ୍ଟ ଅପ୍ରୁଭ!$sub$,$body${greeting}
+{hype}
+ଆଡମିନ ହଁ କହିଲେ। ତୁମ {role} ଆକାଉଣ୍ଟ ଅପ୍ରୁଭ। ✅
+ଏବେ କାମ ତୁମକୁ ଖୋଜିପାରିବ।
+ଅଟକିଲେ {support}
+{voice}
+{closer}$body$),
+($$ev$account_approved$ev$,$lang$or$lang$,$ch$email$ch$,$aud$worker$aud$,$sub$✅ {name}, ଆକାଉଣ୍ଟ ଅପ୍ରୁଭ ହୋଇଗଲା!$sub$,$body${greeting}
+
+{hype}
+
+ଆଡମିନ ଏବେ ତୁମ {role} ଆକାଉଣ୍ଟ ଅପ୍ରୁଭ କଲେ। ଏହା ସତ ହଁ। ✅
+
+ତୁମେ KaaamNowରେ ଭେରିଫାଏଡ। କାମ ତୁମକୁ ଖୋଜିପାରିବ, ଆଉ ତୁମେ ମଧ୍ୟ କାମ ଖୋଜିପାରିବ।
+
+ଭୁଲ ଲାଗିଲେ {support}କୁ ଲେଖ।
+
+{voice}
+
+{closer}
+
+ଭଲପାଇ,
+ଟିମ KaaamNow ❤️$body$),
+($$ev$account_approved$ev$,$lang$or$lang$,$ch$whatsapp$ch$,$aud$business$aud$,$sub$✅ ଆକାଉଣ୍ଟ ଅପ୍ରୁଭ!$sub$,$body${greeting}
+{hype}
+ଆଡମିନ ହଁ କହିଲେ। ତୁମ {role} ଆକାଉଣ୍ଟ ଅପ୍ରୁଭ। ✅
+ଏବେ ୱର୍କର ତୁମକୁ ଦେଖିପାରିବେ।
+ଅଟକିଲେ {support}
+{voice}
+{closer}$body$),
+($$ev$account_approved$ev$,$lang$or$lang$,$ch$email$ch$,$aud$business$aud$,$sub$✅ {name}, ବିଜନେସ ଅପ୍ରୁଭ ହୋଇଗଲା!$sub$,$body${greeting}
+
+{hype}
+
+ଆଡମିନ ଏବେ ତୁମ {role} ଆକାଉଣ୍ଟ ଅପ୍ରୁଭ କଲେ। ଏହା ସତ ହଁ। ✅
+
+ତୁମେ KaaamNowରେ ଭେରିଫାଏଡ। ୱର୍କର ତୁମକୁ ଦେଖିପାରିବେ, ଆଉ କାମ ଆଗେଇ ପାରିବ।
+
+ଭୁଲ ଲାଗିଲେ {support}କୁ ଲେଖ।
+
+{voice}
+
+{closer}
+
+ଭଲପାଇ,
+ଟିମ KaaamNow ❤️$body$),
+($$ev$account_approved$ev$,$lang$ur$lang$,$ch$whatsapp$ch$,$aud$worker$aud$,$sub$✅ اکاؤنٹ اپروو!$sub$,$body${greeting}
+{hype}
+ایڈمن نے ہاں کہہ دی۔ تمہارا {role} اکاؤنٹ اپروو ہے۔ ✅
+اب کام تمہیں ڈھونڈ سکتا ہے۔
+اٹکو تو {support}
+{voice}
+{closer}$body$),
+($$ev$account_approved$ev$,$lang$ur$lang$,$ch$email$ch$,$aud$worker$aud$,$sub$✅ {name}، اکاؤنٹ اپروو ہو گیا!$sub$,$body${greeting}
+
+{hype}
+
+ایڈمن نے ابھی تمہارا {role} اکاؤنٹ اپروو کیا۔ یہ سچی ہاں ہے۔ ✅
+
+تم KaaamNow پر ویریفائیڈ ہو۔ کام تمہیں ڈھونڈ سکتا ہے، اور تم بھی کام ڈھونڈ سکتے ہو۔
+
+غلط لگے تو {support} کو لکھو۔
+
+{voice}
+
+{closer}
+
+پیار کے ساتھ,
+ٹیم KaaamNow ❤️$body$),
+($$ev$account_approved$ev$,$lang$ur$lang$,$ch$whatsapp$ch$,$aud$business$aud$,$sub$✅ اکاؤنٹ اپروو!$sub$,$body${greeting}
+{hype}
+ایڈمن نے ہاں کہہ دی۔ تمہارا {role} اکاؤنٹ اپروو ہے۔ ✅
+اب ورکر تمہیں دیکھ سکتے ہیں۔
+اٹکو تو {support}
+{voice}
+{closer}$body$),
+($$ev$account_approved$ev$,$lang$ur$lang$,$ch$email$ch$,$aud$business$aud$,$sub$✅ {name}، بزنس اپروو ہو گیا!$sub$,$body${greeting}
+
+{hype}
+
+ایڈمن نے ابھی تمہارا {role} اکاؤنٹ اپروو کیا۔ یہ سچی ہاں ہے۔ ✅
+
+تم KaaamNow پر ویریفائیڈ ہو۔ ورکر تمہیں دیکھ سکتے ہیں، اور کام آگے بڑھ سکتا ہے۔
+
+غلط لگے تو {support} کو لکھو۔
+
+{voice}
+
+{closer}
+
+پیار کے ساتھ,
+ٹیم KaaamNow ❤️$body$)
+) AS seed(event, language_code, channel, audience, subject, body)
+WHERE NOT EXISTS (
+    SELECT 1 FROM customer_messages existing
+    WHERE existing.event = seed.event::varchar
+      AND existing.language_code = seed.language_code::varchar
+      AND existing.channel = seed.channel::varchar
+      AND existing.audience = seed.audience::varchar
+);

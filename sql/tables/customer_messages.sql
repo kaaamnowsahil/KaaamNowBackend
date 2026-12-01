@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS customer_messages (
     created_at    TIMESTAMPTZ NOT NULL DEFAULT now(),
     updated_at    TIMESTAMPTZ NOT NULL DEFAULT now(),
     CONSTRAINT customer_messages_event_chk
-        CHECK (event IN ('login', 'signup', 'order_complete')),
+        CHECK (event IN ('login', 'signup', 'order_complete', 'account_approved')),
     CONSTRAINT customer_messages_channel_chk
         CHECK (channel IN ('whatsapp', 'email')),
     CONSTRAINT customer_messages_audience_chk
@@ -41,3 +41,8 @@ BEGIN
             UNIQUE (event, language_code, channel, audience);
     END IF;
 END $$;
+
+ALTER TABLE customer_messages DROP CONSTRAINT IF EXISTS customer_messages_event_chk;
+ALTER TABLE customer_messages
+    ADD CONSTRAINT customer_messages_event_chk
+    CHECK (event IN ('login', 'signup', 'order_complete', 'account_approved'));
