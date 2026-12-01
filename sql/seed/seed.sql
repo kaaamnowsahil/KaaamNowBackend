@@ -3680,25 +3680,24 @@ If something about this completion looks wrong, tell {support}. We''re the Kaaam
       )
 );
 
-
 INSERT INTO customer_messages (event, language_code, channel, audience, subject, body)
 SELECT seed.event::varchar, seed.language_code::varchar, seed.channel::varchar,
        seed.audience::varchar, seed.subject::varchar, seed.body
 FROM (VALUES
-($$ev$account_approved$ev$,$lang$en$lang$,$ch$whatsapp$ch$,$aud$worker$aud$,$sub$✅ YOU'RE APPROVED!$sub$,$body${greeting}
+('account_approved', 'en', 'whatsapp', 'worker', '✅ YOU''RE APPROVED!', '{greeting}
 {hype}
 Admin said YES. Your {role} account is approved. ✅
 Work can find you now.
 Stuck? {support}
 {voice}
-{closer}$body$),
-($$ev$account_approved$ev$,$lang$en$lang$,$ch$email$ch$,$aud$worker$aud$,$sub$✅ {name}, YOU'RE OFFICIALLY APPROVED!$sub$,$body${greeting}
+{closer}'),
+('account_approved', 'en', 'email', 'worker', '✅ {name}, YOU''RE OFFICIALLY APPROVED!', '{greeting}
 
 {hype}
 
-An admin just approved your {role} account. That's a real yes. ✅
+An admin just approved your {role} account. That''s a real yes. ✅
 
-You're verified on KaaamNow. Work can find you now, and you can go find it too.
+You''re verified on KaaamNow. Work can find you now, and you can go find it too.
 
 If this looks wrong, write to {support}.
 
@@ -3707,21 +3706,21 @@ If this looks wrong, write to {support}.
 {closer}
 
 Lots of loveeeeee,
-Team KaaamNow ❤️$body$),
-($$ev$account_approved$ev$,$lang$en$lang$,$ch$whatsapp$ch$,$aud$business$aud$,$sub$✅ Account APPROVED!$sub$,$body${greeting}
+Team KaaamNow ❤️'),
+('account_approved', 'en', 'whatsapp', 'business', '✅ Account APPROVED!', '{greeting}
 {hype}
 Admin said YES. Your {role} account is approved. ✅
 Workers can see you now.
 Stuck? {support}
 {voice}
-{closer}$body$),
-($$ev$account_approved$ev$,$lang$en$lang$,$ch$email$ch$,$aud$business$aud$,$sub$✅ {name}, your business is APPROVED!$sub$,$body${greeting}
+{closer}'),
+('account_approved', 'en', 'email', 'business', '✅ {name}, your business is APPROVED!', '{greeting}
 
 {hype}
 
-An admin just approved your {role} account. That's a real yes. ✅
+An admin just approved your {role} account. That''s a real yes. ✅
 
-You're verified on KaaamNow. Workers can see you, and the work can start moving.
+You''re verified on KaaamNow. Workers can see you, and the work can start moving.
 
 If this looks wrong, write to {support}.
 
@@ -3730,15 +3729,15 @@ If this looks wrong, write to {support}.
 {closer}
 
 Lots of loveeeeee,
-Team KaaamNow ❤️$body$),
-($$ev$account_approved$ev$,$lang$hi$lang$,$ch$whatsapp$ch$,$aud$worker$aud$,$sub$✅ तुम अप्रूव हो!$sub$,$body${greeting}
+Team KaaamNow ❤️'),
+('account_approved', 'hi', 'whatsapp', 'worker', '✅ तुम अप्रूव हो!', '{greeting}
 {hype}
 एडमिन ने हाँ बोल दिया। तुम्हारा {role} अकाउंट अप्रूव है। ✅
 अब काम तुम्हें ढूंढ सकता है।
 अटको तो {support}
 {voice}
-{closer}$body$),
-($$ev$account_approved$ev$,$lang$hi$lang$,$ch$email$ch$,$aud$worker$aud$,$sub$✅ {name}, तुम आधिकारिक तौर पर अप्रूव हो!$sub$,$body${greeting}
+{closer}'),
+('account_approved', 'hi', 'email', 'worker', '✅ {name}, तुम आधिकारिक तौर पर अप्रूव हो!', '{greeting}
 
 {hype}
 
@@ -3753,15 +3752,15 @@ Team KaaamNow ❤️$body$),
 {closer}
 
 प्यार सहित,
-टीम KaaamNow ❤️$body$),
-($$ev$account_approved$ev$,$lang$hi$lang$,$ch$whatsapp$ch$,$aud$business$aud$,$sub$✅ अकाउंट अप्रूव!$sub$,$body${greeting}
+टीम KaaamNow ❤️'),
+('account_approved', 'hi', 'whatsapp', 'business', '✅ अकाउंट अप्रूव!', '{greeting}
 {hype}
 एडमिन ने हाँ बोल दिया। तुम्हारा {role} अकाउंट अप्रूव है। ✅
 अब वर्कर तुम्हें देख सकते हैं।
 अटको तो {support}
 {voice}
-{closer}$body$),
-($$ev$account_approved$ev$,$lang$hi$lang$,$ch$email$ch$,$aud$business$aud$,$sub$✅ {name}, तुम्हारा बिज़नेस अप्रूव है!$sub$,$body${greeting}
+{closer}'),
+('account_approved', 'hi', 'email', 'business', '✅ {name}, तुम्हारा बिज़नेस अप्रूव है!', '{greeting}
 
 {hype}
 
@@ -3776,15 +3775,15 @@ Team KaaamNow ❤️$body$),
 {closer}
 
 प्यार सहित,
-टीम KaaamNow ❤️$body$),
-($$ev$account_approved$ev$,$lang$ta$lang$,$ch$whatsapp$ch$,$aud$worker$aud$,$sub$✅ அக்கவுண்ட் அப்ரூவ்!$sub$,$body${greeting}
+टीम KaaamNow ❤️'),
+('account_approved', 'ta', 'whatsapp', 'worker', '✅ அக்கவுண்ட் அப்ரூவ்!', '{greeting}
 {hype}
 அட்மின் ஆமாம் சொன்னாங்க. உங்க {role} அக்கவுண்ட் அப்ரூவ். ✅
 இப்போ வேலை உங்களை தேடலாம்.
 சிக்கினா {support}
 {voice}
-{closer}$body$),
-($$ev$account_approved$ev$,$lang$ta$lang$,$ch$email$ch$,$aud$worker$aud$,$sub$✅ {name}, அக்கவுண்ட் அப்ரூவ் ஆச்சு!$sub$,$body${greeting}
+{closer}'),
+('account_approved', 'ta', 'email', 'worker', '✅ {name}, அக்கவுண்ட் அப்ரூவ் ஆச்சு!', '{greeting}
 
 {hype}
 
@@ -3799,15 +3798,15 @@ Team KaaamNow ❤️$body$),
 {closer}
 
 அன்புடன்,
-KaaamNow குழு ❤️$body$),
-($$ev$account_approved$ev$,$lang$ta$lang$,$ch$whatsapp$ch$,$aud$business$aud$,$sub$✅ அக்கவுண்ட் அப்ரூவ்!$sub$,$body${greeting}
+KaaamNow குழு ❤️'),
+('account_approved', 'ta', 'whatsapp', 'business', '✅ அக்கவுண்ட் அப்ரூவ்!', '{greeting}
 {hype}
 அட்மின் ஆமாம் சொன்னாங்க. உங்க {role} அக்கவுண்ட் அப்ரூவ். ✅
 இப்போ வொர்க்கர் உங்களை பார்க்கலாம்.
 சிக்கினா {support}
 {voice}
-{closer}$body$),
-($$ev$account_approved$ev$,$lang$ta$lang$,$ch$email$ch$,$aud$business$aud$,$sub$✅ {name}, பிஸினஸ் அப்ரூவ் ஆச்சு!$sub$,$body${greeting}
+{closer}'),
+('account_approved', 'ta', 'email', 'business', '✅ {name}, பிஸினஸ் அப்ரூவ் ஆச்சு!', '{greeting}
 
 {hype}
 
@@ -3822,15 +3821,15 @@ KaaamNow குழு ❤️$body$),
 {closer}
 
 அன்புடன்,
-KaaamNow குழு ❤️$body$),
-($$ev$account_approved$ev$,$lang$te$lang$,$ch$whatsapp$ch$,$aud$worker$aud$,$sub$✅ అకౌంట్ అప్రూవ్!$sub$,$body${greeting}
+KaaamNow குழு ❤️'),
+('account_approved', 'te', 'whatsapp', 'worker', '✅ అకౌంట్ అప్రూవ్!', '{greeting}
 {hype}
 అడ్మిన్ అవునన్నారు. మీ {role} అకౌంట్ అప్రూవ్. ✅
 ఇప్పుడు పని మిమ్మల్ని వెతకొచ్చు.
 ఇరుక్కుంటే {support}
 {voice}
-{closer}$body$),
-($$ev$account_approved$ev$,$lang$te$lang$,$ch$email$ch$,$aud$worker$aud$,$sub$✅ {name}, అకౌంట్ అప్రూవ్ అయింది!$sub$,$body${greeting}
+{closer}'),
+('account_approved', 'te', 'email', 'worker', '✅ {name}, అకౌంట్ అప్రూవ్ అయింది!', '{greeting}
 
 {hype}
 
@@ -3845,15 +3844,15 @@ KaaamNow குழு ❤️$body$),
 {closer}
 
 ప్రేమతో,
-KaaamNow బృందం ❤️$body$),
-($$ev$account_approved$ev$,$lang$te$lang$,$ch$whatsapp$ch$,$aud$business$aud$,$sub$✅ అకౌంట్ అప్రూవ్!$sub$,$body${greeting}
+KaaamNow బృందం ❤️'),
+('account_approved', 'te', 'whatsapp', 'business', '✅ అకౌంట్ అప్రూవ్!', '{greeting}
 {hype}
 అడ్మిన్ అవునన్నారు. మీ {role} అకౌంట్ అప్రూవ్. ✅
 ఇప్పుడు వర్కర్లు మిమ్మల్ని చూడొచ్చు.
 ఇరుక్కుంటే {support}
 {voice}
-{closer}$body$),
-($$ev$account_approved$ev$,$lang$te$lang$,$ch$email$ch$,$aud$business$aud$,$sub$✅ {name}, బిజినెస్ అప్రూవ్ అయింది!$sub$,$body${greeting}
+{closer}'),
+('account_approved', 'te', 'email', 'business', '✅ {name}, బిజినెస్ అప్రూవ్ అయింది!', '{greeting}
 
 {hype}
 
@@ -3868,15 +3867,15 @@ KaaamNow బృందం ❤️$body$),
 {closer}
 
 ప్రేమతో,
-KaaamNow బృందం ❤️$body$),
-($$ev$account_approved$ev$,$lang$kn$lang$,$ch$whatsapp$ch$,$aud$worker$aud$,$sub$✅ ಖಾತೆ ಅಪ್ರೂವ್!$sub$,$body${greeting}
+KaaamNow బృందం ❤️'),
+('account_approved', 'kn', 'whatsapp', 'worker', '✅ ಖಾತೆ ಅಪ್ರೂವ್!', '{greeting}
 {hype}
 ಅಡ್ಮಿನ್ ಹೌದು ಅಂದ್ರು. ನಿಮ್ಮ {role} ಖಾತೆ ಅಪ್ರೂವ್. ✅
 ಈಗ ಕೆಲಸ ನಿಮ್ಮನ್ನು ಹುಡುಕಬಹುದು.
 ಸಿಕ್ಕಿದರೆ {support}
 {voice}
-{closer}$body$),
-($$ev$account_approved$ev$,$lang$kn$lang$,$ch$email$ch$,$aud$worker$aud$,$sub$✅ {name}, ಖಾತೆ ಅಪ್ರೂವ್ ಆಯ್ತು!$sub$,$body${greeting}
+{closer}'),
+('account_approved', 'kn', 'email', 'worker', '✅ {name}, ಖಾತೆ ಅಪ್ರೂವ್ ಆಯ್ತು!', '{greeting}
 
 {hype}
 
@@ -3891,15 +3890,15 @@ KaaamNow బృందం ❤️$body$),
 {closer}
 
 ಪ್ರೀತಿಯಿಂದ,
-KaaamNow ತಂಡ ❤️$body$),
-($$ev$account_approved$ev$,$lang$kn$lang$,$ch$whatsapp$ch$,$aud$business$aud$,$sub$✅ ಖಾತೆ ಅಪ್ರೂವ್!$sub$,$body${greeting}
+KaaamNow ತಂಡ ❤️'),
+('account_approved', 'kn', 'whatsapp', 'business', '✅ ಖಾತೆ ಅಪ್ರೂವ್!', '{greeting}
 {hype}
 ಅಡ್ಮಿನ್ ಹೌದು ಅಂದ್ರು. ನಿಮ್ಮ {role} ಖಾತೆ ಅಪ್ರೂವ್. ✅
 ಈಗ ವರ್ಕರ್ ನಿಮ್ಮನ್ನು ನೋಡಬಹುದು.
 ಸಿಕ್ಕಿದರೆ {support}
 {voice}
-{closer}$body$),
-($$ev$account_approved$ev$,$lang$kn$lang$,$ch$email$ch$,$aud$business$aud$,$sub$✅ {name}, ಬಿಸಿನೆಸ್ ಅಪ್ರೂವ್ ಆಯ್ತು!$sub$,$body${greeting}
+{closer}'),
+('account_approved', 'kn', 'email', 'business', '✅ {name}, ಬಿಸಿನೆಸ್ ಅಪ್ರೂವ್ ಆಯ್ತು!', '{greeting}
 
 {hype}
 
@@ -3914,15 +3913,15 @@ KaaamNow ತಂಡ ❤️$body$),
 {closer}
 
 ಪ್ರೀತಿಯಿಂದ,
-KaaamNow ತಂಡ ❤️$body$),
-($$ev$account_approved$ev$,$lang$ml$lang$,$ch$whatsapp$ch$,$aud$worker$aud$,$sub$✅ അക്കൗണ്ട് അപ്രൂവ്!$sub$,$body${greeting}
+KaaamNow ತಂಡ ❤️'),
+('account_approved', 'ml', 'whatsapp', 'worker', '✅ അക്കൗണ്ട് അപ്രൂവ്!', '{greeting}
 {hype}
 അഡ്മിൻ അതെ എന്നു പറഞ്ഞു. നിങ്ങളുടെ {role} അക്കൗണ്ട് അപ്രൂവ്. ✅
 ഇനി ജോലി നിങ്ങളെ തിരയാം.
 കുഴഞ്ഞാൽ {support}
 {voice}
-{closer}$body$),
-($$ev$account_approved$ev$,$lang$ml$lang$,$ch$email$ch$,$aud$worker$aud$,$sub$✅ {name}, അക്കൗണ്ട് അപ്രൂവ് ആയി!$sub$,$body${greeting}
+{closer}'),
+('account_approved', 'ml', 'email', 'worker', '✅ {name}, അക്കൗണ്ട് അപ്രൂവ് ആയി!', '{greeting}
 
 {hype}
 
@@ -3937,15 +3936,15 @@ KaaamNow ತಂಡ ❤️$body$),
 {closer}
 
 സ്നേഹത്തോടെ,
-KaaamNow ടീം ❤️$body$),
-($$ev$account_approved$ev$,$lang$ml$lang$,$ch$whatsapp$ch$,$aud$business$aud$,$sub$✅ അക്കൗണ്ട് അപ്രൂവ്!$sub$,$body${greeting}
+KaaamNow ടീം ❤️'),
+('account_approved', 'ml', 'whatsapp', 'business', '✅ അക്കൗണ്ട് അപ്രൂവ്!', '{greeting}
 {hype}
 അഡ്മിൻ അതെ എന്നു പറഞ്ഞു. നിങ്ങളുടെ {role} അക്കൗണ്ട് അപ്രൂവ്. ✅
 ഇനി വർക്കർമാർ നിങ്ങളെ കാണാം.
 കുഴഞ്ഞാൽ {support}
 {voice}
-{closer}$body$),
-($$ev$account_approved$ev$,$lang$ml$lang$,$ch$email$ch$,$aud$business$aud$,$sub$✅ {name}, ബിസിനസ് അപ്രൂവ് ആയി!$sub$,$body${greeting}
+{closer}'),
+('account_approved', 'ml', 'email', 'business', '✅ {name}, ബിസിനസ് അപ്രൂവ് ആയി!', '{greeting}
 
 {hype}
 
@@ -3960,15 +3959,15 @@ KaaamNow ടീം ❤️$body$),
 {closer}
 
 സ്നേഹത്തോടെ,
-KaaamNow ടീം ❤️$body$),
-($$ev$account_approved$ev$,$lang$mr$lang$,$ch$whatsapp$ch$,$aud$worker$aud$,$sub$✅ अकाउंट अप्रूव्ह!$sub$,$body${greeting}
+KaaamNow ടീം ❤️'),
+('account_approved', 'mr', 'whatsapp', 'worker', '✅ अकाउंट अप्रूव्ह!', '{greeting}
 {hype}
 अॅडमिनने हो म्हटलं. तुझा {role} अकाउंट अप्रूव्ह आहे. ✅
 आता काम तुला शोधू शकतं.
 अडकलंस तर {support}
 {voice}
-{closer}$body$),
-($$ev$account_approved$ev$,$lang$mr$lang$,$ch$email$ch$,$aud$worker$aud$,$sub$✅ {name}, अकाउंट अप्रूव्ह झालं!$sub$,$body${greeting}
+{closer}'),
+('account_approved', 'mr', 'email', 'worker', '✅ {name}, अकाउंट अप्रूव्ह झालं!', '{greeting}
 
 {hype}
 
@@ -3983,15 +3982,15 @@ KaaamNow ടീം ❤️$body$),
 {closer}
 
 प्रेमाने,
-टीम KaaamNow ❤️$body$),
-($$ev$account_approved$ev$,$lang$mr$lang$,$ch$whatsapp$ch$,$aud$business$aud$,$sub$✅ अकाउंट अप्रूव्ह!$sub$,$body${greeting}
+टीम KaaamNow ❤️'),
+('account_approved', 'mr', 'whatsapp', 'business', '✅ अकाउंट अप्रूव्ह!', '{greeting}
 {hype}
 अॅडमिनने हो म्हटलं. तुझा {role} अकाउंट अप्रूव्ह आहे. ✅
 आता वर्कर तुला पाहू शकतात.
 अडकलंस तर {support}
 {voice}
-{closer}$body$),
-($$ev$account_approved$ev$,$lang$mr$lang$,$ch$email$ch$,$aud$business$aud$,$sub$✅ {name}, बिझनेस अप्रूव्ह झालं!$sub$,$body${greeting}
+{closer}'),
+('account_approved', 'mr', 'email', 'business', '✅ {name}, बिझनेस अप्रूव्ह झालं!', '{greeting}
 
 {hype}
 
@@ -4006,15 +4005,15 @@ KaaamNow ടീം ❤️$body$),
 {closer}
 
 प्रेमाने,
-टीम KaaamNow ❤️$body$),
-($$ev$account_approved$ev$,$lang$bn$lang$,$ch$whatsapp$ch$,$aud$worker$aud$,$sub$✅ অ্যাকাউন্ট অ্যাপ্রুভ!$sub$,$body${greeting}
+टीम KaaamNow ❤️'),
+('account_approved', 'bn', 'whatsapp', 'worker', '✅ অ্যাকাউন্ট অ্যাপ্রুভ!', '{greeting}
 {hype}
 অ্যাডমিন হ্যাঁ বলেছেন। তোমার {role} অ্যাকাউন্ট অ্যাপ্রুভ। ✅
 এখন কাজ তোমাকে খুঁজতে পারে।
 আটকালে {support}
 {voice}
-{closer}$body$),
-($$ev$account_approved$ev$,$lang$bn$lang$,$ch$email$ch$,$aud$worker$aud$,$sub$✅ {name}, অ্যাকাউন্ট অ্যাপ্রুভ হয়ে গেছে!$sub$,$body${greeting}
+{closer}'),
+('account_approved', 'bn', 'email', 'worker', '✅ {name}, অ্যাকাউন্ট অ্যাপ্রুভ হয়ে গেছে!', '{greeting}
 
 {hype}
 
@@ -4029,15 +4028,15 @@ KaaamNow ടീം ❤️$body$),
 {closer}
 
 ভালোবেসে,
-টিম KaaamNow ❤️$body$),
-($$ev$account_approved$ev$,$lang$bn$lang$,$ch$whatsapp$ch$,$aud$business$aud$,$sub$✅ অ্যাকাউন্ট অ্যাপ্রুভ!$sub$,$body${greeting}
+টিম KaaamNow ❤️'),
+('account_approved', 'bn', 'whatsapp', 'business', '✅ অ্যাকাউন্ট অ্যাপ্রুভ!', '{greeting}
 {hype}
 অ্যাডমিন হ্যাঁ বলেছেন। তোমার {role} অ্যাকাউন্ট অ্যাপ্রুভ। ✅
 এখন ওয়ার্কার তোমাকে দেখতে পারে।
 আটকালে {support}
 {voice}
-{closer}$body$),
-($$ev$account_approved$ev$,$lang$bn$lang$,$ch$email$ch$,$aud$business$aud$,$sub$✅ {name}, বিজনেস অ্যাপ্রুভ হয়ে গেছে!$sub$,$body${greeting}
+{closer}'),
+('account_approved', 'bn', 'email', 'business', '✅ {name}, বিজনেস অ্যাপ্রুভ হয়ে গেছে!', '{greeting}
 
 {hype}
 
@@ -4052,15 +4051,15 @@ KaaamNow ടീം ❤️$body$),
 {closer}
 
 ভালোবেসে,
-টিম KaaamNow ❤️$body$),
-($$ev$account_approved$ev$,$lang$gu$lang$,$ch$whatsapp$ch$,$aud$worker$aud$,$sub$✅ એકાઉન્ટ અપ્રૂવ!$sub$,$body${greeting}
+টিম KaaamNow ❤️'),
+('account_approved', 'gu', 'whatsapp', 'worker', '✅ એકાઉન્ટ અપ્રૂવ!', '{greeting}
 {hype}
 એડમિને હા કહી. તમારું {role} એકાઉન્ટ અપ્રૂવ છે. ✅
 હવે કામ તમને શોધી શકે.
 અટકો તો {support}
 {voice}
-{closer}$body$),
-($$ev$account_approved$ev$,$lang$gu$lang$,$ch$email$ch$,$aud$worker$aud$,$sub$✅ {name}, એકાઉન્ટ અપ્રૂવ થઈ ગયું!$sub$,$body${greeting}
+{closer}'),
+('account_approved', 'gu', 'email', 'worker', '✅ {name}, એકાઉન્ટ અપ્રૂવ થઈ ગયું!', '{greeting}
 
 {hype}
 
@@ -4075,15 +4074,15 @@ KaaamNow ടീം ❤️$body$),
 {closer}
 
 પ્રેમથી,
-ટીમ KaaamNow ❤️$body$),
-($$ev$account_approved$ev$,$lang$gu$lang$,$ch$whatsapp$ch$,$aud$business$aud$,$sub$✅ એકાઉન્ટ અપ્રૂવ!$sub$,$body${greeting}
+ટીમ KaaamNow ❤️'),
+('account_approved', 'gu', 'whatsapp', 'business', '✅ એકાઉન્ટ અપ્રૂવ!', '{greeting}
 {hype}
 એડમિને હા કહી. તમારું {role} એકાઉન્ટ અપ્રૂવ છે. ✅
 હવે વર્કર તમને જોઈ શકે.
 અટકો તો {support}
 {voice}
-{closer}$body$),
-($$ev$account_approved$ev$,$lang$gu$lang$,$ch$email$ch$,$aud$business$aud$,$sub$✅ {name}, બિઝનેસ અપ્રૂવ થઈ ગયો!$sub$,$body${greeting}
+{closer}'),
+('account_approved', 'gu', 'email', 'business', '✅ {name}, બિઝનેસ અપ્રૂવ થઈ ગયો!', '{greeting}
 
 {hype}
 
@@ -4098,15 +4097,15 @@ KaaamNow ടീം ❤️$body$),
 {closer}
 
 પ્રેમથી,
-ટીમ KaaamNow ❤️$body$),
-($$ev$account_approved$ev$,$lang$pa$lang$,$ch$whatsapp$ch$,$aud$worker$aud$,$sub$✅ ਅਕਾਊਂਟ ਅਪਰੂਵ!$sub$,$body${greeting}
+ટીમ KaaamNow ❤️'),
+('account_approved', 'pa', 'whatsapp', 'worker', '✅ ਅਕਾਊਂਟ ਅਪਰੂਵ!', '{greeting}
 {hype}
 ਐਡਮਿਨ ਨੇ ਹਾਂ ਕਿਹਾ। ਤੁਹਾਡਾ {role} ਅਕਾਊਂਟ ਅਪਰੂਵ ਹੈ। ✅
 ਹੁਣ ਕੰਮ ਤੁਹਾਨੂੰ ਲੱਭ ਸਕਦਾ ਹੈ।
 ਅਟਕੋ ਤਾਂ {support}
 {voice}
-{closer}$body$),
-($$ev$account_approved$ev$,$lang$pa$lang$,$ch$email$ch$,$aud$worker$aud$,$sub$✅ {name}, ਅਕਾਊਂਟ ਅਪਰੂਵ ਹੋ ਗਿਆ!$sub$,$body${greeting}
+{closer}'),
+('account_approved', 'pa', 'email', 'worker', '✅ {name}, ਅਕਾਊਂਟ ਅਪਰੂਵ ਹੋ ਗਿਆ!', '{greeting}
 
 {hype}
 
@@ -4121,15 +4120,15 @@ KaaamNow ടീം ❤️$body$),
 {closer}
 
 ਪਿਆਰ ਸਹਿਤ,
-ਟੀਮ KaaamNow ❤️$body$),
-($$ev$account_approved$ev$,$lang$pa$lang$,$ch$whatsapp$ch$,$aud$business$aud$,$sub$✅ ਅਕਾਊਂਟ ਅਪਰੂਵ!$sub$,$body${greeting}
+ਟੀਮ KaaamNow ❤️'),
+('account_approved', 'pa', 'whatsapp', 'business', '✅ ਅਕਾਊਂਟ ਅਪਰੂਵ!', '{greeting}
 {hype}
 ਐਡਮਿਨ ਨੇ ਹਾਂ ਕਿਹਾ। ਤੁਹਾਡਾ {role} ਅਕਾਊਂਟ ਅਪਰੂਵ ਹੈ। ✅
 ਹੁਣ ਵਰਕਰ ਤੁਹਾਨੂੰ ਵੇਖ ਸਕਦੇ ਹਨ।
 ਅਟਕੋ ਤਾਂ {support}
 {voice}
-{closer}$body$),
-($$ev$account_approved$ev$,$lang$pa$lang$,$ch$email$ch$,$aud$business$aud$,$sub$✅ {name}, ਬਿਜ਼ਨਸ ਅਪਰੂਵ ਹੋ ਗਿਆ!$sub$,$body${greeting}
+{closer}'),
+('account_approved', 'pa', 'email', 'business', '✅ {name}, ਬਿਜ਼ਨਸ ਅਪਰੂਵ ਹੋ ਗਿਆ!', '{greeting}
 
 {hype}
 
@@ -4144,15 +4143,15 @@ KaaamNow ടീം ❤️$body$),
 {closer}
 
 ਪਿਆਰ ਸਹਿਤ,
-ਟੀਮ KaaamNow ❤️$body$),
-($$ev$account_approved$ev$,$lang$or$lang$,$ch$whatsapp$ch$,$aud$worker$aud$,$sub$✅ ଆକାଉଣ୍ଟ ଅପ୍ରୁଭ!$sub$,$body${greeting}
+ਟੀਮ KaaamNow ❤️'),
+('account_approved', 'or', 'whatsapp', 'worker', '✅ ଆକାଉଣ୍ଟ ଅପ୍ରୁଭ!', '{greeting}
 {hype}
 ଆଡମିନ ହଁ କହିଲେ। ତୁମ {role} ଆକାଉଣ୍ଟ ଅପ୍ରୁଭ। ✅
 ଏବେ କାମ ତୁମକୁ ଖୋଜିପାରିବ।
 ଅଟକିଲେ {support}
 {voice}
-{closer}$body$),
-($$ev$account_approved$ev$,$lang$or$lang$,$ch$email$ch$,$aud$worker$aud$,$sub$✅ {name}, ଆକାଉଣ୍ଟ ଅପ୍ରୁଭ ହୋଇଗଲା!$sub$,$body${greeting}
+{closer}'),
+('account_approved', 'or', 'email', 'worker', '✅ {name}, ଆକାଉଣ୍ଟ ଅପ୍ରୁଭ ହୋଇଗଲା!', '{greeting}
 
 {hype}
 
@@ -4167,15 +4166,15 @@ KaaamNow ടീം ❤️$body$),
 {closer}
 
 ଭଲପାଇ,
-ଟିମ KaaamNow ❤️$body$),
-($$ev$account_approved$ev$,$lang$or$lang$,$ch$whatsapp$ch$,$aud$business$aud$,$sub$✅ ଆକାଉଣ୍ଟ ଅପ୍ରୁଭ!$sub$,$body${greeting}
+ଟିମ KaaamNow ❤️'),
+('account_approved', 'or', 'whatsapp', 'business', '✅ ଆକାଉଣ୍ଟ ଅପ୍ରୁଭ!', '{greeting}
 {hype}
 ଆଡମିନ ହଁ କହିଲେ। ତୁମ {role} ଆକାଉଣ୍ଟ ଅପ୍ରୁଭ। ✅
 ଏବେ ୱର୍କର ତୁମକୁ ଦେଖିପାରିବେ।
 ଅଟକିଲେ {support}
 {voice}
-{closer}$body$),
-($$ev$account_approved$ev$,$lang$or$lang$,$ch$email$ch$,$aud$business$aud$,$sub$✅ {name}, ବିଜନେସ ଅପ୍ରୁଭ ହୋଇଗଲା!$sub$,$body${greeting}
+{closer}'),
+('account_approved', 'or', 'email', 'business', '✅ {name}, ବିଜନେସ ଅପ୍ରୁଭ ହୋଇଗଲା!', '{greeting}
 
 {hype}
 
@@ -4190,15 +4189,15 @@ KaaamNow ടീം ❤️$body$),
 {closer}
 
 ଭଲପାଇ,
-ଟିମ KaaamNow ❤️$body$),
-($$ev$account_approved$ev$,$lang$ur$lang$,$ch$whatsapp$ch$,$aud$worker$aud$,$sub$✅ اکاؤنٹ اپروو!$sub$,$body${greeting}
+ଟିମ KaaamNow ❤️'),
+('account_approved', 'ur', 'whatsapp', 'worker', '✅ اکاؤنٹ اپروو!', '{greeting}
 {hype}
 ایڈمن نے ہاں کہہ دی۔ تمہارا {role} اکاؤنٹ اپروو ہے۔ ✅
 اب کام تمہیں ڈھونڈ سکتا ہے۔
 اٹکو تو {support}
 {voice}
-{closer}$body$),
-($$ev$account_approved$ev$,$lang$ur$lang$,$ch$email$ch$,$aud$worker$aud$,$sub$✅ {name}، اکاؤنٹ اپروو ہو گیا!$sub$,$body${greeting}
+{closer}'),
+('account_approved', 'ur', 'email', 'worker', '✅ {name}، اکاؤنٹ اپروو ہو گیا!', '{greeting}
 
 {hype}
 
@@ -4213,15 +4212,15 @@ KaaamNow ടീം ❤️$body$),
 {closer}
 
 پیار کے ساتھ,
-ٹیم KaaamNow ❤️$body$),
-($$ev$account_approved$ev$,$lang$ur$lang$,$ch$whatsapp$ch$,$aud$business$aud$,$sub$✅ اکاؤنٹ اپروو!$sub$,$body${greeting}
+ٹیم KaaamNow ❤️'),
+('account_approved', 'ur', 'whatsapp', 'business', '✅ اکاؤنٹ اپروو!', '{greeting}
 {hype}
 ایڈمن نے ہاں کہہ دی۔ تمہارا {role} اکاؤنٹ اپروو ہے۔ ✅
 اب ورکر تمہیں دیکھ سکتے ہیں۔
 اٹکو تو {support}
 {voice}
-{closer}$body$),
-($$ev$account_approved$ev$,$lang$ur$lang$,$ch$email$ch$,$aud$business$aud$,$sub$✅ {name}، بزنس اپروو ہو گیا!$sub$,$body${greeting}
+{closer}'),
+('account_approved', 'ur', 'email', 'business', '✅ {name}، بزنس اپروو ہو گیا!', '{greeting}
 
 {hype}
 
@@ -4236,7 +4235,7 @@ KaaamNow ടീം ❤️$body$),
 {closer}
 
 پیار کے ساتھ,
-ٹیم KaaamNow ❤️$body$)
+ٹیم KaaamNow ❤️')
 ) AS seed(event, language_code, channel, audience, subject, body)
 WHERE NOT EXISTS (
     SELECT 1 FROM customer_messages existing
@@ -4246,24 +4245,23 @@ WHERE NOT EXISTS (
       AND existing.audience = seed.audience::varchar
 );
 
-
 INSERT INTO customer_messages (event, language_code, channel, audience, subject, body)
 SELECT seed.event::varchar, seed.language_code::varchar, seed.channel::varchar,
        seed.audience::varchar, seed.subject::varchar, seed.body
 FROM (VALUES
-($$ev$account_rejected$ev$,$lang$en$lang$,$ch$whatsapp$ch$,$aud$worker$aud$,$sub$👀 One fix, then you're in$sub$,$body${greeting}
+('account_rejected', 'en', 'whatsapp', 'worker', '👀 One fix, then you''re in', '{greeting}
 {hype}
-Admin couldn't approve the {role} account yet.
+Admin couldn''t approve the {role} account yet.
 Reason: {reason}
 Fix that, then it can be checked again.
 Stuck? {support}
 {voice}
-{closer}$body$),
-($$ev$account_rejected$ev$,$lang$en$lang$,$ch$email$ch$,$aud$worker$aud$,$sub$👀 {name}, one fix and you're back in$sub$,$body${greeting}
+{closer}'),
+('account_rejected', 'en', 'email', 'worker', '👀 {name}, one fix and you''re back in', '{greeting}
 
 {hype}
 
-An admin looked at your {role} account and couldn't approve it yet.
+An admin looked at your {role} account and couldn''t approve it yet.
 
 Reason: {reason}
 
@@ -4274,20 +4272,20 @@ Fix that and send it back. If the note is confusing, write to {support}.
 {closer}
 
 Lots of loveeeeee,
-Team KaaamNow ❤️$body$),
-($$ev$account_rejected$ev$,$lang$en$lang$,$ch$whatsapp$ch$,$aud$business$aud$,$sub$👀 One fix on the business$sub$,$body${greeting}
+Team KaaamNow ❤️'),
+('account_rejected', 'en', 'whatsapp', 'business', '👀 One fix on the business', '{greeting}
 {hype}
-Admin couldn't approve the {role} account yet.
+Admin couldn''t approve the {role} account yet.
 Reason: {reason}
 Fix that, then workers can see you.
 Stuck? {support}
 {voice}
-{closer}$body$),
-($$ev$account_rejected$ev$,$lang$en$lang$,$ch$email$ch$,$aud$business$aud$,$sub$👀 {name}, the business needs one fix$sub$,$body${greeting}
+{closer}'),
+('account_rejected', 'en', 'email', 'business', '👀 {name}, the business needs one fix', '{greeting}
 
 {hype}
 
-An admin looked at your {role} account and couldn't approve it yet.
+An admin looked at your {role} account and couldn''t approve it yet.
 
 Reason: {reason}
 
@@ -4298,16 +4296,16 @@ Fix that and send it back. Workers stay hidden until this is sorted. If the note
 {closer}
 
 Lots of loveeeeee,
-Team KaaamNow ❤️$body$),
-($$ev$account_rejected$ev$,$lang$hi$lang$,$ch$whatsapp$ch$,$aud$worker$aud$,$sub$👀 एक ठीक, फिर तुम अंदर$sub$,$body${greeting}
+Team KaaamNow ❤️'),
+('account_rejected', 'hi', 'whatsapp', 'worker', '👀 एक ठीक, फिर तुम अंदर', '{greeting}
 {hype}
 एडमिन अभी {role} अकाउंट अप्रूव नहीं कर पाया।
 वजह: {reason}
 इसे ठीक करो, फिर दोबारा देखा जाएगा।
 अटको तो {support}
 {voice}
-{closer}$body$),
-($$ev$account_rejected$ev$,$lang$hi$lang$,$ch$email$ch$,$aud$worker$aud$,$sub$👀 {name}, एक ठीक और तुम वापस अंदर$sub$,$body${greeting}
+{closer}'),
+('account_rejected', 'hi', 'email', 'worker', '👀 {name}, एक ठीक और तुम वापस अंदर', '{greeting}
 
 {hype}
 
@@ -4322,16 +4320,16 @@ Team KaaamNow ❤️$body$),
 {closer}
 
 प्यार सहित,
-टीम KaaamNow ❤️$body$),
-($$ev$account_rejected$ev$,$lang$hi$lang$,$ch$whatsapp$ch$,$aud$business$aud$,$sub$👀 बिज़नेस पर एक ठीक$sub$,$body${greeting}
+टीम KaaamNow ❤️'),
+('account_rejected', 'hi', 'whatsapp', 'business', '👀 बिज़नेस पर एक ठीक', '{greeting}
 {hype}
 एडमिन अभी {role} अकाउंट अप्रूव नहीं कर पाया।
 वजह: {reason}
 इसे ठीक करो, फिर वर्कर तुम्हें देख पाएँगे।
 अटको तो {support}
 {voice}
-{closer}$body$),
-($$ev$account_rejected$ev$,$lang$hi$lang$,$ch$email$ch$,$aud$business$aud$,$sub$👀 {name}, बिज़नेस में एक ठीक चाहिए$sub$,$body${greeting}
+{closer}'),
+('account_rejected', 'hi', 'email', 'business', '👀 {name}, बिज़नेस में एक ठीक चाहिए', '{greeting}
 
 {hype}
 
@@ -4346,16 +4344,16 @@ Team KaaamNow ❤️$body$),
 {closer}
 
 प्यार सहित,
-टीम KaaamNow ❤️$body$),
-($$ev$account_rejected$ev$,$lang$ta$lang$,$ch$whatsapp$ch$,$aud$worker$aud$,$sub$👀 ஒண்ணு சரி, அப்புறம் உள்ளே$sub$,$body${greeting}
+टीम KaaamNow ❤️'),
+('account_rejected', 'ta', 'whatsapp', 'worker', '👀 ஒண்ணு சரி, அப்புறம் உள்ளே', '{greeting}
 {hype}
 அட்மின் இன்னும் {role} அக்கவுண்ட்டை அப்ரூவ் பண்ணல.
 காரணம்: {reason}
 இதை சரி பண்ணுங்க, மறுபடியும் பார்ப்போம்.
 சிக்கினா {support}
 {voice}
-{closer}$body$),
-($$ev$account_rejected$ev$,$lang$ta$lang$,$ch$email$ch$,$aud$worker$aud$,$sub$👀 {name}, ஒண்ணு சரி பண்ணா உள்ளே$sub$,$body${greeting}
+{closer}'),
+('account_rejected', 'ta', 'email', 'worker', '👀 {name}, ஒண்ணு சரி பண்ணா உள்ளே', '{greeting}
 
 {hype}
 
@@ -4370,16 +4368,16 @@ Team KaaamNow ❤️$body$),
 {closer}
 
 அன்புடன்,
-KaaamNow குழு ❤️$body$),
-($$ev$account_rejected$ev$,$lang$ta$lang$,$ch$whatsapp$ch$,$aud$business$aud$,$sub$👀 பிஸினஸ்ல ஒண்ணு சரி$sub$,$body${greeting}
+KaaamNow குழு ❤️'),
+('account_rejected', 'ta', 'whatsapp', 'business', '👀 பிஸினஸ்ல ஒண்ணு சரி', '{greeting}
 {hype}
 அட்மின் இன்னும் {role} அக்கவுண்ட்டை அப்ரூவ் பண்ணல.
 காரணம்: {reason}
 இதை சரி பண்ணினா வொர்க்கர் உங்களை பார்ப்பாங்க.
 சிக்கினா {support}
 {voice}
-{closer}$body$),
-($$ev$account_rejected$ev$,$lang$ta$lang$,$ch$email$ch$,$aud$business$aud$,$sub$👀 {name}, பிஸினஸ்ல ஒண்ணு சரி பண்ணணும்$sub$,$body${greeting}
+{closer}'),
+('account_rejected', 'ta', 'email', 'business', '👀 {name}, பிஸினஸ்ல ஒண்ணு சரி பண்ணணும்', '{greeting}
 
 {hype}
 
@@ -4394,16 +4392,16 @@ KaaamNow குழு ❤️$body$),
 {closer}
 
 அன்புடன்,
-KaaamNow குழு ❤️$body$),
-($$ev$account_rejected$ev$,$lang$te$lang$,$ch$whatsapp$ch$,$aud$worker$aud$,$sub$👀 ఒకటి సరిచేయి, అప్పుడు లోపల$sub$,$body${greeting}
+KaaamNow குழு ❤️'),
+('account_rejected', 'te', 'whatsapp', 'worker', '👀 ఒకటి సరిచేయి, అప్పుడు లోపల', '{greeting}
 {hype}
 అడ్మిన్ ఇంకా {role} అకౌంట్‌ను అప్రూవ్ చేయలేదు.
 కారణం: {reason}
 దీన్ని సరిచేయండి, మళ్లీ చూస్తాం.
 ఇరుక్కుంటే {support}
 {voice}
-{closer}$body$),
-($$ev$account_rejected$ev$,$lang$te$lang$,$ch$email$ch$,$aud$worker$aud$,$sub$👀 {name}, ఒకటి సరిచేస్తే లోపల$sub$,$body${greeting}
+{closer}'),
+('account_rejected', 'te', 'email', 'worker', '👀 {name}, ఒకటి సరిచేస్తే లోపల', '{greeting}
 
 {hype}
 
@@ -4418,16 +4416,16 @@ KaaamNow குழு ❤️$body$),
 {closer}
 
 ప్రేమతో,
-KaaamNow బృందం ❤️$body$),
-($$ev$account_rejected$ev$,$lang$te$lang$,$ch$whatsapp$ch$,$aud$business$aud$,$sub$👀 బిజినెస్‌లో ఒకటి సరిచేయి$sub$,$body${greeting}
+KaaamNow బృందం ❤️'),
+('account_rejected', 'te', 'whatsapp', 'business', '👀 బిజినెస్‌లో ఒకటి సరిచేయి', '{greeting}
 {hype}
 అడ్మిన్ ఇంకా {role} అకౌంట్‌ను అప్రూవ్ చేయలేదు.
 కారణం: {reason}
 దీన్ని సరిచేస్తే వర్కర్లు మిమ్మల్ని చూస్తారు.
 ఇరుక్కుంటే {support}
 {voice}
-{closer}$body$),
-($$ev$account_rejected$ev$,$lang$te$lang$,$ch$email$ch$,$aud$business$aud$,$sub$👀 {name}, బిజినెస్‌లో ఒకటి సరిచేయాలి$sub$,$body${greeting}
+{closer}'),
+('account_rejected', 'te', 'email', 'business', '👀 {name}, బిజినెస్‌లో ఒకటి సరిచేయాలి', '{greeting}
 
 {hype}
 
@@ -4442,16 +4440,16 @@ KaaamNow బృందం ❤️$body$),
 {closer}
 
 ప్రేమతో,
-KaaamNow బృందం ❤️$body$),
-($$ev$account_rejected$ev$,$lang$kn$lang$,$ch$whatsapp$ch$,$aud$worker$aud$,$sub$👀 ಒಂದು ಸರಿ, ಆಮೇಲೆ ಒಳಗೆ$sub$,$body${greeting}
+KaaamNow బృందం ❤️'),
+('account_rejected', 'kn', 'whatsapp', 'worker', '👀 ಒಂದು ಸರಿ, ಆಮೇಲೆ ಒಳಗೆ', '{greeting}
 {hype}
 ಅಡ್ಮಿನ್ ಇನ್ನೂ {role} ಖಾತೆಯನ್ನು ಅಪ್ರೂವ್ ಮಾಡಿಲ್ಲ.
 ಕಾರಣ: {reason}
 ಇದನ್ನು ಸರಿಪಡಿಸಿ, ಮತ್ತೆ ನೋಡ್ತೇವೆ.
 ಸಿಕ್ಕಿದರೆ {support}
 {voice}
-{closer}$body$),
-($$ev$account_rejected$ev$,$lang$kn$lang$,$ch$email$ch$,$aud$worker$aud$,$sub$👀 {name}, ಒಂದು ಸರಿಪಡಿಸಿದರೆ ಒಳಗೆ$sub$,$body${greeting}
+{closer}'),
+('account_rejected', 'kn', 'email', 'worker', '👀 {name}, ಒಂದು ಸರಿಪಡಿಸಿದರೆ ಒಳಗೆ', '{greeting}
 
 {hype}
 
@@ -4466,16 +4464,16 @@ KaaamNow బృందం ❤️$body$),
 {closer}
 
 ಪ್ರೀತಿಯಿಂದ,
-KaaamNow ತಂಡ ❤️$body$),
-($$ev$account_rejected$ev$,$lang$kn$lang$,$ch$whatsapp$ch$,$aud$business$aud$,$sub$👀 ಬಿಸಿನೆಸ್‌ನಲ್ಲಿ ಒಂದು ಸರಿ$sub$,$body${greeting}
+KaaamNow ತಂಡ ❤️'),
+('account_rejected', 'kn', 'whatsapp', 'business', '👀 ಬಿಸಿನೆಸ್‌ನಲ್ಲಿ ಒಂದು ಸರಿ', '{greeting}
 {hype}
 ಅಡ್ಮಿನ್ ಇನ್ನೂ {role} ಖಾತೆಯನ್ನು ಅಪ್ರೂವ್ ಮಾಡಿಲ್ಲ.
 ಕಾರಣ: {reason}
 ಇದನ್ನು ಸರಿಪಡಿಸಿದರೆ ವರ್ಕರ್ ನಿಮ್ಮನ್ನು ನೋಡ್ತಾರೆ.
 ಸಿಕ್ಕಿದರೆ {support}
 {voice}
-{closer}$body$),
-($$ev$account_rejected$ev$,$lang$kn$lang$,$ch$email$ch$,$aud$business$aud$,$sub$👀 {name}, ಬಿಸಿನೆಸ್‌ಗೆ ಒಂದು ಸರಿ ಬೇಕು$sub$,$body${greeting}
+{closer}'),
+('account_rejected', 'kn', 'email', 'business', '👀 {name}, ಬಿಸಿನೆಸ್‌ಗೆ ಒಂದು ಸರಿ ಬೇಕು', '{greeting}
 
 {hype}
 
@@ -4490,16 +4488,16 @@ KaaamNow ತಂಡ ❤️$body$),
 {closer}
 
 ಪ್ರೀತಿಯಿಂದ,
-KaaamNow ತಂಡ ❤️$body$),
-($$ev$account_rejected$ev$,$lang$ml$lang$,$ch$whatsapp$ch$,$aud$worker$aud$,$sub$👀 ഒന്ന് ശരി, പിന്നെ അകത്ത്$sub$,$body${greeting}
+KaaamNow ತಂಡ ❤️'),
+('account_rejected', 'ml', 'whatsapp', 'worker', '👀 ഒന്ന് ശരി, പിന്നെ അകത്ത്', '{greeting}
 {hype}
 അഡ്മിൻ ഇനിയും {role} അക്കൗണ്ട് അപ്രൂവ് ചെയ്തിട്ടില്ല.
 കാരണം: {reason}
 ഇത് ശരിയാക്കൂ, ഞങ്ങൾ വീണ്ടും നോക്കാം.
 കുഴഞ്ഞാൽ {support}
 {voice}
-{closer}$body$),
-($$ev$account_rejected$ev$,$lang$ml$lang$,$ch$email$ch$,$aud$worker$aud$,$sub$👀 {name}, ഒന്ന് ശരിയാക്കിയാൽ അകത്ത്$sub$,$body${greeting}
+{closer}'),
+('account_rejected', 'ml', 'email', 'worker', '👀 {name}, ഒന്ന് ശരിയാക്കിയാൽ അകത്ത്', '{greeting}
 
 {hype}
 
@@ -4514,16 +4512,16 @@ KaaamNow ತಂಡ ❤️$body$),
 {closer}
 
 സ്നേഹത്തോടെ,
-KaaamNow ടീം ❤️$body$),
-($$ev$account_rejected$ev$,$lang$ml$lang$,$ch$whatsapp$ch$,$aud$business$aud$,$sub$👀 ബിസിനസിൽ ഒന്ന് ശരി$sub$,$body${greeting}
+KaaamNow ടീം ❤️'),
+('account_rejected', 'ml', 'whatsapp', 'business', '👀 ബിസിനസിൽ ഒന്ന് ശരി', '{greeting}
 {hype}
 അഡ്മിൻ ഇനിയും {role} അക്കൗണ്ട് അപ്രൂവ് ചെയ്തിട്ടില്ല.
 കാരണം: {reason}
 ഇത് ശരിയാക്കിയാൽ വർക്കർമാർ നിങ്ങളെ കാണും.
 കുഴഞ്ഞാൽ {support}
 {voice}
-{closer}$body$),
-($$ev$account_rejected$ev$,$lang$ml$lang$,$ch$email$ch$,$aud$business$aud$,$sub$👀 {name}, ബിസിനസിന് ഒന്ന് ശരി വേണം$sub$,$body${greeting}
+{closer}'),
+('account_rejected', 'ml', 'email', 'business', '👀 {name}, ബിസിനസിന് ഒന്ന് ശരി വേണം', '{greeting}
 
 {hype}
 
@@ -4538,16 +4536,16 @@ KaaamNow ടീം ❤️$body$),
 {closer}
 
 സ്നേഹത്തോടെ,
-KaaamNow ടീം ❤️$body$),
-($$ev$account_rejected$ev$,$lang$mr$lang$,$ch$whatsapp$ch$,$aud$worker$aud$,$sub$👀 एक ठीक, मग आत$sub$,$body${greeting}
+KaaamNow ടീം ❤️'),
+('account_rejected', 'mr', 'whatsapp', 'worker', '👀 एक ठीक, मग आत', '{greeting}
 {hype}
 अॅडमिन अजून {role} अकाउंट अप्रूव्ह करू शकला नाही.
 कारण: {reason}
 हे ठीक कर, मग पुन्हा बघू.
 अडकलंस तर {support}
 {voice}
-{closer}$body$),
-($$ev$account_rejected$ev$,$lang$mr$lang$,$ch$email$ch$,$aud$worker$aud$,$sub$👀 {name}, एक ठीक केलं की आत$sub$,$body${greeting}
+{closer}'),
+('account_rejected', 'mr', 'email', 'worker', '👀 {name}, एक ठीक केलं की आत', '{greeting}
 
 {hype}
 
@@ -4562,16 +4560,16 @@ KaaamNow ടീം ❤️$body$),
 {closer}
 
 प्रेमाने,
-टीम KaaamNow ❤️$body$),
-($$ev$account_rejected$ev$,$lang$mr$lang$,$ch$whatsapp$ch$,$aud$business$aud$,$sub$👀 बिझनेसवर एक ठीक$sub$,$body${greeting}
+टीम KaaamNow ❤️'),
+('account_rejected', 'mr', 'whatsapp', 'business', '👀 बिझनेसवर एक ठीक', '{greeting}
 {hype}
 अॅडमिन अजून {role} अकाउंट अप्रूव्ह करू शकला नाही.
 कारण: {reason}
 हे ठीक केलंस की वर्कर तुला पाहतील.
 अडकलंस तर {support}
 {voice}
-{closer}$body$),
-($$ev$account_rejected$ev$,$lang$mr$lang$,$ch$email$ch$,$aud$business$aud$,$sub$👀 {name}, बिझनेसला एक ठीक हवं$sub$,$body${greeting}
+{closer}'),
+('account_rejected', 'mr', 'email', 'business', '👀 {name}, बिझनेसला एक ठीक हवं', '{greeting}
 
 {hype}
 
@@ -4586,16 +4584,16 @@ KaaamNow ടീം ❤️$body$),
 {closer}
 
 प्रेमाने,
-टीम KaaamNow ❤️$body$),
-($$ev$account_rejected$ev$,$lang$bn$lang$,$ch$whatsapp$ch$,$aud$worker$aud$,$sub$👀 একটা ঠিক, তারপর ভেতরে$sub$,$body${greeting}
+टीम KaaamNow ❤️'),
+('account_rejected', 'bn', 'whatsapp', 'worker', '👀 একটা ঠিক, তারপর ভেতরে', '{greeting}
 {hype}
 অ্যাডমিন এখনো {role} অ্যাকাউন্ট অ্যাপ্রুভ করতে পারেননি।
 কারণ: {reason}
 এটা ঠিক করো, তারপর আবার দেখা হবে।
 আটকালে {support}
 {voice}
-{closer}$body$),
-($$ev$account_rejected$ev$,$lang$bn$lang$,$ch$email$ch$,$aud$worker$aud$,$sub$👀 {name}, একটা ঠিক করলে ভেতরে$sub$,$body${greeting}
+{closer}'),
+('account_rejected', 'bn', 'email', 'worker', '👀 {name}, একটা ঠিক করলে ভেতরে', '{greeting}
 
 {hype}
 
@@ -4610,16 +4608,16 @@ KaaamNow ടീം ❤️$body$),
 {closer}
 
 ভালোবেসে,
-টিম KaaamNow ❤️$body$),
-($$ev$account_rejected$ev$,$lang$bn$lang$,$ch$whatsapp$ch$,$aud$business$aud$,$sub$👀 বিজনেসে একটা ঠিক$sub$,$body${greeting}
+টিম KaaamNow ❤️'),
+('account_rejected', 'bn', 'whatsapp', 'business', '👀 বিজনেসে একটা ঠিক', '{greeting}
 {hype}
 অ্যাডমিন এখনো {role} অ্যাকাউন্ট অ্যাপ্রুভ করতে পারেননি।
 কারণ: {reason}
 এটা ঠিক করলে ওয়ার্কার তোমাকে দেখতে পারবে।
 আটকালে {support}
 {voice}
-{closer}$body$),
-($$ev$account_rejected$ev$,$lang$bn$lang$,$ch$email$ch$,$aud$business$aud$,$sub$👀 {name}, বিজনেসে একটা ঠিক লাগবে$sub$,$body${greeting}
+{closer}'),
+('account_rejected', 'bn', 'email', 'business', '👀 {name}, বিজনেসে একটা ঠিক লাগবে', '{greeting}
 
 {hype}
 
@@ -4634,16 +4632,16 @@ KaaamNow ടീം ❤️$body$),
 {closer}
 
 ভালোবেসে,
-টিম KaaamNow ❤️$body$),
-($$ev$account_rejected$ev$,$lang$gu$lang$,$ch$whatsapp$ch$,$aud$worker$aud$,$sub$👀 એક સુધારો, પછી અંદર$sub$,$body${greeting}
+টিম KaaamNow ❤️'),
+('account_rejected', 'gu', 'whatsapp', 'worker', '👀 એક સુધારો, પછી અંદર', '{greeting}
 {hype}
 એડમિન હજી {role} એકાઉન્ટ અપ્રૂવ કરી શક્યા નથી.
 કારણ: {reason}
 આ સુધારો, પછી ફરી જોવાશે.
 અટકો તો {support}
 {voice}
-{closer}$body$),
-($$ev$account_rejected$ev$,$lang$gu$lang$,$ch$email$ch$,$aud$worker$aud$,$sub$👀 {name}, એક સુધારો અને અંદર$sub$,$body${greeting}
+{closer}'),
+('account_rejected', 'gu', 'email', 'worker', '👀 {name}, એક સુધારો અને અંદર', '{greeting}
 
 {hype}
 
@@ -4658,16 +4656,16 @@ KaaamNow ടീം ❤️$body$),
 {closer}
 
 પ્રેમથી,
-ટીમ KaaamNow ❤️$body$),
-($$ev$account_rejected$ev$,$lang$gu$lang$,$ch$whatsapp$ch$,$aud$business$aud$,$sub$👀 બિઝનેસ પર એક સુધારો$sub$,$body${greeting}
+ટીમ KaaamNow ❤️'),
+('account_rejected', 'gu', 'whatsapp', 'business', '👀 બિઝનેસ પર એક સુધારો', '{greeting}
 {hype}
 એડમિન હજી {role} એકાઉન્ટ અપ્રૂવ કરી શક્યા નથી.
 કારણ: {reason}
 આ સુધારો તો વર્કર તમને જોઈ શકશે.
 અટકો તો {support}
 {voice}
-{closer}$body$),
-($$ev$account_rejected$ev$,$lang$gu$lang$,$ch$email$ch$,$aud$business$aud$,$sub$👀 {name}, બિઝનેસમાં એક સુધારો જોઈએ$sub$,$body${greeting}
+{closer}'),
+('account_rejected', 'gu', 'email', 'business', '👀 {name}, બિઝનેસમાં એક સુધારો જોઈએ', '{greeting}
 
 {hype}
 
@@ -4682,16 +4680,16 @@ KaaamNow ടീം ❤️$body$),
 {closer}
 
 પ્રેમથી,
-ટીમ KaaamNow ❤️$body$),
-($$ev$account_rejected$ev$,$lang$pa$lang$,$ch$whatsapp$ch$,$aud$worker$aud$,$sub$👀 ਇੱਕ ਠੀਕ, ਫਿਰ ਅੰਦਰ$sub$,$body${greeting}
+ટીમ KaaamNow ❤️'),
+('account_rejected', 'pa', 'whatsapp', 'worker', '👀 ਇੱਕ ਠੀਕ, ਫਿਰ ਅੰਦਰ', '{greeting}
 {hype}
 ਐਡਮਿਨ ਅਜੇ {role} ਅਕਾਊਂਟ ਅਪਰੂਵ ਨਹੀਂ ਕਰ ਸਕਿਆ।
 ਕਾਰਨ: {reason}
 ਇਹ ਠੀਕ ਕਰੋ, ਫਿਰ ਦੁਬਾਰਾ ਵੇਖਿਆ ਜਾਵੇਗਾ।
 ਅਟਕੋ ਤਾਂ {support}
 {voice}
-{closer}$body$),
-($$ev$account_rejected$ev$,$lang$pa$lang$,$ch$email$ch$,$aud$worker$aud$,$sub$👀 {name}, ਇੱਕ ਠੀਕ ਅਤੇ ਅੰਦਰ$sub$,$body${greeting}
+{closer}'),
+('account_rejected', 'pa', 'email', 'worker', '👀 {name}, ਇੱਕ ਠੀਕ ਅਤੇ ਅੰਦਰ', '{greeting}
 
 {hype}
 
@@ -4706,16 +4704,16 @@ KaaamNow ടീം ❤️$body$),
 {closer}
 
 ਪਿਆਰ ਸਹਿਤ,
-ਟੀਮ KaaamNow ❤️$body$),
-($$ev$account_rejected$ev$,$lang$pa$lang$,$ch$whatsapp$ch$,$aud$business$aud$,$sub$👀 ਬਿਜ਼ਨਸ ਤੇ ਇੱਕ ਠੀਕ$sub$,$body${greeting}
+ਟੀਮ KaaamNow ❤️'),
+('account_rejected', 'pa', 'whatsapp', 'business', '👀 ਬਿਜ਼ਨਸ ਤੇ ਇੱਕ ਠੀਕ', '{greeting}
 {hype}
 ਐਡਮਿਨ ਅਜੇ {role} ਅਕਾਊਂਟ ਅਪਰੂਵ ਨਹੀਂ ਕਰ ਸਕਿਆ।
 ਕਾਰਨ: {reason}
 ਇਹ ਠੀਕ ਕਰੋ, ਫਿਰ ਵਰਕਰ ਤੁਹਾਨੂੰ ਵੇਖ ਸਕਣਗੇ।
 ਅਟਕੋ ਤਾਂ {support}
 {voice}
-{closer}$body$),
-($$ev$account_rejected$ev$,$lang$pa$lang$,$ch$email$ch$,$aud$business$aud$,$sub$👀 {name}, ਬਿਜ਼ਨਸ ਵਿੱਚ ਇੱਕ ਠੀਕ ਚਾਹੀਦੀ$sub$,$body${greeting}
+{closer}'),
+('account_rejected', 'pa', 'email', 'business', '👀 {name}, ਬਿਜ਼ਨਸ ਵਿੱਚ ਇੱਕ ਠੀਕ ਚਾਹੀਦੀ', '{greeting}
 
 {hype}
 
@@ -4730,16 +4728,16 @@ KaaamNow ടീം ❤️$body$),
 {closer}
 
 ਪਿਆਰ ਸਹਿਤ,
-ਟੀਮ KaaamNow ❤️$body$),
-($$ev$account_rejected$ev$,$lang$or$lang$,$ch$whatsapp$ch$,$aud$worker$aud$,$sub$👀 ଗୋଟିଏ ଠିକ, ପରେ ଭିତରେ$sub$,$body${greeting}
+ਟੀਮ KaaamNow ❤️'),
+('account_rejected', 'or', 'whatsapp', 'worker', '👀 ଗୋଟିଏ ଠିକ, ପରେ ଭିତରେ', '{greeting}
 {hype}
 ଆଡମିନ ଏଯାଏଁ {role} ଆକାଉଣ୍ଟ ଅପ୍ରୁଭ କରିପାରିଲେ ନାହିଁ।
 କାରଣ: {reason}
 ଏହା ଠିକ କର, ପୁଣି ଦେଖାଯିବ।
 ଅଟକିଲେ {support}
 {voice}
-{closer}$body$),
-($$ev$account_rejected$ev$,$lang$or$lang$,$ch$email$ch$,$aud$worker$aud$,$sub$👀 {name}, ଗୋଟିଏ ଠିକ କଲେ ଭିତରେ$sub$,$body${greeting}
+{closer}'),
+('account_rejected', 'or', 'email', 'worker', '👀 {name}, ଗୋଟିଏ ଠିକ କଲେ ଭିତରେ', '{greeting}
 
 {hype}
 
@@ -4754,16 +4752,16 @@ KaaamNow ടീം ❤️$body$),
 {closer}
 
 ଭଲପାଇ,
-ଟିମ KaaamNow ❤️$body$),
-($$ev$account_rejected$ev$,$lang$or$lang$,$ch$whatsapp$ch$,$aud$business$aud$,$sub$👀 ବିଜନେସରେ ଗୋଟିଏ ଠିକ$sub$,$body${greeting}
+ଟିମ KaaamNow ❤️'),
+('account_rejected', 'or', 'whatsapp', 'business', '👀 ବିଜନେସରେ ଗୋଟିଏ ଠିକ', '{greeting}
 {hype}
 ଆଡମିନ ଏଯାଏଁ {role} ଆକାଉଣ୍ଟ ଅପ୍ରୁଭ କରିପାରିଲେ ନାହିଁ।
 କାରଣ: {reason}
 ଏହା ଠିକ କଲେ ୱର୍କର ତୁମକୁ ଦେଖିପାରିବେ।
 ଅଟକିଲେ {support}
 {voice}
-{closer}$body$),
-($$ev$account_rejected$ev$,$lang$or$lang$,$ch$email$ch$,$aud$business$aud$,$sub$👀 {name}, ବିଜନେସରେ ଗୋଟିଏ ଠିକ ଦରକାର$sub$,$body${greeting}
+{closer}'),
+('account_rejected', 'or', 'email', 'business', '👀 {name}, ବିଜନେସରେ ଗୋଟିଏ ଠିକ ଦରକାର', '{greeting}
 
 {hype}
 
@@ -4778,16 +4776,16 @@ KaaamNow ടീം ❤️$body$),
 {closer}
 
 ଭଲପାଇ,
-ଟିମ KaaamNow ❤️$body$),
-($$ev$account_rejected$ev$,$lang$ur$lang$,$ch$whatsapp$ch$,$aud$worker$aud$,$sub$👀 ایک ٹھیک، پھر اندر$sub$,$body${greeting}
+ଟିମ KaaamNow ❤️'),
+('account_rejected', 'ur', 'whatsapp', 'worker', '👀 ایک ٹھیک، پھر اندر', '{greeting}
 {hype}
 ایڈمن ابھی {role} اکاؤنٹ اپروو نہیں کر سکا۔
 وجہ: {reason}
 اسے ٹھیک کرو، پھر دوبارہ دیکھا جائے گا۔
 اٹکو تو {support}
 {voice}
-{closer}$body$),
-($$ev$account_rejected$ev$,$lang$ur$lang$,$ch$email$ch$,$aud$worker$aud$,$sub$👀 {name}، ایک ٹھیک اور اندر$sub$,$body${greeting}
+{closer}'),
+('account_rejected', 'ur', 'email', 'worker', '👀 {name}، ایک ٹھیک اور اندر', '{greeting}
 
 {hype}
 
@@ -4802,16 +4800,16 @@ KaaamNow ടീം ❤️$body$),
 {closer}
 
 پیار کے ساتھ,
-ٹیم KaaamNow ❤️$body$),
-($$ev$account_rejected$ev$,$lang$ur$lang$,$ch$whatsapp$ch$,$aud$business$aud$,$sub$👀 بزنس پر ایک ٹھیک$sub$,$body${greeting}
+ٹیم KaaamNow ❤️'),
+('account_rejected', 'ur', 'whatsapp', 'business', '👀 بزنس پر ایک ٹھیک', '{greeting}
 {hype}
 ایڈمن ابھی {role} اکاؤنٹ اپروو نہیں کر سکا۔
 وجہ: {reason}
 اسے ٹھیک کرو، پھر ورکر تمہیں دیکھ سکیں گے۔
 اٹکو تو {support}
 {voice}
-{closer}$body$),
-($$ev$account_rejected$ev$,$lang$ur$lang$,$ch$email$ch$,$aud$business$aud$,$sub$👀 {name}، بزنس میں ایک ٹھیک چاہیے$sub$,$body${greeting}
+{closer}'),
+('account_rejected', 'ur', 'email', 'business', '👀 {name}، بزنس میں ایک ٹھیک چاہیے', '{greeting}
 
 {hype}
 
@@ -4826,7 +4824,7 @@ KaaamNow ടീം ❤️$body$),
 {closer}
 
 پیار کے ساتھ,
-ٹیم KaaamNow ❤️$body$)
+ٹیم KaaamNow ❤️')
 ) AS seed(event, language_code, channel, audience, subject, body)
 WHERE NOT EXISTS (
     SELECT 1 FROM customer_messages existing
