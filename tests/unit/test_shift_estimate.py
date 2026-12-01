@@ -30,7 +30,7 @@ def test_estimate_shows_tax_separately_from_commission_and_gateway() -> None:
     assert estimate.taxable_minor == 83_200
     assert estimate.tax_minor == 1_664
     assert estimate.total_minor == 80_000 + 3_200 + 1_664 + 1_664
-    assert estimate.worker_net_per_worker_minor == 40_000 - 1_600
+    assert estimate.worker_net_per_worker_minor == 40_000
 
 
 def test_estimate_without_tax_has_zero_tax() -> None:

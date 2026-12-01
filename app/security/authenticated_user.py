@@ -13,6 +13,7 @@ class AuthenticatedUser:
     user_id: UUID
     phone: str
     roles: tuple[str, ...]
+    session_id: UUID | None = None
 
     def has_role(self, role: str) -> bool:
         return role in self.roles

@@ -65,4 +65,6 @@ def business_charge(worker_subtotal_minor: int, rates: FeeRates) -> BusinessChar
 
 
 def worker_commission(pay_minor: int, rates: FeeRates) -> int:
-    return platform_fee(pay_minor, rates.worker_pct)
+    """Workers use KaaamNow free. Cancellation fines are a separate charge."""
+    del pay_minor, rates
+    return 0

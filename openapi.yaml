@@ -15353,6 +15353,7 @@ components:
             maxLength: 500
           - type: 'null'
           title: Note
+          description: Required when status is rejected. Shown to the worker or business.
       additionalProperties: false
       type: object
       required:

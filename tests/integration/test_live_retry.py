@@ -90,7 +90,7 @@ async def test_timeout_offers_a_retry_and_the_extra_pay_is_billed_at_the_end(  #
     boosted_base = (RATE + 2000) * MINUTES // 60
     requests = (await app_client.get(f"{WRK}/requests", headers=worker.headers)).json()
     offer = next(r for r in requests if r["booking_id"] == booking_id)
-    assert offer["worker_net_minor"] == boosted_base - boosted_base * 4 // 100
+    assert offer["worker_net_minor"] == boosted_base
 
     accepted = await app_client.post(f"{WRK}/requests/{booking_id}/accept", headers=worker.headers)
     assert accepted.status_code == 200, accepted.text

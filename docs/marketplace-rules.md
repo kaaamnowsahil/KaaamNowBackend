@@ -104,7 +104,7 @@ Business posts + pays  →  Worker applies (= booked instantly)  →  Shift happ
 ## 4. Fees and payment
 
 - Platform fee: **0**.
-- Commission: **4% from business + 4% from worker**, calculated on the booking amount.
+- Commission: **4% from the business** on the booking amount. Workers pay no platform charge.
 - Payment gateway charge (~2%): **paid by business**, added on top.
 - All money moves through the platform. Business pays upfront into escrow; worker is paid
   out after the shift is approved.
@@ -117,9 +117,8 @@ Example (₹800 booking):
 | Business commission 4% | ₹32 |
 | Gateway ~2% on ₹832 | ~₹17 |
 | **Business pays at posting** | **~₹849** |
-| Worker commission 4% | −₹32 |
-| **Worker receives** | **₹768** |
-| Platform earns | ₹64 |
+| **Worker receives** | **₹800** |
+| Platform earns | ₹32 |
 
 On any cancellation, the gateway charge is non-refundable; commission is
 refunded together with the refundable part of the booking amount.
@@ -174,9 +173,9 @@ what they paid after the fee.
 
 | Case | Business pays | Worker gets |
 |---|---|---|
-| Both agree to finish early | Actual worked hours | Actual worked hours − 4% |
+| Both agree to finish early | Actual worked hours | Actual worked hours |
 | Business stops the work / denies work without reason | 100% of booking | 80% of booking (remaining 20% to platform) |
-| Worker walks off / refuses to work | Actual worked hours only | Worked hours − 4%, minus penalty of 50% of booking amount |
+| Worker walks off / refuses to work | Actual worked hours only | Worked hours, minus a penalty of 50% of the booking amount |
 
 - When the worker walks off, the business also gets a free-fees voucher (§9).
 - Disputes ("who denied") go to support; admin decides and can override fees.
@@ -214,7 +213,7 @@ and the first Worker to accept is booked (several Workers can be booked on one r
 - **Hourly:** hourly rate × Work Duration. **Task:** one fixed task price.
 - Business pays upfront: Worker pay + **4% platform charge** + **2% tax** on (pay + platform
   charge). Live Work has no payment gateway charge.
-- Worker receives the pay minus the **4% platform charge**.
+- Worker receives the full pay. KaaamNow is free for workers.
 - Extra time is asked by the Business, accepted by the Worker and paid separately at
   **130%** of the hourly rate.
 

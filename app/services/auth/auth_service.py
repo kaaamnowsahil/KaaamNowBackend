@@ -400,7 +400,7 @@ async def password_login(body: PasswordLoginRequest) -> OtpVerifyResponse:
         user = await user_repository.get_auth_credentials(conn, phone)
     if user is None:
         burn_password_check(body.password)
-        raise AuthenticationError("Invalid phone number or password.", code="credentials_invalid")
+        raise not_found("account_not_found", MSG_ACCOUNT_NOT_FOUND)
     if not user["password_hash"]:
         burn_password_check(body.password)
         raise AuthenticationError("Invalid phone number or password.", code="credentials_invalid")
@@ -497,8 +497,16 @@ async def refresh_tokens(refresh_token: str) -> TokenPair:
                 user = await user_repository.get_user(conn, row["user_id"])
                 if user is None or not user["is_active"]:
                     raise forbidden("account_disabled", MSG_ACCOUNT_DISABLED)
+                if row["session_id"] is not None and not await auth_repository.auth_session_is_live(
+                    conn, row["session_id"]
+                ):
+                    raise AuthenticationError(MSG_REFRESH_INVALID, code="refresh_invalid")
                 tokens, _ = await issue_token_pair(
-                    conn, user_id=user["id"], phone=user["phone"], family_id=row["family_id"]
+                    conn,
+                    user_id=user["id"],
+                    phone=user["phone"],
+                    family_id=row["family_id"],
+                    session_id=row["session_id"],
                 )
                 return tokens
             if row["revoked_at"] is not None:
@@ -513,8 +521,16 @@ async def refresh_tokens(refresh_token: str) -> TokenPair:
                 user = await user_repository.get_user(conn, row["user_id"])
                 if user is None or not user["is_active"]:
                     raise forbidden("account_disabled", MSG_ACCOUNT_DISABLED)
+                if row["session_id"] is not None and not await auth_repository.auth_session_is_live(
+                    conn, row["session_id"]
+                ):
+                    raise AuthenticationError(MSG_REFRESH_INVALID, code="refresh_invalid")
                 tokens, new_id = await issue_token_pair(
-                    conn, user_id=user["id"], phone=user["phone"], family_id=row["family_id"]
+                    conn,
+                    user_id=user["id"],
+                    phone=user["phone"],
+                    family_id=row["family_id"],
+                    session_id=row["session_id"],
                 )
                 await auth_repository.mark_refresh_token_rotated(
                     conn, row["id"], replaced_by_id=new_id, now=now
@@ -524,8 +540,25 @@ async def refresh_tokens(refresh_token: str) -> TokenPair:
     return tokens
 
 
-async def logout(user_id: UUID, refresh_token: str) -> None:
+async def logout_user(user_id: UUID) -> None:
+    """End every session for this account so the next sign-in is not treated as another device."""
+    now = utc_now()
     async with get_pool().acquire() as conn:
-        await auth_repository.revoke_refresh_token(
-            conn, hash_refresh_token(refresh_token), user_id=user_id, now=utc_now()
-        )
+        async with conn.transaction():
+            await auth_repository.revoke_refresh_tokens_for_user(conn, user_id, now)
+            await auth_repository.revoke_auth_sessions_for_user(conn, user_id, now)
+
+
+async def logout(user_id: UUID, refresh_token: str) -> None:
+    del refresh_token
+    await logout_user(user_id)
+
+
+async def logout_refresh_token(refresh_token: str) -> None:
+    """Revoke the account session when the access cookie is already missing."""
+    token_hash = hash_refresh_token(refresh_token)
+    async with get_pool().acquire() as conn:
+        row = await auth_repository.lock_refresh_token(conn, token_hash)
+    if row is None:
+        return
+    await logout_user(row["user_id"])

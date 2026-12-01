@@ -7,6 +7,7 @@ from uuid import UUID
 import asyncpg
 
 from app.constants.content.content_route_strings import (
+    MSG_BANNER_NOT_FOUND,
     MSG_CONTENT_NOT_FOUND,
     MSG_FAQ_EXISTS,
     MSG_FAQ_NOT_FOUND,
@@ -20,8 +21,13 @@ from app.schemas.content.content_schemas import (
     AdminFaqCreate,
     AdminFaqUpdate,
     AdminTerms,
+    AdminPromoBanner,
     AdminTermsUpsert,
+    PromoBannerWrite,
 )
+from app.services.users.sources.photo_storage import delete_images, get_photo_storage, validate_image
+
+BANNER_IMAGE_FOLDER = "banners"
 
 
 def _faq(row: asyncpg.Record) -> AdminFaq:
@@ -90,6 +96,58 @@ async def upsert_terms(audience: str, body: AdminTermsUpsert, slug: str = SLUG_T
     async with get_pool().acquire() as conn:
         row = await content_repository.admin_upsert_page(conn, SLUG_TERMS, audience, values)
     return _terms(row)
+
+
+def _banner(row: asyncpg.Record) -> AdminPromoBanner:
+    return AdminPromoBanner.model_validate(dict(row))
+
+
+async def list_banners() -> list[AdminPromoBanner]:
+    async with get_pool().acquire() as conn:
+        rows = await content_repository.admin_list_banners(conn)
+    return [_banner(row) for row in rows]
+
+
+def _banner_values(body: PromoBannerWrite) -> dict:
+    values = body.model_dump()
+    values["title"] = values["title"].strip()
+    values["message"] = values["message"].strip()
+    values["link_url"] = (values.get("link_url") or "").strip() or None
+    values["image_url"] = (values.get("image_url") or "").strip() or None
+    return values
+
+
+async def save_banner_image(content_type: str, data: bytes) -> str:
+    extension = validate_image(content_type, data)
+    return await get_photo_storage().save(BANNER_IMAGE_FOLDER, data, extension)
+
+
+async def create_banner(body: PromoBannerWrite) -> AdminPromoBanner:
+    async with get_pool().acquire() as conn:
+        row = await content_repository.admin_insert_banner(conn, _banner_values(body))
+    return _banner(row)
+
+
+async def update_banner(banner_id: UUID, body: PromoBannerWrite) -> AdminPromoBanner:
+    values = _banner_values(body)
+    async with get_pool().acquire() as conn:
+        previous = await content_repository.admin_get_banner(conn, banner_id)
+        if previous is None:
+            raise not_found("banner_not_found", MSG_BANNER_NOT_FOUND)
+        row = await content_repository.admin_update_banner(conn, banner_id, values)
+    if row is None:
+        raise not_found("banner_not_found", MSG_BANNER_NOT_FOUND)
+    if previous["image_url"] and previous["image_url"] != row["image_url"]:
+        await delete_images([previous["image_url"]])
+    return _banner(row)
+
+
+async def delete_banner(banner_id: UUID) -> None:
+    async with get_pool().acquire() as conn:
+        deleted = await content_repository.admin_delete_banner(conn, banner_id)
+    if deleted is None:
+        raise not_found("banner_not_found", MSG_BANNER_NOT_FOUND)
+    await delete_images([deleted["image_url"]])
 
 
 async def delete_terms(audience: str) -> None:

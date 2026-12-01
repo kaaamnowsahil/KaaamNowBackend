@@ -122,6 +122,41 @@ class EmergencyTicketCreate(BaseModel):
     message: str = Field(default="", max_length=4000)
 
 
+BannerSurface = Literal["landing", "worker", "business"]
+
+
+class PromoBanner(BaseModel):
+    id: UUID
+    surface: BannerSurface
+    title: str
+    message: str
+    link_url: str | None = None
+    image_url: str | None = None
+    sort_order: int
+
+
+class AdminPromoBanner(PromoBanner):
+    is_active: bool
+    created_at: datetime
+    updated_at: datetime
+
+
+class BannerImageUpload(BaseModel):
+    image_url: str
+
+
+class PromoBannerWrite(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    surface: BannerSurface
+    title: str = Field(min_length=1, max_length=80)
+    message: str = Field(min_length=1, max_length=240)
+    link_url: str | None = Field(default=None, max_length=300)
+    image_url: str | None = Field(default=None, max_length=2000)
+    is_active: bool = True
+    sort_order: int = 0
+
+
 class SupportTicketResponse(BaseModel):
     id: UUID
     topic: str

@@ -12,6 +12,7 @@ from app.constants.application.application_constants import APP_TITLE, UVICORN_A
 from app.exceptions.exception_handlers import register_exception_handlers
 from app.lifespan import api_lifespan
 from app.middleware.cors_setup import configure_cors
+from app.middleware.payload_encryption import ApiPayloadEncryptionMiddleware
 from app.middleware.request_context import RequestContextMiddleware
 from app.middleware.security_headers import SecurityHeadersMiddleware
 from app.observability.logging import configure_application_logging
@@ -37,6 +38,7 @@ def create_kaaamnow_api_application() -> FastAPI:
         app.add_middleware(RequestSweepMiddleware, settings.background_sweep_interval_seconds)
     app.add_middleware(SecurityHeadersMiddleware)
     app.add_middleware(RequestContextMiddleware)
+    app.add_middleware(ApiPayloadEncryptionMiddleware)
     configure_cors(app, settings)
     register_exception_handlers(app)
     if uses_local_media():

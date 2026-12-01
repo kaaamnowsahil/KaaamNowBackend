@@ -273,7 +273,19 @@ class VerificationDecision(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     status: Literal["verified", "rejected"]
-    note: str | None = Field(default=None, max_length=500)
+    note: str | None = Field(
+        default=None,
+        max_length=500,
+        description="Required when status is rejected. Shown to the worker or business.",
+    )
+
+    @model_validator(mode="after")
+    def _reason_when_rejected(self):  # type: ignore[no-untyped-def]
+        note = (self.note or "").strip()
+        if self.status == "rejected" and len(note) < 5:
+            raise ValueError("A reason of at least 5 characters is required when rejecting a profile.")
+        self.note = note or None
+        return self
 
 
 class VerificationQueue(BaseModel):

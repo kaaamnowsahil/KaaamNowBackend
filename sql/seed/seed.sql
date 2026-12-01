@@ -224,12 +224,12 @@ INSERT INTO platform_fee_policies (version, percentage, is_active, notes)
 SELECT 1, 5.00, true, 'DEV DEFAULT from Figma copy (5% on top of worker pay). Confirm before launch.'
 WHERE NOT EXISTS (SELECT 1 FROM platform_fee_policies);
 
--- Marketplace rules v1: no platform fee; 4% commission from business + 4% from worker;
+-- Marketplace rules v1: 4% commission from the business, nothing from the worker;
 -- ~2% gateway charge paid by the business. Applied once; later versions come from admin.
 UPDATE platform_fee_policies SET is_active = false
 WHERE is_active AND NOT EXISTS (SELECT 1 FROM platform_fee_policies WHERE version = 2);
 INSERT INTO platform_fee_policies (version, percentage, worker_percentage, gateway_percentage, is_active, notes)
-SELECT 2, 4.00, 4.00, 2.00, true, 'Rules v1: 4% business + 4% worker commission, 2% gateway (business).'
+SELECT 2, 4.00, 0.00, 2.00, true, 'Rules v1: 4% business commission, workers free, 2% gateway (business).'
 WHERE NOT EXISTS (SELECT 1 FROM platform_fee_policies WHERE version = 2);
 
 -- Live Work pricing v1: 4% platform commission, 2% tax on (base amount + commission), 30%

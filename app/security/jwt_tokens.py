@@ -28,7 +28,12 @@ _REFRESH_TOKEN_BYTES = 48
 
 
 def issue_access_token(
-    settings: KaaamNowSettings, *, user_id: UUID, phone: str, roles: list[str]
+    settings: KaaamNowSettings,
+    *,
+    user_id: UUID,
+    phone: str,
+    roles: list[str],
+    session_id: UUID | None = None,
 ) -> tuple[str, int]:
     """Return ``(jwt, expires_in_seconds)``."""
     now = utc_now()
@@ -42,6 +47,8 @@ def issue_access_token(
         "iat": int(now.timestamp()),
         "exp": int((now + timedelta(seconds=expires_in)).timestamp()),
     }
+    if session_id is not None:
+        claims["sid"] = str(session_id)
     return jwt.encode(claims, settings.jwt_secret_key, algorithm=_ALGORITHM), expires_in
 
 
@@ -65,10 +72,17 @@ def verify_access_token(token: str, settings: KaaamNowSettings) -> Authenticated
     except ValueError as exc:
         raise AuthenticationError(MSG_TOKEN_INVALID, code="token_invalid") from exc
     roles = claims.get("roles") or []
+    session_id = None
+    if claims.get("sid"):
+        try:
+            session_id = UUID(str(claims["sid"]))
+        except ValueError as exc:
+            raise AuthenticationError(MSG_TOKEN_INVALID, code="token_invalid") from exc
     return AuthenticatedUser(
         user_id=user_id,
         phone=str(claims.get("phone", "")),
         roles=tuple(str(role) for role in roles),
+        session_id=session_id,
     )
 
 

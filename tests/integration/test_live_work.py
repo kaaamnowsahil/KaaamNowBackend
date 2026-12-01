@@ -32,7 +32,7 @@ ADM = f"{API}/admin/live-work"
 RATE = 50000
 MINUTES = 120
 BASE, COMMISSION, TAX, TOTAL = 100000, 4000, 2080, 106080
-WORKER_NET = BASE - COMMISSION
+WORKER_NET = BASE
 
 _spot = itertools.count(1)
 

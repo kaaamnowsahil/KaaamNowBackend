@@ -24,6 +24,7 @@ from app.schemas.content.content_schemas import (
     FaqItem,
     FaqList,
     MarketplacePresence,
+    PromoBanner,
     SupportTicketCreate,
     SupportTicketResponse,
 )
@@ -33,6 +34,12 @@ from app.services.shifts.assignment_service import PARTY_BUSINESS, load_context
 
 _SECTION_HEADING = re.compile(r"^##\s+(.+)$", re.MULTILINE)
 _NON_SLUG_CHARS = re.compile(r"[^a-z0-9]+")
+
+
+async def list_banners(surface: str) -> list[PromoBanner]:
+    async with get_pool().acquire() as conn:
+        rows = await content_repository.list_banners(conn, surface)
+    return [PromoBanner.model_validate(dict(row)) for row in rows]
 
 
 def support_emails() -> list[str]:

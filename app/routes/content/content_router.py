@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Literal
+
 from fastapi import APIRouter, Query, status
 
 from app.constants.application.application_common import (
@@ -15,6 +17,7 @@ from app.constants.content.content_route_strings import (
     FAQ_SEARCH_MAX_LENGTH,
     OPENAPI_TAG_CONTENT,
     OPENAPI_TAG_SUPPORT,
+    PATH_BANNERS,
     PATH_EMERGENCY,
     PATH_FAQS,
     PATH_PRESENCE,
@@ -28,6 +31,7 @@ from app.schemas.content.content_schemas import (
     ContentPage,
     EmergencyTicketCreate,
     FaqList,
+    PromoBanner,
     MarketplacePresence,
     SupportTicketCreate,
     SupportTicketResponse,
@@ -54,6 +58,15 @@ async def terms(user: OptionalUser, audience: Audience | None = None) -> Content
 )
 async def presence() -> MarketplacePresence:
     return await content_service.marketplace_presence()
+
+
+@router.get(
+    PATH_BANNERS,
+    response_model=list[PromoBanner],
+    summary=swagger_summary("Promo banners for workers, businesses, or the landing page", SWAGGER_ROLE_PUBLIC),
+)
+async def banners(surface: Literal["landing", "worker", "business"] = Query()) -> list[PromoBanner]:
+    return await content_service.list_banners(surface)
 
 
 @router.get(

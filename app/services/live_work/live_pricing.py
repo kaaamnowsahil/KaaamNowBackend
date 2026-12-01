@@ -51,7 +51,7 @@ from app.services.pricing.pricing_engine import (
     taxable_amount,
 )
 from app.services.promos.promo_rules import Promo, discounter
-from app.utils.money import pay_for_minutes, platform_fee, round_half_up
+from app.utils.money import pay_for_minutes, round_half_up
 
 __all__ = [
     "DEFAULT_COMMISSION_PCT",
@@ -176,7 +176,7 @@ def charge_for_base(
         commission_minor=charge.commission_minor,
         taxable_minor=charge.taxable_minor,
         tax_minor=charge.tax_minor,
-        worker_commission_minor=platform_fee(base_minor, commission_pct),
+        worker_commission_minor=0,
         discount_minor=charge.commission_discount_minor,
     )
 
@@ -291,7 +291,8 @@ def completed_charge(
     booking: LiveCharge, extensions: list[LiveCharge], commission_pct: Decimal
 ) -> LiveCharge:
     """Final bill: the booking snapshot (with its coupon) plus applied extensions (never
-    discounted). Each part was already taxed at its own snapshot rate."""
+    discounted). Each part was already taxed at its own snapshot rate. Workers are not charged."""
+    del commission_pct
     if not extensions:
         return booking
     base = booking.base_amount_minor + sum(e.base_amount_minor for e in extensions)
@@ -300,7 +301,7 @@ def completed_charge(
         commission_minor=booking.commission_minor + sum(e.commission_minor for e in extensions),
         taxable_minor=booking.taxable_minor + sum(e.taxable_minor for e in extensions),
         tax_minor=booking.tax_minor + sum(e.tax_minor for e in extensions),
-        worker_commission_minor=platform_fee(base, commission_pct),
+        worker_commission_minor=0,
         discount_minor=booking.discount_minor,
     )
 

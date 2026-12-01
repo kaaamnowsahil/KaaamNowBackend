@@ -15,7 +15,13 @@ from app.repositories.content.content_queries import (
     ADMIN_LIST_TERMS,
     ADMIN_UPDATE_FAQ,
     ADMIN_UPSERT_TERMS,
+    ADMIN_DELETE_BANNER,
+    ADMIN_GET_BANNER,
+    ADMIN_INSERT_BANNER,
+    ADMIN_LIST_BANNERS,
+    ADMIN_UPDATE_BANNER,
     GET_CONTENT_PAGE,
+    LIST_BANNERS,
     INSERT_SUPPORT_TICKET,
     ACTIVE_BUSINESS_NAMES,
     LIST_ACTIVE_ADMIN_USER_IDS,
@@ -131,3 +137,48 @@ async def presence_counts(conn: asyncpg.Connection) -> asyncpg.Record:
 async def active_business_names(conn: asyncpg.Connection) -> list[str]:
     rows = await conn.fetch(ACTIVE_BUSINESS_NAMES)
     return [row["business_name"] for row in rows]
+
+
+async def list_banners(conn: asyncpg.Connection, surface: str) -> list[asyncpg.Record]:
+    return await conn.fetch(LIST_BANNERS, surface)
+
+
+async def admin_list_banners(conn: asyncpg.Connection) -> list[asyncpg.Record]:
+    return await conn.fetch(ADMIN_LIST_BANNERS)
+
+
+async def admin_get_banner(conn: asyncpg.Connection, banner_id: UUID) -> asyncpg.Record | None:
+    return await conn.fetchrow(ADMIN_GET_BANNER, banner_id)
+
+
+async def admin_insert_banner(conn: asyncpg.Connection, values: dict) -> asyncpg.Record:
+    return await conn.fetchrow(
+        ADMIN_INSERT_BANNER,
+        values["surface"],
+        values["title"],
+        values["message"],
+        values["link_url"],
+        values["image_url"],
+        values["is_active"],
+        values["sort_order"],
+    )
+
+
+async def admin_update_banner(
+    conn: asyncpg.Connection, banner_id: UUID, values: dict
+) -> asyncpg.Record | None:
+    return await conn.fetchrow(
+        ADMIN_UPDATE_BANNER,
+        banner_id,
+        values["surface"],
+        values["title"],
+        values["message"],
+        values["link_url"],
+        values["image_url"],
+        values["is_active"],
+        values["sort_order"],
+    )
+
+
+async def admin_delete_banner(conn: asyncpg.Connection, banner_id: UUID) -> asyncpg.Record | None:
+    return await conn.fetchrow(ADMIN_DELETE_BANNER, banner_id)

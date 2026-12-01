@@ -293,7 +293,7 @@ async def test_task_live_work_end_to_end(  # type: ignore[no-untyped-def]
     q = quote.json()
     assert q["pricing_mode"] == "task" and q["task_price_minor"] == TASK
     assert q["base_amount_minor"] == TASK
-    assert q["worker_net_minor"] == TASK - q["commission_minor"]
+    assert q["worker_net_minor"] == TASK
 
     created = await app_client.post(
         BIZ, json=_task_live_body(lat, lng, q["total_minor"]), headers=business.headers

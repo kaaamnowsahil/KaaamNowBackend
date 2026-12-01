@@ -42,8 +42,8 @@ def test_default_booking_breakdown():
     assert charge.taxable_minor == 104_000
     assert charge.tax_minor == 2_080
     assert charge.total_minor == 106_080
-    assert charge.worker_commission_minor == 4_000
-    assert charge.worker_net_minor == 96_000
+    assert charge.worker_commission_minor == 0
+    assert charge.worker_net_minor == 100_000
 
 
 @pytest.mark.parametrize(
@@ -70,7 +70,7 @@ def test_hundred_percent_boundaries():
     charge = booking_charge(50_000, 60, _rates(commission="100", tax="100"))
     assert charge.commission_minor == 50_000
     assert charge.tax_minor == 100_000  # 100% of (base + commission)
-    assert charge.worker_net_minor == 0
+    assert charge.worker_net_minor == 50_000
 
 
 def test_rounding_is_half_up_per_component():
@@ -109,7 +109,7 @@ def test_extension_uses_surcharge():
     assert charge.commission_minor == 1_300
     assert charge.tax_minor == 676
     assert charge.total_minor == 34_476
-    assert charge.worker_net_minor == 31_200
+    assert charge.worker_net_minor == 32_500
 
 
 def test_extension_with_zero_surcharge_matches_base_rate():
@@ -166,7 +166,7 @@ def test_coupon_comes_off_commission_before_tax_and_never_off_worker_pay():
     assert charge.taxable_minor == 102_000
     assert charge.tax_minor == 2_040
     assert charge.total_minor == 100_000 + 2_000 + 2_040
-    assert charge.worker_net_minor == 96_000
+    assert charge.worker_net_minor == 100_000
 
 
 def test_coupon_is_worked_out_once_and_split_across_workers():
@@ -181,7 +181,7 @@ def test_coupon_is_worked_out_once_and_split_across_workers():
     seat = booking_charge(50_000, 120, _rates(), flat, workers=3)
     assert seat.discount_minor == 5_000 // 3
     assert seat.base_amount_minor == 100_000
-    assert seat.worker_net_minor == 96_000
+    assert seat.worker_net_minor == 100_000
 
     capped = Promo(uuid4(), "HALFCAP", "percent", Decimal(50), "commission", 3_000)
     # 50% of ₹120 = ₹60, capped at ₹30 for the whole booking → ₹10 per Worker.
@@ -229,7 +229,7 @@ def test_completed_charge_discounts_the_booking_only_and_taxes_extensions():
     assert charge.taxable_minor == 154_000
     assert charge.tax_minor == 3_080
     assert charge.total_minor == 150_000 + 4_000 + 3_080
-    assert charge.worker_net_minor == 144_000
+    assert charge.worker_net_minor == 150_000
 
 
 def test_completed_charge_without_extensions_is_the_booking_charge():

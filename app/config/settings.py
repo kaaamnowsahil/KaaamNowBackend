@@ -92,6 +92,17 @@ class KaaamNowSettings(BaseSettings):
     jwt_refresh_days: int = Field(ge=1)
     # A just-rotated refresh token may be presented again by a racing/retried client request.
     jwt_refresh_reuse_grace_seconds: int = Field(ge=0)
+    # HttpOnly cookies for the website. The app still sends Authorization until it is updated.
+    auth_cookie_name: str = "kn_access"
+    auth_refresh_cookie_name: str = "kn_refresh"
+    # The admin panel uses its own cookies so a website sign-in cannot replace it.
+    auth_admin_cookie_name: str = "kn_admin_access"
+    auth_admin_refresh_cookie_name: str = "kn_admin_refresh"
+    auth_cookie_samesite: str = "none"
+    auth_cookie_secure: bool | None = None
+    # AES-256-GCM for clients that send X-Encrypted. Off leaves every client plain.
+    is_api_data_encrypt: bool = False
+    api_secret_key: str = ""
 
     # --- Admin panel login (env-backed admin accounts) ---
     # Comma-separated; every listed email signs in with the shared ADMIN_PASSWORD.
@@ -257,6 +268,8 @@ class KaaamNowSettings(BaseSettings):
             return
         if self.cors_origin.strip() == "*":
             raise ValueError(MSG_CORS_WILDCARD_NOT_ALLOWED_IN_PRODUCTION)
+        if self.is_api_data_encrypt and not self.api_secret_key.strip():
+            raise ValueError("API_SECRET_KEY is required when IS_API_DATA_ENCRYPT=true")
         for field_name, dev_value in _DEV_ONLY_PROVIDERS.items():
             if getattr(self, field_name) == dev_value:
                 raise ValueError(

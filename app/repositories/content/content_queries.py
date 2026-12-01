@@ -2,6 +2,44 @@
 
 from __future__ import annotations
 
+LIST_BANNERS = """
+SELECT id, surface, title, message, link_url, image_url, sort_order
+FROM promo_banners
+WHERE is_active AND surface = $1
+ORDER BY sort_order, created_at
+"""
+
+ADMIN_LIST_BANNERS = """
+SELECT id, surface, title, message, link_url, image_url, is_active, sort_order, created_at, updated_at
+FROM promo_banners
+ORDER BY surface, sort_order, created_at
+"""
+
+ADMIN_GET_BANNER = """
+SELECT id, image_url
+FROM promo_banners
+WHERE id = $1
+"""
+
+ADMIN_INSERT_BANNER = """
+INSERT INTO promo_banners (surface, title, message, link_url, image_url, is_active, sort_order)
+VALUES ($1, $2, $3, $4, $5, $6, $7)
+RETURNING id, surface, title, message, link_url, image_url, is_active, sort_order, created_at, updated_at
+"""
+
+ADMIN_UPDATE_BANNER = """
+UPDATE promo_banners
+SET surface = $2, title = $3, message = $4, link_url = $5, image_url = $6, is_active = $7,
+    sort_order = $8, updated_at = now()
+WHERE id = $1
+RETURNING id, surface, title, message, link_url, image_url, is_active, sort_order, created_at, updated_at
+"""
+
+ADMIN_DELETE_BANNER = """
+DELETE FROM promo_banners WHERE id = $1
+RETURNING id, image_url
+"""
+
 GET_CONTENT_PAGE = """
 SELECT slug, audience, title, body_markdown, effective_date, updated_at
 FROM content_pages

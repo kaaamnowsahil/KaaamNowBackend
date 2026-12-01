@@ -22,12 +22,13 @@ async def issue_token_pair(
     user_id: UUID,
     phone: str,
     family_id: UUID | None = None,
+    session_id: UUID | None = None,
 ) -> tuple[TokenPair, UUID]:
     """Return ``(tokens, refresh_token_row_id)``. Roles are read fresh from the DB."""
     settings = load_settings()
     roles = await user_repository.list_active_roles(conn, user_id)
     access_token, expires_in = issue_access_token(
-        settings, user_id=user_id, phone=phone, roles=roles
+        settings, user_id=user_id, phone=phone, roles=roles, session_id=session_id
     )
     refresh_token = new_refresh_token()
     refresh_id = await auth_repository.insert_refresh_token(
@@ -36,6 +37,7 @@ async def issue_token_pair(
         family_id=family_id or uuid.uuid4(),
         token_hash=hash_refresh_token(refresh_token),
         expires_at=utc_now() + timedelta(days=settings.jwt_refresh_days),
+        session_id=session_id,
     )
     tokens = TokenPair(
         access_token=access_token, refresh_token=refresh_token, expires_in=expires_in

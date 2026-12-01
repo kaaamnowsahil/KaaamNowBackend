@@ -209,7 +209,7 @@ async def test_live_quote_shows_the_verified_discount(app_client, make_business,
     assert q["taxable_minor"] == 102_000
     assert q["tax_minor"] == 2_040
     assert q["total_minor"] == HALF_OFF_TOTAL
-    assert q["worker_net_minor"] == 96_000  # the Business coupon never touches worker pay
+    assert q["worker_net_minor"] == 100_000  # the Business coupon never touches worker pay
 
     bad = await app_client.post(
         f"{BIZ}/quote",

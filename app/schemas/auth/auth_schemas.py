@@ -237,9 +237,17 @@ class OtpVerifyResponse(BaseModel):
         description="True until the user picks Business / Work or Worker (Figma role screen)."
     )
     me: MeResponse
+    other_device: bool = False
+    login_ticket: str | None = None
 
 
 class RefreshRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    refresh_token: str = Field(min_length=20, max_length=200)
+    refresh_token: str | None = Field(default=None, max_length=200)
+
+
+class SessionConfirmRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    login_ticket: str = Field(min_length=20, max_length=200)

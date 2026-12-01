@@ -20,6 +20,8 @@ from app.exceptions.api_errors import AuthenticationError, AuthorizationError
 from app.repositories.users import user_repository
 from app.security.authenticated_user import AuthenticatedUser
 from app.security.bearer import parse_bearer_token
+from app.repositories.auth import auth_repository
+from app.security.auth_cookies import cookie_names, is_admin_cookie_scope, is_cookie_auth_mode
 from app.security.jwt_tokens import verify_access_token
 from app.security.permissions import (
     ACTION_READ,
@@ -46,17 +48,35 @@ async def get_current_user(
     existing = getattr(request.state, "user", None)
     if isinstance(existing, AuthenticatedUser):
         return existing
-    token = credentials.credentials if credentials else None
-    token = token or parse_bearer_token(request.headers.get("authorization"))
+    token = _request_access_token(request, credentials.credentials if credentials else None)
     if not token:
         raise AuthenticationError(MSG_AUTHENTICATION_REQUIRED)
     user = verify_access_token(token, load_settings())
     async with get_pool().acquire() as conn:
         is_active = await user_repository.is_user_active(conn, user.user_id)
+        session_live = (
+            user.session_id is None
+            or await auth_repository.auth_session_is_live(conn, user.session_id)
+        )
     if not is_active:
         raise AuthenticationError(MSG_ACCOUNT_DISABLED, code="account_disabled")
+    if not session_live:
+        raise AuthenticationError(MSG_AUTHENTICATION_REQUIRED, code="session_revoked")
     request.state.user = user
     return user
+
+
+def _request_access_token(request: Request, bearer: str | None) -> str | None:
+    settings = load_settings()
+    admin = is_admin_cookie_scope(request.headers)
+    access_name, _refresh_name = cookie_names(settings, admin=admin)
+    cookie = request.cookies.get(access_name)
+    header = bearer or parse_bearer_token(request.headers.get("authorization"))
+    if is_cookie_auth_mode(request.headers) and cookie:
+        return cookie
+    if admin:
+        return cookie
+    return header or cookie
 
 
 async def get_authenticated_user(

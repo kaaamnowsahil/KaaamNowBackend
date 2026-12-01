@@ -133,7 +133,7 @@ async def require_active_fee_policy(conn: asyncpg.Connection) -> asyncpg.Record:
 def policy_rates(policy: asyncpg.Record) -> FeeRates:
     return FeeRates(
         business_pct=Decimal(policy["percentage"]),
-        worker_pct=Decimal(policy["worker_percentage"]),
+        worker_pct=Decimal(0),
         gateway_pct=Decimal(policy["gateway_percentage"]),
         tax_pct=Decimal(policy["tax_percentage"]),
         tax_base=policy["tax_base"],
@@ -147,7 +147,7 @@ def shift_rates(shift: asyncpg.Record, fallback: FeeRates | None = None) -> FeeR
         return fallback
     return FeeRates(
         business_pct=Decimal(shift["fee_percentage"]),
-        worker_pct=Decimal(shift["worker_fee_percentage"] or 0),
+        worker_pct=Decimal(0),
         gateway_pct=Decimal(shift["gateway_fee_percentage"] or 0),
         tax_pct=Decimal(shift["tax_percentage"] or 0),
         tax_base=shift["tax_base"] or "subtotal",

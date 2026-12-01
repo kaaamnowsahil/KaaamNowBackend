@@ -27,6 +27,7 @@ SCHEMA_SQL_RELATIVE_PATHS: Final[tuple[str, ...]] = (
     "tables/user_roles.sql",
     "tables/otp_challenges.sql",
     "tables/refresh_tokens.sql",
+    "tables/auth_sessions.sql",
     "tables/user_devices.sql",
     "tables/account_deletion_requests.sql",
     "tables/account_deletion_holds.sql",
@@ -74,6 +75,10 @@ SCHEMA_SQL_RELATIVE_PATHS: Final[tuple[str, ...]] = (
     "tables/content_pages.sql",
     "tables/terms_acceptances.sql",
     "tables/faq_entries.sql",
+    "tables/promo_banners.sql",
+    "tables/promo_banner_audience.sql",
+    "tables/promo_banner_image.sql",
+    "tables/worker_platform_free.sql",
     "tables/support_tickets.sql",
     "tables/admin_overrides.sql",
     # Foreign keys (parent__child naming)
