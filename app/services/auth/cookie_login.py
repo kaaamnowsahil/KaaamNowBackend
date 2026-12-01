@@ -1,8 +1,10 @@
-"""Website login replaces the previous website session. The app session stays signed in."""
+"""Website login asks before it replaces another open website session. The app stays signed in."""
 
 from __future__ import annotations
 
 import hashlib
+import secrets
+from datetime import timedelta
 
 from fastapi import Request, Response
 
@@ -25,8 +27,11 @@ def _ticket_hash(ticket: str) -> str:
     return hashlib.sha256(ticket.encode()).hexdigest()
 
 
+_TICKET_TTL = timedelta(minutes=10)
+
+
 async def finish_cookie_login(request: Request, response: Response, result: OtpVerifyResponse) -> OtpVerifyResponse:
-    """Sign this browser in and end the previous website session for the same account."""
+    """Sign this browser in. If a website session is already open, wait for the on-screen confirm."""
     if not is_cookie_auth_mode(request.headers):
         return result
     settings = load_settings()
@@ -38,6 +43,24 @@ async def finish_cookie_login(request: Request, response: Response, result: OtpV
             await auth_repository.revoke_refresh_token(
                 conn, hash_refresh_token(result.tokens.refresh_token), user_id=user.user_id, now=now
             )
+            if await auth_repository.has_live_auth_session(conn, user.user_id):
+                ticket = secrets.token_urlsafe(32)
+                await auth_repository.insert_login_ticket(
+                    conn,
+                    user_id=user.user_id,
+                    phone=user.phone,
+                    ticket_hash=_ticket_hash(ticket),
+                    is_new_user=result.is_new_user,
+                    needs_role_selection=result.needs_role_selection,
+                    expires_at=now + _TICKET_TTL,
+                )
+                return result.model_copy(
+                    update={
+                        "other_device": True,
+                        "login_ticket": ticket,
+                        "tokens": result.tokens.model_copy(update={"refresh_token": ""}),
+                    }
+                )
             await auth_repository.revoke_website_sessions(conn, user.user_id, now)
             session_id = await auth_repository.insert_auth_session(
                 conn,
@@ -67,8 +90,7 @@ async def confirm_other_device(request: Request, response: Response, ticket: str
             row = await auth_repository.consume_login_ticket(conn, _ticket_hash(ticket), now)
             if row is None:
                 raise AuthenticationError("That sign-in confirmation expired.", code="login_ticket_invalid")
-            await auth_repository.revoke_auth_sessions_for_user(conn, row["user_id"], now)
-            await auth_repository.revoke_refresh_tokens_for_user(conn, row["user_id"], now)
+            await auth_repository.revoke_website_sessions(conn, row["user_id"], now)
             session_id = await auth_repository.insert_auth_session(
                 conn,
                 user_id=row["user_id"],
