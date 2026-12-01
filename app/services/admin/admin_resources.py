@@ -71,6 +71,12 @@ ADMIN_RESOURCES: Final[tuple[AdminResource, ...]] = (
         default_sort="sort_order",
     ),
     _resource(
+        "customer_messages",
+        searchable=("event", "language_code", "channel", "audience", "subject", "body"),
+        default_sort="event",
+        audited=True,
+    ),
+    _resource(
         "work_categories",
         searchable=("slug", "name"),
         soft_delete=True,

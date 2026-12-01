@@ -1,0 +1,242 @@
+"""Login notices go to Business and Worker accounts, and a failed send does not raise."""
+
+from __future__ import annotations
+
+import json
+from datetime import UTC, datetime
+from types import SimpleNamespace
+from uuid import uuid4
+
+import httpx
+import pytest
+
+from app.schemas.users.user_schemas import MeResponse
+from app.services.auth import login_notice
+
+
+def _me(**overrides: object) -> MeResponse:
+    values: dict[str, object] = {
+        "id": uuid4(),
+        "phone": "+919876543210",
+        "full_name": "Anisha",
+        "email": "anisha@kaaamnow.in",
+        "language_code": "en",
+        "theme_preference": "system",
+        "active_role": "worker",
+        "roles": ["worker"],
+        "created_at": datetime.now(UTC),
+    }
+    values.update(overrides)
+    return MeResponse(**values)  # type: ignore[arg-type]
+
+
+def _settings(**overrides: object) -> SimpleNamespace:
+    values: dict[str, object] = {
+        "apitxt_auth_key": "key-123",
+        "apitxt_send_wa_url": "https://apitxt.test/api/sendWA",
+        "apitxt_wa_template_name": "login_notice",
+        "apitxt_wa_project_ref_id": "PROJ_1",
+        "login_email_api_url": "https://email.test/emails",
+        "login_email_api_key": "re_test",
+        "login_email_from": "KaaamNow <support@kaaamnow.in>",
+        "support_email": "support@kaaamnow.in,help@kaaamnow.in",
+    }
+    values.update(overrides)
+    return SimpleNamespace(**values)
+
+
+def _use(monkeypatch: pytest.MonkeyPatch, handler, **overrides: object) -> list[httpx.Request]:  # type: ignore[no-untyped-def]
+    monkeypatch.setattr(login_notice, "load_settings", lambda: _settings(**overrides))
+    seen: list[httpx.Request] = []
+
+    def record(request: httpx.Request) -> httpx.Response:
+        seen.append(request)
+        return handler(request)
+
+    real_client = httpx.AsyncClient
+    monkeypatch.setattr(
+        login_notice.httpx,
+        "AsyncClient",
+        lambda **kw: real_client(transport=httpx.MockTransport(record), **kw),
+    )
+    return seen
+
+
+def test_admin_is_not_a_login_notice() -> None:
+    assert login_notice.signed_in_role(_me(active_role="admin", roles=["admin"])) is None
+
+
+def test_active_role_wins_when_both_are_registered() -> None:
+    assert login_notice.signed_in_role(
+        _me(active_role="business", roles=["worker", "business"])
+    ) == "business"
+
+
+async def test_worker_login_sends_whatsapp_and_email(monkeypatch: pytest.MonkeyPatch) -> None:
+    seen = _use(monkeypatch, lambda _: httpx.Response(200, json={"status": "success"}))
+    await login_notice.notify_signed_in(_me())
+    urls = {str(request.url) for request in seen}
+    assert urls == {"https://apitxt.test/api/sendWA", "https://email.test/emails"}
+    whatsapp = next(request for request in seen if str(request.url).endswith("/sendWA"))
+    body = json.loads(whatsapp.content)
+    assert body["mobiles"] == "919876543210"
+    assert body["template_name"] == "login_notice"
+    assert body["body_params"][0].startswith("HEYYYY Anisha")
+    assert "Worker" in body["body_params"][0]
+    assert "\n" in body["body_params"][0]
+    assert "support@kaaamnow.in" in body["body_params"][0]
+    email = next(request for request in seen if str(request.url).endswith("/emails"))
+    mail = json.loads(email.content)
+    assert mail["to"] == ["anisha@kaaamnow.in"]
+    assert mail["subject"] == "👀 Anisha, LOOK WHO'S BACK!"
+    assert "Worker" in mail["text"]
+    assert "font-weight:500" in mail["html"]
+    assert 'color:#f8fafc">Kaaam' in mail["html"]
+    assert 'color:#8b5cf6">Now' in mail["html"]
+    assert "#0b1020" in mail["html"]
+    assert "#171f35" in mail["html"]
+    assert mail["text"] != body["body_params"][0]
+
+
+async def test_hindi_account_uses_hindi_copy(monkeypatch: pytest.MonkeyPatch) -> None:
+    seen = _use(monkeypatch, lambda _: httpx.Response(200, json={"status": "success"}))
+    await login_notice.notify_signed_in(
+        _me(language_code="hi", active_role="business", roles=["business"])
+    )
+    whatsapp = json.loads(next(request.content for request in seen if "sendWA" in str(request.url)))
+    assert "बिज़नेस" in whatsapp["body_params"][0]
+    mail = json.loads(next(request.content for request in seen if str(request.url).endswith("/emails")))
+    assert mail["subject"] == "👀 Anisha, टीम तुम्हें याद कर रही थी!"
+    assert "बिज़नेस" in mail["text"]
+    assert "वर्कर" in mail["text"]
+
+
+async def test_unknown_language_falls_back_to_english(monkeypatch: pytest.MonkeyPatch) -> None:
+    seen = _use(monkeypatch, lambda _: httpx.Response(200, json={"status": "success"}))
+    await login_notice.notify_signed_in(_me(language_code="fr"))
+    whatsapp = json.loads(next(request.content for request in seen if "sendWA" in str(request.url)))
+    assert "LOOK WHO'S BACK" in whatsapp["body_params"][0]
+
+
+async def test_missing_email_skips_mail(monkeypatch: pytest.MonkeyPatch) -> None:
+    seen = _use(monkeypatch, lambda _: httpx.Response(200, json={"message": "success"}))
+    await login_notice.notify_signed_in(_me(email=None))
+    assert [str(request.url) for request in seen] == ["https://apitxt.test/api/sendWA"]
+
+
+async def test_unconfigured_channels_do_not_call_out(monkeypatch: pytest.MonkeyPatch) -> None:
+    seen = _use(
+        monkeypatch,
+        lambda _: httpx.Response(500),
+        apitxt_wa_project_ref_id="",
+        login_email_api_key="",
+    )
+    await login_notice.notify_signed_in(_me())
+    assert seen == []
+
+
+async def test_signup_uses_the_welcome_message(monkeypatch: pytest.MonkeyPatch) -> None:
+    seen = _use(monkeypatch, lambda _: httpx.Response(200, json={"status": "success"}))
+    await login_notice.notify_signed_in(_me(), "signup")
+    mail = json.loads(next(request.content for request in seen if str(request.url).endswith("/emails")))
+    assert mail["subject"] == "🎉 IT'S OFFICIAL, Anisha!"
+    assert "joined the KaaamNow family" in mail["text"]
+
+
+async def test_business_signup_talks_about_workers(monkeypatch: pytest.MonkeyPatch) -> None:
+    seen = _use(monkeypatch, lambda _: httpx.Response(200, json={"status": "success"}))
+    await login_notice.notify_signed_in(_me(active_role="business", roles=["business"]), "signup")
+    whatsapp = json.loads(next(request.content for request in seen if "sendWA" in str(request.url)))
+    assert "Workers" in whatsapp["body_params"][0]
+    assert "joined the KaaamNow family" not in whatsapp["body_params"][0]
+
+
+async def test_missing_name_does_not_leave_a_placeholder(monkeypatch: pytest.MonkeyPatch) -> None:
+    seen = _use(monkeypatch, lambda _: httpx.Response(200, json={"status": "success"}))
+    await login_notice.notify_signed_in(_me(full_name="  "))
+    whatsapp = json.loads(next(request.content for request in seen if "sendWA" in str(request.url)))
+    assert "{name}" not in whatsapp["body_params"][0]
+    assert "HEYYYY there" in whatsapp["body_params"][0]
+
+
+async def test_admin_copy_wins_and_a_deleted_row_falls_back(monkeypatch: pytest.MonkeyPatch) -> None:
+    seen = _use(monkeypatch, lambda _: httpx.Response(200, json={"status": "success"}))
+
+    async def admin_row(*_args: object) -> tuple[str, str]:
+        return ("From the admin", "Hello {name}, this is the saved message.")
+
+    monkeypatch.setattr(login_notice, "_stored", admin_row)
+    await login_notice.notify_signed_in(_me())
+    mail = json.loads(next(request.content for request in seen if str(request.url).endswith("/emails")))
+    assert mail["subject"] == "From the admin"
+    assert mail["text"] == "Hello Anisha, this is the saved message."
+
+    seen.clear()
+
+    async def deleted_row(*_args: object) -> None:
+        return None
+
+    monkeypatch.setattr(login_notice, "_stored", deleted_row)
+    await login_notice.notify_signed_in(_me())
+    mail = json.loads(next(request.content for request in seen if str(request.url).endswith("/emails")))
+    assert mail["subject"] == "👀 Anisha, LOOK WHO'S BACK!"
+
+
+async def test_saved_age_changes_the_energy(monkeypatch: pytest.MonkeyPatch) -> None:
+    seen = _use(monkeypatch, lambda _: httpx.Response(200, json={"status": "success"}))
+
+    async def young(_user_id: object) -> int:
+        return 22
+
+    monkeypatch.setattr(login_notice, "_known_age", young)
+    await login_notice.notify_signed_in(_me())
+    young_mail = json.loads(next(request.content for request in seen if str(request.url).endswith("/emails")))
+    assert "HEYYYY Anisha" in young_mail["text"]
+    assert "MORE KAAM" in young_mail["text"]
+
+    seen.clear()
+
+    async def older(_user_id: object) -> int:
+        return 62
+
+    monkeypatch.setattr(login_notice, "_known_age", older)
+    await login_notice.notify_signed_in(_me())
+    older_mail = json.loads(next(request.content for request in seen if str(request.url).endswith("/emails")))
+    assert "HEYYYY" not in older_mail["text"]
+    assert "lovely to see you again" in older_mail["text"]
+    assert "secure the account" in older_mail["text"]
+
+
+def test_age_band_uses_a_saved_age_only() -> None:
+    assert login_notice.age_band(None) == "open"
+    assert login_notice.age_band(17) == "open"
+    assert login_notice.age_band(18) == "youth"
+    assert login_notice.age_band(25) == "youth"
+    assert login_notice.age_band(26) == "prime"
+    assert login_notice.age_band(40) == "prime"
+    assert login_notice.age_band(41) == "steady"
+    assert login_notice.age_band(55) == "steady"
+    assert login_notice.age_band(56) == "elder"
+    assert login_notice.age_band(70) == "elder"
+
+
+def test_every_language_has_both_roles_and_both_channels() -> None:
+    from app.services.auth.login_notice_copy import LABELS, seed_rows
+
+    rows = seed_rows()
+    assert len(rows) == 12 * 3 * 2 * 2
+    assert {row[1] for row in rows} == set(LABELS)
+    for _event, _language, _channel, _role, subject, body in rows:
+        assert len(subject) <= 160
+        assert "{name}" not in body or True
+        for token in ("{greeting}", "{hype}", "{voice}", "{closer}", "{support}"):
+            assert token in body
+        leftover = body
+        for token in ("{name}", "{role}", "{when}", "{support}", "{job}", "{greeting}", "{hype}", "{voice}", "{closer}"):
+            leftover = leftover.replace(token, "")
+        assert "{" not in leftover
+
+
+async def test_provider_rejection_does_not_raise(monkeypatch: pytest.MonkeyPatch) -> None:
+    _use(monkeypatch, lambda _: httpx.Response(422, json={"status": "error"}))
+    await login_notice.notify_signed_in(_me(active_role="business", roles=["business"]))

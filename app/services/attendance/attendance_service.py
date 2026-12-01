@@ -84,6 +84,7 @@ from app.schemas.attendance.attendance_schemas import (
 from app.schemas.shifts.assignment_schemas import AssignmentDetail
 from app.security.authenticated_user import AuthenticatedUser
 from app.services.attendance import completion_codes
+from app.services.auth.login_notice import notify_job_done
 from app.services.cancellations import cancellation_service
 from app.services.cancellations.cancellation_rules import EVENT_NO_SHOW, EVENT_WALK_OFF
 from app.services.cancellations.cancellation_service import LEDGER_ADJUSTMENT
@@ -352,6 +353,7 @@ async def check_out(
     transaction, then the error is raised."""
     now = utc_now()
     failure: ApiError | None = None
+    finished: tuple[UUID, UUID, str] | None = None
     async with get_pool().acquire() as conn:
         async with conn.transaction():
             ctx, party = await load_context(conn, assignment_id, user, lock=True)
@@ -373,6 +375,7 @@ async def check_out(
                     latitude=body.latitude,
                     longitude=body.longitude,
                 )
+                finished = (ctx["worker_user_id"], ctx["business_user_id"], ctx["job_title"])
             elif failure is None:
                 await _finish(
                     conn,
@@ -384,8 +387,11 @@ async def check_out(
                     latitude=body.latitude,
                     longitude=body.longitude,
                 )
+                finished = (ctx["worker_user_id"], ctx["business_user_id"], ctx["job_title"])
         if failure is not None:
             raise failure
+        if finished is not None:
+            await notify_job_done(finished[0], finished[1], job_title=finished[2])
         return await build_assignment_detail(conn, assignment_id, user)
 
 
@@ -403,12 +409,15 @@ async def business_end(user: AuthenticatedUser, assignment_id: UUID) -> Assignme
             if is_task(ctx):
                 await completion_codes.mark_used(conn, assignment_id, now)
                 await _complete_task(conn, ctx, party=party, now=now, actor_user_id=user.user_id)
-                return await build_assignment_detail(conn, assignment_id, user)
-            if not can_end_without_pin(ctx, now):
+            elif not can_end_without_pin(ctx, now):
                 raise conflict("early_end_pin_required", MSG_EARLY_END_PIN_REQUIRED)
-            await completion_codes.mark_used(conn, assignment_id, now)
-            await _finish(conn, ctx, party=party, reason=END_SCHEDULED, now=now)
-            return await build_assignment_detail(conn, assignment_id, user)
+            else:
+                await completion_codes.mark_used(conn, assignment_id, now)
+                await _finish(conn, ctx, party=party, reason=END_SCHEDULED, now=now)
+            finished = (ctx["worker_user_id"], ctx["business_user_id"], ctx["job_title"])
+            detail = await build_assignment_detail(conn, assignment_id, user)
+        await notify_job_done(finished[0], finished[1], job_title=finished[2])
+        return detail
 
 
 async def reissue_completion_code(user: AuthenticatedUser, assignment_id: UUID) -> AssignmentDetail:
@@ -487,7 +496,10 @@ async def end_early(
                 raise bad_request("early_end_pin_invalid", MSG_EARLY_END_PIN_INVALID)
             await completion_codes.mark_used(conn, assignment_id, now)
             await _finish(conn, ctx, party=party, reason=END_MUTUAL, now=now, note=body.note)
-            return await build_assignment_detail(conn, assignment_id, user)
+            finished = (ctx["worker_user_id"], ctx["business_user_id"], ctx["job_title"])
+            detail = await build_assignment_detail(conn, assignment_id, user)
+        await notify_job_done(finished[0], finished[1], job_title=finished[2])
+        return detail
 
 
 async def stop_work(

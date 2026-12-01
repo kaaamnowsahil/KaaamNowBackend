@@ -21,6 +21,7 @@ from app.services.live_work import (
     live_work_core,
     live_work_hooks,
 )
+from app.services.auth.login_notice import notify_job_done
 from app.services.live_work.live_work_views import cancel_reason
 from app.services.notifications.notification_service import notify
 from app.services.promos import promo_service
@@ -129,7 +130,13 @@ async def complete_overdue_bookings(pool: asyncpg.Pool) -> int:
                     actor_user_id=None,
                     now=now,
                 )
+                finished = (
+                    assignment["worker_user_id"],
+                    assignment["business_user_id"],
+                    assignment["job_title"],
+                )
             await live_refund_service.process_refunds(refund_ids)
+            await notify_job_done(finished[0], finished[1], job_title=finished[2])
             changed += 1
     return changed
 

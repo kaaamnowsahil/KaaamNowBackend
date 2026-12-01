@@ -125,6 +125,16 @@ class KaaamNowSettings(BaseSettings):
     apitxt_template_id: str = ""
     # Sender name users see on the OTP message (SMS header / WhatsApp name); empty hides it.
     otp_sender_name: str
+    # Login / signup / completed-job WhatsApp. The approved template body is only {{1}},
+    # which is the full message in the person's language. Empty project ref skips WhatsApp.
+    # Empty template name uses kaaamnow_notice.
+    apitxt_send_wa_url: str = "https://apitxt.com/api/sendWA"
+    apitxt_wa_template_name: str = ""
+    apitxt_wa_project_ref_id: str = ""
+    # Login notice email (Resend). Empty key skips email. From must be a verified sender.
+    login_email_api_url: str = "https://api.resend.com/emails"
+    login_email_api_key: str = ""
+    login_email_from: str = ""
 
     # --- Marketplace policy (OWNER DECISIONS) ---
     default_currency: str

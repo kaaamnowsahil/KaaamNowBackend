@@ -41,6 +41,7 @@ from app.schemas.live_work.live_work_schemas import (
 )
 from app.security.authenticated_user import AuthenticatedUser
 from app.services.attendance import completion_codes
+from app.services.auth.login_notice import notify_job_done
 from app.services.cancellations import cancellation_service
 from app.services.live_work import live_refund_service, live_work_billing, live_work_core
 from app.services.live_work.live_pricing import billed_pricing
@@ -326,6 +327,8 @@ async def complete(
     now = utc_now()
     failure: ApiError | None = None
     refund_ids: list[UUID | None] = []
+    finished_job: str | None = None
+    finished_business: UUID | None = None
     async with get_pool().acquire() as conn:
         async with conn.transaction():
             _, ctx = await _owned_assignment(conn, user, assignment_id, lock=True)
@@ -348,9 +351,16 @@ async def complete(
                     actor_user_id=user.user_id,
                     now=now,
                 )
+                finished_job = ctx["job_title"]
+                finished_business = ctx["business_user_id"]
         if failure is not None:
             raise failure
         await live_refund_service.process_refunds(refund_ids)
+        if finished_job:
+            parties = [user.user_id]
+            if finished_business is not None:
+                parties.append(finished_business)
+            await notify_job_done(*parties, job_title=finished_job)
         return await _state(conn, assignment_id)
 
 

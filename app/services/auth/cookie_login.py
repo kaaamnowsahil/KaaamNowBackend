@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import hashlib
+import secrets
+from datetime import timedelta
 
 from fastapi import Request, Response
 
 from app.config.settings import load_settings
 from app.db.pool import get_pool
-from app.exceptions.api_errors import AuthenticationError, conflict
+from app.exceptions.api_errors import AuthenticationError
 from app.repositories.auth import auth_repository
 from app.repositories.users import user_repository
 from app.schemas.auth.auth_schemas import OtpVerifyResponse
@@ -19,18 +21,20 @@ from app.security.auth_cookies import (
 )
 from app.security.jwt_tokens import hash_refresh_token, verify_access_token
 from app.services.auth.domain.token_issuer import issue_token_pair
+from app.services.auth.login_notice import notify_signed_in
 from app.services.users import user_service
 from app.utils.clock import utc_now
-
-_ALREADY_SIGNED_IN = "This account is already signed in. Log out from the other phone or browser first."
 
 
 def _ticket_hash(ticket: str) -> str:
     return hashlib.sha256(ticket.encode()).hexdigest()
 
 
+_TICKET_TTL = timedelta(minutes=10)
+
+
 async def finish_cookie_login(request: Request, response: Response, result: OtpVerifyResponse) -> OtpVerifyResponse:
-    """Set signed_in on a fresh login. Refuse when it is already true."""
+    """Set signed_in on a fresh login. If it is already true, ask with the on-screen modal."""
     settings = load_settings()
     cookie = is_cookie_auth_mode(request.headers)
     admin = is_admin_cookie_scope(request.headers)
@@ -47,21 +51,32 @@ async def finish_cookie_login(request: Request, response: Response, result: OtpV
             )
             await user_repository.lock_user(conn, user.user_id)
             if await user_repository.is_signed_in(conn, user.user_id):
-                blocked = True
-                tokens = None
-            else:
-                blocked = False
-                await user_repository.set_signed_in(conn, user.user_id, True)
-                await auth_repository.revoke_refresh_tokens_for_user(conn, user.user_id, now)
-                await auth_repository.revoke_auth_sessions_for_user(conn, user.user_id, now)
-                session_id = await auth_repository.insert_auth_session(
-                    conn, user_id=user.user_id, user_agent=user_agent
+                ticket = secrets.token_urlsafe(32)
+                await auth_repository.insert_login_ticket(
+                    conn,
+                    user_id=user.user_id,
+                    phone=user.phone,
+                    ticket_hash=_ticket_hash(ticket),
+                    is_new_user=result.is_new_user,
+                    needs_role_selection=result.needs_role_selection,
+                    expires_at=now + _TICKET_TTL,
                 )
-                tokens, _ = await issue_token_pair(
-                    conn, user_id=user.user_id, phone=user.phone, session_id=session_id
+                return result.model_copy(
+                    update={
+                        "other_device": True,
+                        "login_ticket": ticket,
+                        "tokens": result.tokens.model_copy(update={"access_token": "", "refresh_token": ""}),
+                    }
                 )
-    if blocked or tokens is None:
-        raise conflict("already_signed_in", _ALREADY_SIGNED_IN)
+            await user_repository.set_signed_in(conn, user.user_id, True)
+            await auth_repository.revoke_refresh_tokens_for_user(conn, user.user_id, now)
+            await auth_repository.revoke_auth_sessions_for_user(conn, user.user_id, now)
+            session_id = await auth_repository.insert_auth_session(
+                conn, user_id=user.user_id, user_agent=user_agent
+            )
+            tokens, _ = await issue_token_pair(
+                conn, user_id=user.user_id, phone=user.phone, session_id=session_id
+            )
     if cookie:
         set_auth_cookies(
             response,
@@ -72,7 +87,9 @@ async def finish_cookie_login(request: Request, response: Response, result: OtpV
             admin=admin,
         )
         tokens = tokens.model_copy(update={"refresh_token": ""})
-    return result.model_copy(update={"tokens": tokens})
+    signed_in = result.model_copy(update={"tokens": tokens})
+    await notify_signed_in(signed_in.me, "signup" if signed_in.is_new_user else "login")
+    return signed_in
 
 
 async def confirm_other_device(request: Request, response: Response, ticket: str) -> OtpVerifyResponse:
@@ -109,6 +126,7 @@ async def confirm_other_device(request: Request, response: Response, ticket: str
             admin=admin,
         )
         tokens = tokens.model_copy(update={"refresh_token": ""})
+    await notify_signed_in(me, "signup" if row["is_new_user"] else "login")
     return OtpVerifyResponse(
         tokens=tokens,
         is_new_user=row["is_new_user"],

@@ -82,9 +82,11 @@ SCHEMA_SQL_RELATIVE_PATHS: Final[tuple[str, ...]] = (
     "tables/promo_banner_drop_seed.sql",
     "tables/worker_platform_free.sql",
     "tables/support_tickets.sql",
+    "tables/customer_messages.sql",
     "tables/admin_overrides.sql",
     # Foreign keys (parent__child naming)
     "relations/languages__users.sql",
+    "relations/languages__customer_messages.sql",
     "relations/work_categories__translations.sql",
     "relations/users__auth.sql",
     "relations/users__account_deletion.sql",
