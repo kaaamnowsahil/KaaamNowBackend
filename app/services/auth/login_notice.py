@@ -226,7 +226,7 @@ def _provider_note(response: httpx.Response) -> str:
 
 
 def _accepted(response: httpx.Response) -> bool:
-    if response.status_code != 200:
+    if response.status_code not in {200, 201}:
         return False
     try:
         body = response.json()
@@ -234,6 +234,9 @@ def _accepted(response: httpx.Response) -> bool:
         return False
     if not isinstance(body, dict):
         return False
+    # Resend returns {"id": "..."} with no status field.
+    if body.get("id") and not body.get("error"):
+        return True
     status = str(body.get("status", "")).lower()
     message = str(body.get("message", "")).lower()
     return status in {"success", "200"} or message == "success"

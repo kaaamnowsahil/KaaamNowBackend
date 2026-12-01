@@ -39,7 +39,7 @@ OTP_PROVIDER_FIREBASE: Final[str] = "firebase"
 OTP_PROVIDER_CONSOLE: Final[str] = "console"
 OTP_PROVIDER_APITXT: Final[str] = "apitxt"
 APITXT_TIMEOUT_SECONDS: Final[float] = 10.0
-LOGIN_NOTICE_TIMEOUT_SECONDS: Final[float] = 4.0
+LOGIN_NOTICE_TIMEOUT_SECONDS: Final[float] = 15.0
 FIREBASE_JWKS_URL: Final[str] = (
     "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com"
 )
