@@ -21,7 +21,7 @@ from app.schemas.profiles.profile_schemas import (
     WorkerProfileResponse,
 )
 from app.security.authenticated_user import AuthenticatedUser
-from app.services.auth.login_notice import notify_account_approved
+from app.services.auth.login_notice import notify_account_approved, notify_account_rejected
 from app.services.notifications.notification_service import notify
 from app.services.profiles.profile_service import (
     business_profile_response,
@@ -76,6 +76,8 @@ async def decide_worker(
             row = await profile_repository.get_worker_profile(conn, worker_profile_id)
     if body.status == "verified":
         await notify_account_approved(user_id, ROLE_WORKER)
+    elif body.status == "rejected":
+        await notify_account_rejected(user_id, ROLE_WORKER, body.note or "")
     return worker_profile_response(row)
 
 
@@ -105,4 +107,6 @@ async def decide_business(
             row = await profile_repository.get_business_profile(conn, business_profile_id)
     if body.status == "verified":
         await notify_account_approved(user_id, ROLE_BUSINESS)
+    elif body.status == "rejected":
+        await notify_account_rejected(user_id, ROLE_BUSINESS, body.note or "")
     return business_profile_response(row)

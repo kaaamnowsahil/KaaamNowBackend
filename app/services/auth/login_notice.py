@@ -35,7 +35,7 @@ from app.services.auth.login_notice_copy import (
 log = get_logger(__name__)
 
 _IST = ZoneInfo("Asia/Kolkata")
-_EVENTS = ("login", "signup", "order_complete", "account_approved")
+_EVENTS = ("login", "signup", "order_complete", "account_approved", "account_rejected")
 
 _LOOKUP = """
 SELECT subject, body
@@ -84,6 +84,7 @@ def _fields(
     job: str,
     age: int | None,
     event: str,
+    reason: str = "",
 ) -> dict[str, str]:
     business, worker, fallback = LABELS[language]
     name = me_name.strip() or fallback
@@ -104,6 +105,7 @@ def _fields(
         "hype": line(hype_table, language, band),
         "voice": line(VOICE, language, band),
         "closer": line(closer_table, language, band),
+        "reason": reason.strip(),
     }
 
 
@@ -311,6 +313,7 @@ async def _deliver(
     role: str | None,
     language_code: str | None,
     job: str = "",
+    reason: str = "",
     user_id: UUID | None = None,
 ) -> None:
     if event not in _EVENTS or role not in (ROLE_BUSINESS, ROLE_WORKER):
@@ -325,6 +328,7 @@ async def _deliver(
         job,
         await _known_age(user_id),
         event,
+        reason,
     )
     _whatsapp_subject, whatsapp_body = await _text(event, language, "whatsapp", role, fields)
     email_subject, email_body = await _text(event, language, "email", role, fields)
@@ -426,6 +430,41 @@ async def notify_account_approved(user_id: UUID, role: str) -> None:
         name=row["full_name"] or "",
         role=role,
         language_code=row["language_code"],
+        user_id=user_id,
+    )
+
+
+async def notify_account_rejected(user_id: UUID, role: str, reason: str) -> None:
+    """Tell the person an admin rejected the account, and include the written reason."""
+    if role not in (ROLE_BUSINESS, ROLE_WORKER):
+        return
+    try:
+        pool = get_pool()
+    except RuntimeError:
+        return
+    try:
+        async with pool.acquire() as conn:
+            row = await conn.fetchrow(
+                """
+                SELECT u.phone, u.full_name, u.email, u.language_code
+                FROM users u
+                WHERE u.id = $1
+                """,
+                user_id,
+            )
+    except (asyncpg.PostgresError, OSError) as exc:
+        log.warning("rejection notice lookup failed", extra=log_extra(error=type(exc).__name__))
+        return
+    if row is None:
+        return
+    await _deliver(
+        event="account_rejected",
+        phone=row["phone"],
+        email=row["email"] or "",
+        name=row["full_name"] or "",
+        role=role,
+        language_code=row["language_code"],
+        reason=reason,
         user_id=user_id,
     )
 

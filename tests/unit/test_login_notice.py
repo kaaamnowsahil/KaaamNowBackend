@@ -218,6 +218,9 @@ def test_account_approved_copy_is_ready() -> None:
     assert business == "✅ Account APPROVED!"
     hindi_subject, _hindi_body = message("hi", "account_approved", "worker", "email")
     assert "अप्रूव" in hindi_subject
+    _rejected_subject, rejected = message("en", "account_rejected", "worker", "email")
+    assert "{reason}" in rejected
+    assert "couldn't approve" in rejected
 
 
 def test_age_band_uses_a_saved_age_only() -> None:
@@ -237,7 +240,7 @@ def test_every_language_has_both_roles_and_both_channels() -> None:
     from app.services.auth.login_notice_copy import LABELS, seed_rows
 
     rows = seed_rows()
-    assert len(rows) == 12 * 4 * 2 * 2
+    assert len(rows) == 12 * 5 * 2 * 2
     assert {row[1] for row in rows} == set(LABELS)
     for _event, _language, _channel, _role, subject, body in rows:
         assert len(subject) <= 160
@@ -245,7 +248,7 @@ def test_every_language_has_both_roles_and_both_channels() -> None:
         for token in ("{greeting}", "{hype}", "{voice}", "{closer}", "{support}"):
             assert token in body
         leftover = body
-        for token in ("{name}", "{role}", "{when}", "{support}", "{job}", "{greeting}", "{hype}", "{voice}", "{closer}"):
+        for token in ("{name}", "{role}", "{when}", "{support}", "{job}", "{reason}", "{greeting}", "{hype}", "{voice}", "{closer}"):
             leftover = leftover.replace(token, "")
         assert "{" not in leftover
 
