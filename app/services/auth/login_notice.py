@@ -207,9 +207,10 @@ def email_html(text: str) -> str:
 
 
 def _support_address(raw: str) -> str:
+    """Customer mail always points at support, even when another address is listed first."""
     for part in raw.split(","):
         address = part.strip()
-        if address:
+        if address.lower() == "support@kaaamnow.in":
             return address
     return "support@kaaamnow.in"
 
