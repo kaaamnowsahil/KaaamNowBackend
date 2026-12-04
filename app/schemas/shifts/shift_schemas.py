@@ -510,6 +510,10 @@ class WorkerShiftDetail(WorkerShiftCard):
         default=None,
         description="Why a worker who withdrew or cancelled can't apply again (null if they can).",
     )
+    accept_block_reason: Literal["not_verified"] | None = Field(
+        default=None,
+        description="Why this worker can't accept or book now (null when they can).",
+    )
 
 
 class FeedPage(BaseModel):

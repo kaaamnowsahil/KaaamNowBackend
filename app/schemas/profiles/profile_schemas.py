@@ -112,6 +112,12 @@ class BusinessProfileResponse(BaseModel):
     city: str = ""
     state: str = ""
     pin_code: str = ""
+    held_at: datetime | None = Field(
+        default=None, description="Account on hold: no new shifts until support lifts it."
+    )
+    hold_reason: str = Field(
+        default="", description="Why this account is on hold. Empty when it is not."
+    )
     is_primary: bool = Field(
         description="The entity created at signup; GET /api/v1/me/profile returns this one."
     )
@@ -196,6 +202,9 @@ class WorkerProfileResponse(BaseModel):
     pin_code: str = ""
     banned_at: datetime | None = Field(
         default=None, description="Account on hold: no new shifts until support lifts it."
+    )
+    hold_reason: str = Field(
+        default="", description="Why this account is on hold. Empty when the hold came from strikes."
     )
     feed_limited_until: datetime | None = Field(
         default=None, description="Fewer shifts in the feed until then (strikes)."

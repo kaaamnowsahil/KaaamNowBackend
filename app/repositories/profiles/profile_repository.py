@@ -29,6 +29,8 @@ from app.repositories.profiles.profile_queries import (
     RECOMPUTE_BUSINESS_RATING,
     RECOMPUTE_WORKER_RATING,
     REPLACE_BUSINESS_LOGO_URL,
+    REQUEUE_REJECTED_BUSINESS,
+    REQUEUE_REJECTED_WORKER,
     SET_BUSINESS_VERIFICATION,
     SET_PRIMARY_BUSINESS_TYPE,
     SET_WORKER_AVAILABILITY,
@@ -104,6 +106,7 @@ async def update_business_profile(
         state,
         pin_code,
     )
+    await conn.execute(REQUEUE_REJECTED_BUSINESS, business_profile_id)
 
 
 async def replace_business_types(
@@ -162,6 +165,7 @@ async def update_worker_profile(
         state,
         pin_code,
     )
+    await conn.execute(REQUEUE_REJECTED_WORKER, user_id)
 
 
 async def replace_worker_categories(

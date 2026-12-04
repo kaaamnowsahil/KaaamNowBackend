@@ -9008,6 +9008,18 @@ components:
         phone:
           type: string
           title: Phone
+        held_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Held At
+          description: 'Account on hold: no new shifts until support lifts it.'
+        hold_reason:
+          type: string
+          title: Hold Reason
+          description: Why this account is on hold. Empty when it is not.
+          default: ''
         is_primary:
           type: boolean
           title: Is Primary
@@ -15895,6 +15907,11 @@ components:
           - type: 'null'
           title: Banned At
           description: 'Account on hold: no new shifts until support lifts it.'
+        hold_reason:
+          type: string
+          title: Hold Reason
+          description: Why this account is on hold. Empty when the hold came from strikes.
+          default: ''
         feed_limited_until:
           anyOf:
           - type: string

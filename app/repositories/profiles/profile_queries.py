@@ -89,6 +89,13 @@ UPDATE business_profiles SET
 WHERE id = $1
 """
 
+# After a rejected business fixes their profile, put them back in the review queue.
+REQUEUE_REJECTED_BUSINESS = """
+UPDATE business_profiles
+SET verification_status = 'pending', updated_at = now()
+WHERE id = $1 AND verification_status = 'rejected'
+"""
+
 DELETE_BUSINESS_TYPES = "DELETE FROM business_profile_types WHERE business_profile_id = $1"
 
 INSERT_BUSINESS_TYPES = """
@@ -115,7 +122,7 @@ wp.locality,
 wp.latitude, wp.longitude, wp.verification_status, wp.verification_note, wp.verified_at,
 wp.is_available, wp.availability_changed_at, wp.rating_avg, wp.rating_count,
 wp.completed_shift_count, wp.created_at, wp.updated_at, wp.feed_limited_until,
-wp.banned_at, wp.city, wp.state, wp.pin_code,
+wp.banned_at, wp.hold_reason, wp.city, wp.state, wp.pin_code,
 COALESCE(
     (SELECT array_agg(wc.slug ORDER BY wc.sort_order)
      FROM worker_work_categories wwc JOIN work_categories wc ON wc.id = wwc.category_id
@@ -148,6 +155,13 @@ UPDATE worker_profiles SET
     pin_code = COALESCE($9, pin_code),
     updated_at = now()
 WHERE user_id = $1
+"""
+
+# After a rejected worker fixes their profile, put them back in the review queue.
+REQUEUE_REJECTED_WORKER = """
+UPDATE worker_profiles
+SET verification_status = 'pending', updated_at = now()
+WHERE user_id = $1 AND verification_status = 'rejected'
 """
 
 DELETE_WORKER_CATEGORIES = "DELETE FROM worker_work_categories WHERE worker_profile_id = $1"

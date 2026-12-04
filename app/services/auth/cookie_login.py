@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import secrets
 from datetime import timedelta
@@ -11,6 +12,7 @@ from fastapi import Request, Response
 from app.config.settings import load_settings
 from app.db.pool import get_pool
 from app.exceptions.api_errors import AuthenticationError
+from app.observability.logging import get_logger, log_extra
 from app.repositories.auth import auth_repository
 from app.repositories.users import user_repository
 from app.schemas.auth.auth_schemas import OtpVerifyResponse
@@ -24,6 +26,20 @@ from app.services.auth.domain.token_issuer import issue_token_pair
 from app.services.auth.login_notice import notify_signed_in
 from app.services.users import user_service
 from app.utils.clock import utc_now
+
+log = get_logger(__name__)
+
+
+def _send_login_notice(me, event: str) -> None:
+    """Email/WhatsApp must not block the login response (mobile clients time out)."""
+
+    async def _run() -> None:
+        try:
+            await notify_signed_in(me, event)
+        except Exception as exc:  # noqa: BLE001 — notice failures stay off the sign-in path
+            log.warning("login notice task failed", extra=log_extra(error=type(exc).__name__))
+
+    asyncio.create_task(_run(), name="kaaamnow-login-notice")
 
 
 def _ticket_hash(ticket: str) -> str:
@@ -88,7 +104,7 @@ async def finish_cookie_login(request: Request, response: Response, result: OtpV
         )
         tokens = tokens.model_copy(update={"refresh_token": ""})
     signed_in = result.model_copy(update={"tokens": tokens})
-    await notify_signed_in(signed_in.me, "signup" if signed_in.is_new_user else "login")
+    _send_login_notice(signed_in.me, "signup" if signed_in.is_new_user else "login")
     return signed_in
 
 
@@ -126,7 +142,7 @@ async def confirm_other_device(request: Request, response: Response, ticket: str
             admin=admin,
         )
         tokens = tokens.model_copy(update={"refresh_token": ""})
-    await notify_signed_in(me, "signup" if row["is_new_user"] else "login")
+    _send_login_notice(me, "signup" if row["is_new_user"] else "login")
     return OtpVerifyResponse(
         tokens=tokens,
         is_new_user=row["is_new_user"],

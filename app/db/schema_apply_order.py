@@ -33,6 +33,7 @@ SCHEMA_SQL_RELATIVE_PATHS: Final[tuple[str, ...]] = (
     "tables/account_deletion_requests.sql",
     "tables/account_deletion_holds.sql",
     "tables/account_deletion_events.sql",
+    "tables/account_events.sql",
     # Profiles
     "tables/business_profiles.sql",
     "tables/business_profile_types.sql",
@@ -90,6 +91,7 @@ SCHEMA_SQL_RELATIVE_PATHS: Final[tuple[str, ...]] = (
     "relations/work_categories__translations.sql",
     "relations/users__auth.sql",
     "relations/users__account_deletion.sql",
+    "relations/users__account_events.sql",
     "relations/users__business_profiles.sql",
     "relations/users__worker_profiles.sql",
     "relations/business_profiles__shifts.sql",

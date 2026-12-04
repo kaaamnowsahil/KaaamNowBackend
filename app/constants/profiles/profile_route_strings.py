@@ -35,7 +35,16 @@ MSG_BUSINESS_PROFILE_INCOMPLETE: Final[str] = (
 MSG_BUSINESS_LIMIT_REACHED: Final[str] = (
     "You have reached the maximum number of Business / Work profiles."
 )
-MSG_WORKER_NOT_VERIFIED: Final[str] = "Your worker profile is awaiting verification."
+MSG_WORKER_NOT_VERIFIED: Final[str] = (
+    "Your worker profile must be approved before you can accept shifts."
+)
+MSG_WORKER_REJECTED: Final[str] = (
+    "Your worker profile was not approved. Update your details and wait for review "
+    "before you can accept shifts."
+)
+MSG_BUSINESS_NOT_VERIFIED: Final[str] = (
+    "Your business profile must be approved before you can post shifts."
+)
 MSG_WORKER_BANNED: Final[str] = (
     "Your worker account is on hold after repeated strikes. Contact support."
 )

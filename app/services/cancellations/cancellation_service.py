@@ -166,6 +166,24 @@ async def add_strike(
     if total >= policy.strikes_to_ban:
         if await cancellation_repository.ban_worker(conn, worker_profile_id, now):
             body = "Your worker account is on hold. Contact support to review it."
+            await conn.execute(
+                """
+                UPDATE worker_profiles
+                SET hold_reason = $2
+                WHERE id = $1 AND hold_reason = ''
+                """,
+                worker_profile_id,
+                "Held automatically after strikes reached the limit.",
+            )
+            await conn.execute(
+                """
+                INSERT INTO account_events (user_id, role, event_type, reason, created_at)
+                VALUES ($1, 'worker', 'hold', $2, $3)
+                """,
+                worker_user_id,
+                "Held automatically after strikes reached the limit.",
+                now,
+            )
         else:
             return
     elif total >= policy.strikes_to_limit:

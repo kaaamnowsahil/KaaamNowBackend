@@ -32,6 +32,8 @@ ALTER TABLE worker_profiles
     ADD COLUMN IF NOT EXISTS banned_at TIMESTAMPTZ;
 ALTER TABLE worker_profiles
     ADD COLUMN IF NOT EXISTS hold_reason VARCHAR(500) NOT NULL DEFAULT '';
+ALTER TABLE worker_profiles
+    ADD COLUMN IF NOT EXISTS held_by_user_id UUID;
 
 CREATE INDEX IF NOT EXISTS worker_profiles_home_geo_idx
     ON worker_profiles (latitude, longitude) WHERE verification_status = 'verified';

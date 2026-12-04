@@ -151,11 +151,17 @@ async def get_shift(
             )
         )
     reason = _reapply_block_reason(row, has_conflict, utc_now())
+    accept_block = (
+        None
+        if worker["verification_status"] == "verified"
+        else "not_verified"
+    )
     return worker_shift_detail(row).model_copy(
         update={
             "has_time_conflict": has_conflict,
-            "can_reapply": _left_shift(row) and reason is None,
+            "can_reapply": _left_shift(row) and reason is None and accept_block is None,
             "reapply_block_reason": reason if _left_shift(row) else None,
+            "accept_block_reason": accept_block,
         }
     )
 

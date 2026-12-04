@@ -48,3 +48,5 @@ ALTER TABLE business_profiles
 ALTER TABLE business_profiles
     ADD COLUMN IF NOT EXISTS held_at TIMESTAMPTZ,
     ADD COLUMN IF NOT EXISTS hold_reason VARCHAR(500) NOT NULL DEFAULT '';
+ALTER TABLE business_profiles
+    ADD COLUMN IF NOT EXISTS held_by_user_id UUID;

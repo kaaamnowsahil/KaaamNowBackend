@@ -14,11 +14,14 @@ import asyncpg
 from app.config.settings import load_settings
 from app.constants.profiles.profile_route_strings import (
     MSG_BUSINESS_NOT_FOUND,
+    MSG_BUSINESS_NOT_VERIFIED,
     MSG_BUSINESS_PROFILE_INCOMPLETE,
     MSG_BUSINESS_PROFILE_MISSING,
     MSG_WORKER_BANNED,
     MSG_WORKER_NOT_VERIFIED,
     MSG_WORKER_PROFILE_MISSING,
+    MSG_WORKER_REJECTED,
+    VERIFICATION_REJECTED,
     VERIFICATION_VERIFIED,
 )
 from app.exceptions.api_errors import bad_request, forbidden, not_found
@@ -66,6 +69,8 @@ def ensure_postable(business: asyncpg.Record) -> None:
         raise bad_request("business_profile_incomplete", MSG_BUSINESS_PROFILE_INCOMPLETE)
     if business["held_at"] is not None:
         raise forbidden("business_on_hold", "This business account is on hold. Contact support.")
+    if business["verification_status"] != VERIFICATION_VERIFIED:
+        raise forbidden("business_not_verified", MSG_BUSINESS_NOT_VERIFIED)
 
 
 async def require_postable_business(
@@ -100,9 +105,12 @@ async def worker_home_point(
 
 
 def ensure_worker_can_work(worker: asyncpg.Record) -> None:
+    """Workers must be approved before accept / apply. Hold still blocks them too."""
     if worker["banned_at"] is not None:
         raise forbidden("worker_banned", MSG_WORKER_BANNED)
-    if load_settings().require_verified_workers and (
-        worker["verification_status"] != VERIFICATION_VERIFIED
-    ):
-        raise forbidden("worker_not_verified", MSG_WORKER_NOT_VERIFIED)
+    status = worker["verification_status"]
+    if status == VERIFICATION_VERIFIED:
+        return
+    if status == VERIFICATION_REJECTED:
+        raise forbidden("worker_not_verified", MSG_WORKER_REJECTED)
+    raise forbidden("worker_not_verified", MSG_WORKER_NOT_VERIFIED)

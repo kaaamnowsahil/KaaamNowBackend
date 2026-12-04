@@ -25,6 +25,7 @@ from app.constants.support.support_route_strings import (
     WAIVABLE_ENTRY_TYPES,
 )
 from app.db.pool import get_pool
+from app.services.admin.account_history_service import insert_account_event, preserve_open_hold
 from app.exceptions.api_errors import bad_request, conflict, not_found
 from app.repositories.cancellations import cancellation_repository
 from app.repositories.support import override_repository
@@ -204,10 +205,23 @@ async def _unban_worker(
     conn: asyncpg.Connection, booking: asyncpg.Record, admin: AuthenticatedUser, reason: str
 ) -> None:
     """Lift the hold and clear the active strikes, so the next strike doesn't re-ban at once."""
+    was_held = await preserve_open_hold(conn, booking["worker_user_id"], "worker")
     if not await override_repository.lift_restrictions(
         conn, booking["worker_profile_id"], unban=True, unlimit=True
     ):
         raise conflict("worker_not_restricted", MSG_WORKER_NOT_RESTRICTED)
+    if was_held:
+        await insert_account_event(
+            conn, booking["worker_user_id"], "worker", "unhold", reason, admin.user_id
+        )
+        await conn.execute(
+            """
+            UPDATE worker_profiles
+            SET hold_reason = '', held_by_user_id = NULL
+            WHERE id = $1
+            """,
+            booking["worker_profile_id"],
+        )
     await override_repository.void_worker_strikes(
         conn, booking["worker_profile_id"], now=utc_now(), admin_id=admin.user_id, reason=reason
     )
