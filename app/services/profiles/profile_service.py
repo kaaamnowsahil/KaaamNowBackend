@@ -283,6 +283,9 @@ async def _apply_business_fields(
         longitude=body.longitude,
         contact_name=body.contact_name,
         email=body.email,
+        city=body.city,
+        state=body.state,
+        pin_code=body.pin_code,
     )
     if business_type_ids:
         await profile_repository.replace_business_types(
@@ -302,6 +305,9 @@ async def _apply_worker_patch(
         latitude=body.latitude,
         longitude=body.longitude,
         age=body.age,
+        city=body.city,
+        state=body.state,
+        pin_code=body.pin_code,
     )
     if body.category_slugs is not None:
         ids = await catalog_service.resolve_category_ids(conn, body.category_slugs)
@@ -459,6 +465,9 @@ async def create_my_business(
                 longitude=body.longitude,
                 contact_name=(body.contact_name or primary["owner_name"] or "").strip() or None,
                 email=body.email,
+                city=body.city,
+                state=body.state,
+                pin_code=body.pin_code,
             )
             await profile_repository.replace_business_types(conn, entity_id, business_type_ids)
             row = await profile_repository.get_business_profile(conn, entity_id)

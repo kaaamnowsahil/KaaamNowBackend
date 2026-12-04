@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from fastapi import FastAPI
 
+from app.routes.admin.account_action_router import router as admin_account_action_router
 from app.routes.admin.account_deletion_router import router as admin_account_deletion_router
 from app.routes.admin.admin_crud_router import router as admin_crud_router
 from app.routes.attendance.attendance_router import business_router as attendance_business_router
@@ -47,6 +48,7 @@ _ROUTERS = (
     shift_filter_router,
     admin_verification_router,
     admin_account_deletion_router,
+    admin_account_action_router,
     # Before admin_crud_router: its /admin/{resource} would swallow /admin/faqs and /admin/terms.
     content_admin_router,
     admin_override_router,

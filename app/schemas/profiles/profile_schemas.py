@@ -108,6 +108,10 @@ class BusinessProfileResponse(BaseModel):
     )
     business_type_names: list[str] = Field(default_factory=list)
     phone: str
+    created_at: datetime
+    city: str = ""
+    state: str = ""
+    pin_code: str = ""
     is_primary: bool = Field(
         description="The entity created at signup; GET /api/v1/me/profile returns this one."
     )
@@ -120,6 +124,9 @@ class _BusinessEntityFields(_CoordinatesPair, _BusinessTypeChoice):
     category_slug: str | None = Field(default=None, max_length=64)
     address_text: str | None = Field(default=None, max_length=500)
     locality: str | None = Field(default=None, max_length=160)
+    city: str | None = Field(default=None, max_length=120)
+    state: str | None = Field(default=None, max_length=80)
+    pin_code: str | None = Field(default=None, max_length=12)
     latitude: float | None = OptionalLatitude
     longitude: float | None = OptionalLongitude
 
@@ -155,6 +162,9 @@ class BusinessEntityCreate(_CoordinatesPair, _RequiredBusinessTypeChoice):
     category_slug: str | None = Field(default=None, max_length=64)
     address_text: str = Field(min_length=3, max_length=500)
     locality: str | None = Field(default=None, max_length=160)
+    city: str | None = Field(default=None, max_length=120)
+    state: str | None = Field(default=None, max_length=80)
+    pin_code: str | None = Field(default=None, max_length=12)
     latitude: float | None = OptionalLatitude
     longitude: float | None = OptionalLongitude
 
@@ -180,6 +190,10 @@ class WorkerProfileResponse(BaseModel):
     rating_avg: float
     rating_count: int
     completed_shift_count: int
+    created_at: datetime
+    city: str = ""
+    state: str = ""
+    pin_code: str = ""
     banned_at: datetime | None = Field(
         default=None, description="Account on hold: no new shifts until support lifts it."
     )
@@ -195,6 +209,9 @@ class WorkerProfilePatch(_CoordinatesPair, _AccountPreferences):
     age: int | None = Field(default=None, ge=WORKER_MIN_AGE, le=WORKER_MAX_AGE)
     address_text: str | None = Field(default=None, max_length=500)
     locality: str | None = Field(default=None, max_length=160)
+    city: str | None = Field(default=None, max_length=120)
+    state: str | None = Field(default=None, max_length=80)
+    pin_code: str | None = Field(default=None, max_length=12)
     latitude: float | None = OptionalLatitude
     longitude: float | None = OptionalLongitude
     category_slugs: list[str] | None = Field(default=None, max_length=20)

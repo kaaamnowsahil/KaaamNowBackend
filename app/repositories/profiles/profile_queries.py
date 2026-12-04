@@ -23,7 +23,7 @@ wc.name AS category_name, bp.logo_url, bp.address_text, bp.locality, bp.latitude
 bp.verification_status, bp.verification_note, bp.verified_at, bp.rating_avg, bp.rating_count,
 u.phone, u.full_name AS owner_name, bp.contact_name, bp.email, bp.business_type_id,
 bt.slug AS business_type_slug, bt.name AS business_type_name, bp.is_primary, bp.created_at,
-bp.updated_at,
+bp.updated_at, bp.city, bp.state, bp.pin_code, bp.held_at, bp.hold_reason,
 COALESCE(
     (SELECT array_agg(t.slug ORDER BY bpt.position, t.sort_order)
      FROM business_profile_types bpt JOIN business_types t ON t.id = bpt.business_type_id
@@ -82,6 +82,9 @@ UPDATE business_profiles SET
     contact_name = COALESCE($8, contact_name),
     email = COALESCE($9, email),
     business_type_id = COALESCE($10, business_type_id),
+    city = COALESCE($11, city),
+    state = COALESCE($12, state),
+    pin_code = COALESCE($13, pin_code),
     updated_at = now()
 WHERE id = $1
 """
@@ -112,7 +115,7 @@ wp.locality,
 wp.latitude, wp.longitude, wp.verification_status, wp.verification_note, wp.verified_at,
 wp.is_available, wp.availability_changed_at, wp.rating_avg, wp.rating_count,
 wp.completed_shift_count, wp.created_at, wp.updated_at, wp.feed_limited_until,
-wp.banned_at,
+wp.banned_at, wp.city, wp.state, wp.pin_code,
 COALESCE(
     (SELECT array_agg(wc.slug ORDER BY wc.sort_order)
      FROM worker_work_categories wwc JOIN work_categories wc ON wc.id = wwc.category_id
@@ -140,6 +143,9 @@ UPDATE worker_profiles SET
     latitude = COALESCE($4, latitude),
     longitude = COALESCE($5, longitude),
     age = COALESCE($6, age),
+    city = COALESCE($7, city),
+    state = COALESCE($8, state),
+    pin_code = COALESCE($9, pin_code),
     updated_at = now()
 WHERE user_id = $1
 """

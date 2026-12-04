@@ -1559,6 +1559,24 @@ for _language in LABELS:
     _add_rejection(_language)
 
 
+def _account_action(subject: str, story: str) -> dict:
+    packed = {
+        "whatsapp": (subject, _wa(story)),
+        "email": (subject, _mail(story, "Lots of loveeeeee,\nTeam KaaamNow ❤️")),
+    }
+    return {"worker": packed, "business": packed}
+
+
+COPY["en"]["account_on_hold"] = _account_action(
+    "Your KaaamNow account is on hold",
+    "An admin put your {role} account on hold.\nReason: {reason}\nYou can't take new work until support lifts this.\nWrite to {support} if this looks wrong.",
+)
+COPY["en"]["account_deleted"] = _account_action(
+    "Your KaaamNow account was deleted",
+    "An admin deleted your {role} account.\nReason: {reason}\nYou can't sign in with this number anymore.\nIf this was a mistake, write to {support}.",
+)
+
+
 def age_band(age: int | None) -> str:
     """Worker profile age, when we already have it. Unknown age stays open."""
     if age is None:
@@ -1590,7 +1608,15 @@ def seed_rows() -> list[tuple[str, str, str, str, str, str]]:
     """Default rows. Existing admin rows are left untouched by the seed."""
     rows: list[tuple[str, str, str, str, str, str]] = []
     for language in LABELS:
-        for event in ("login", "signup", "order_complete", "account_approved", "account_rejected"):
+        for event in (
+            "login",
+            "signup",
+            "order_complete",
+            "account_approved",
+            "account_rejected",
+            "account_on_hold",
+            "account_deleted",
+        ):
             for role in ("worker", "business"):
                 for channel in ("whatsapp", "email"):
                     subject, body = message(language, event, role, channel)

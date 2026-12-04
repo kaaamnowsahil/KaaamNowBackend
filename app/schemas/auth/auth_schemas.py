@@ -149,6 +149,9 @@ class SignupWorkerDetails(_CoordinatesPair):
     age: int = Field(ge=WORKER_MIN_AGE, le=WORKER_MAX_AGE)
     address_text: str = Field(min_length=3, max_length=500)
     locality: str | None = Field(default=None, max_length=160)
+    city: str | None = Field(default=None, max_length=120)
+    state: str | None = Field(default=None, max_length=80)
+    pin_code: str | None = Field(default=None, max_length=12)
     latitude: float | None = OptionalLatitude
     longitude: float | None = OptionalLongitude
     work_type_slugs: list[str] = Field(min_length=1, max_length=20)
@@ -168,6 +171,9 @@ class SignupBusinessDetails(_CoordinatesPair, _RequiredBusinessTypeChoice):
     email: str | None = Field(default=None, max_length=254, pattern=EMAIL_PATTERN)
     address_text: str = Field(min_length=3, max_length=500)
     locality: str | None = Field(default=None, max_length=160)
+    city: str | None = Field(default=None, max_length=120)
+    state: str | None = Field(default=None, max_length=80)
+    pin_code: str | None = Field(default=None, max_length=12)
     latitude: float | None = OptionalLatitude
     longitude: float | None = OptionalLongitude
     category_slug: str | None = Field(default=None, max_length=64)

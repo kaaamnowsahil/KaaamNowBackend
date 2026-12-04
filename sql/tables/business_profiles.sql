@@ -37,3 +37,14 @@ CREATE INDEX IF NOT EXISTS business_profiles_user_idx ON business_profiles (user
 
 CREATE INDEX IF NOT EXISTS business_profiles_verification_idx
     ON business_profiles (verification_status);
+
+-- Structured address. address_text stays the full line shown around the app.
+ALTER TABLE business_profiles
+    ADD COLUMN IF NOT EXISTS city VARCHAR(120) NOT NULL DEFAULT '',
+    ADD COLUMN IF NOT EXISTS state VARCHAR(80) NOT NULL DEFAULT '',
+    ADD COLUMN IF NOT EXISTS pin_code VARCHAR(12) NOT NULL DEFAULT '';
+
+-- Admin hold. A held business cannot post new work until the hold is lifted.
+ALTER TABLE business_profiles
+    ADD COLUMN IF NOT EXISTS held_at TIMESTAMPTZ,
+    ADD COLUMN IF NOT EXISTS hold_reason VARCHAR(500) NOT NULL DEFAULT '';

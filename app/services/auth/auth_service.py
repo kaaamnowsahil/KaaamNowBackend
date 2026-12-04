@@ -263,6 +263,9 @@ async def _create_role_profile(
             latitude=worker.latitude,
             longitude=worker.longitude,
             age=worker.age,
+            city=worker.city,
+            state=worker.state,
+            pin_code=worker.pin_code,
         )
         profile = await profile_repository.get_worker_profile_by_user(conn, user_id)
         await profile_repository.replace_worker_categories(conn, profile["id"], category_ids)
@@ -291,6 +294,9 @@ async def _create_role_profile(
         longitude=business.longitude,
         contact_name=business.contact_name.strip(),
         email=business.email,
+        city=business.city,
+        state=business.state,
+        pin_code=business.pin_code,
     )
     await profile_repository.replace_business_types(conn, primary["id"], business_type_ids)
     return ROLE_BUSINESS

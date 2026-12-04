@@ -30,6 +30,8 @@ ALTER TABLE worker_profiles ADD COLUMN IF NOT EXISTS age SMALLINT
 ALTER TABLE worker_profiles
     ADD COLUMN IF NOT EXISTS feed_limited_until TIMESTAMPTZ,
     ADD COLUMN IF NOT EXISTS banned_at TIMESTAMPTZ;
+ALTER TABLE worker_profiles
+    ADD COLUMN IF NOT EXISTS hold_reason VARCHAR(500) NOT NULL DEFAULT '';
 
 CREATE INDEX IF NOT EXISTS worker_profiles_home_geo_idx
     ON worker_profiles (latitude, longitude) WHERE verification_status = 'verified';
@@ -42,3 +44,9 @@ SET is_available = true,
     availability_changed_at = COALESCE(availability_changed_at, now())
 WHERE is_available = false
   AND banned_at IS NULL;
+
+-- Structured address. address_text stays the full line shown around the app.
+ALTER TABLE worker_profiles
+    ADD COLUMN IF NOT EXISTS city VARCHAR(120) NOT NULL DEFAULT '',
+    ADD COLUMN IF NOT EXISTS state VARCHAR(80) NOT NULL DEFAULT '',
+    ADD COLUMN IF NOT EXISTS pin_code VARCHAR(12) NOT NULL DEFAULT '';

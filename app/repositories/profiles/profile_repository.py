@@ -84,6 +84,9 @@ async def update_business_profile(
     contact_name: str | None = None,
     email: str | None = None,
     business_type_id: UUID | None = None,
+    city: str | None = None,
+    state: str | None = None,
+    pin_code: str | None = None,
 ) -> None:
     await conn.execute(
         UPDATE_BUSINESS_PROFILE,
@@ -97,6 +100,9 @@ async def update_business_profile(
         contact_name,
         email,
         business_type_id,
+        city,
+        state,
+        pin_code,
     )
 
 
@@ -140,9 +146,21 @@ async def update_worker_profile(
     latitude: float | None,
     longitude: float | None,
     age: int | None = None,
+    city: str | None = None,
+    state: str | None = None,
+    pin_code: str | None = None,
 ) -> None:
     await conn.execute(
-        UPDATE_WORKER_PROFILE, user_id, address_text, locality, latitude, longitude, age
+        UPDATE_WORKER_PROFILE,
+        user_id,
+        address_text,
+        locality,
+        latitude,
+        longitude,
+        age,
+        city,
+        state,
+        pin_code,
     )
 
 

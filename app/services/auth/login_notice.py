@@ -35,7 +35,15 @@ from app.services.auth.login_notice_copy import (
 log = get_logger(__name__)
 
 _IST = ZoneInfo("Asia/Kolkata")
-_EVENTS = ("login", "signup", "order_complete", "account_approved", "account_rejected")
+_EVENTS = (
+    "login",
+    "signup",
+    "order_complete",
+    "account_approved",
+    "account_rejected",
+    "account_on_hold",
+    "account_deleted",
+)
 
 _LOOKUP = """
 SELECT subject, body
@@ -463,6 +471,42 @@ async def notify_account_rejected(user_id: UUID, role: str, reason: str) -> None
         return
     await _deliver(
         event="account_rejected",
+        phone=row["phone"],
+        email=row["email"] or "",
+        name=row["full_name"] or "",
+        role=role,
+        language_code=row["language_code"],
+        reason=reason,
+        user_id=user_id,
+    )
+
+
+async def notify_account_on_hold(user_id: UUID, role: str, reason: str) -> None:
+    await _notify_account_action(user_id, role, reason, "account_on_hold")
+
+
+async def notify_account_deleted(user_id: UUID, role: str, reason: str) -> None:
+    await _notify_account_action(user_id, role, reason, "account_deleted")
+
+
+async def _notify_account_action(user_id: UUID, role: str, reason: str, event: str) -> None:
+    try:
+        async with get_pool().acquire() as conn:
+            row = await conn.fetchrow(
+                """
+                SELECT phone, full_name, email, language_code
+                FROM users
+                WHERE id = $1
+                """,
+                user_id,
+            )
+    except (asyncpg.PostgresError, OSError) as exc:
+        log.warning("account action notice lookup failed", extra=log_extra(error=type(exc).__name__))
+        return
+    if row is None:
+        return
+    await _deliver(
+        event=event,
         phone=row["phone"],
         email=row["email"] or "",
         name=row["full_name"] or "",

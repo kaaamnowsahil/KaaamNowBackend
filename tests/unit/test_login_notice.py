@@ -240,7 +240,7 @@ def test_every_language_has_both_roles_and_both_channels() -> None:
     from app.services.auth.login_notice_copy import LABELS, seed_rows
 
     rows = seed_rows()
-    assert len(rows) == 12 * 5 * 2 * 2
+    assert len(rows) == 12 * 7 * 2 * 2
     assert {row[1] for row in rows} == set(LABELS)
     for _event, _language, _channel, _role, subject, body in rows:
         assert len(subject) <= 160

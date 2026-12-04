@@ -64,6 +64,8 @@ def ensure_postable(business: asyncpg.Record) -> None:
     """Each shift carries its own site location, so the profile itself only needs a name."""
     if not business["business_name"]:
         raise bad_request("business_profile_incomplete", MSG_BUSINESS_PROFILE_INCOMPLETE)
+    if business["held_at"] is not None:
+        raise forbidden("business_on_hold", "This business account is on hold. Contact support.")
 
 
 async def require_postable_business(
