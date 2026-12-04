@@ -16,7 +16,7 @@ from app.constants.admin.admin_route_strings import (
 from app.constants.billing.billing_route_strings import PROVIDER_RAZORPAY
 from app.db.pool import get_pool
 from app.repositories.admin import admin_repository
-from app.schemas.admin.admin_schemas import AdminCount, AdminMetricsOverview
+from app.schemas.admin.admin_schemas import AdminCount, AdminDay, AdminMetricsOverview, AdminMonth
 
 
 def _counts(rows: Iterable[asyncpg.Record]) -> list[AdminCount]:
@@ -37,9 +37,37 @@ async def overview() -> AdminMetricsOverview:
         workers = await admin_repository.workers_by_verification(conn)
         businesses = await admin_repository.businesses_by_verification(conn)
         shifts = await admin_repository.shifts_by_status(conn)
+        days = await admin_repository.daily_shifts(conn)
+        months = await admin_repository.monthly_activity(
+            conn,
+            succeeded_payment_status=PAYMENT_STATUS_SUCCEEDED,
+            payment_provider=PROVIDER_RAZORPAY,
+        )
     return AdminMetricsOverview(
         **{k: int(v) for k, v in dict(scalars).items()},
         workers_by_verification=_counts(workers),
         businesses_by_verification=_counts(businesses),
         shifts_by_status=_counts(shifts),
+        daily=[
+            AdminDay(day=row["day"], posted=int(row["posted"]), live=int(row["live"]))
+            for row in days
+        ],
+        monthly=[
+            AdminMonth(
+                month=row["month"],
+                workers=int(row["workers"]),
+                businesses=int(row["businesses"]),
+                cancellations=int(row["cancellations"]),
+                work_completed=int(row["work_completed"]),
+                work_pending=int(row["work_pending"]),
+                payments_minor=int(row["payments_minor"]),
+                payments_succeeded=int(row["payments_succeeded"]),
+                payments_cancelled=int(row["payments_cancelled"]),
+                payments_pending=int(row["payments_pending"]),
+                tickets_open=int(row["tickets_open"]),
+                tickets_in_progress=int(row["tickets_in_progress"]),
+                tickets_closed=int(row["tickets_closed"]),
+            )
+            for row in months
+        ],
     )

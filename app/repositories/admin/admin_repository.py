@@ -24,6 +24,8 @@ from app.repositories.admin.admin_queries import (
     IS_NULL,
     LIST_TABLE_COLUMNS,
     METRICS_SCALARS,
+    DAILY_SHIFTS,
+    MONTHLY_ACTIVITY,
     OR_JOIN,
     ORDER_ASC,
     ORDER_DESC,
@@ -261,6 +263,16 @@ async def businesses_by_verification(conn: asyncpg.Connection) -> list[asyncpg.R
 
 async def shifts_by_status(conn: asyncpg.Connection) -> list[asyncpg.Record]:
     return await conn.fetch(SHIFTS_BY_STATUS)
+
+
+async def daily_shifts(conn: asyncpg.Connection) -> list[asyncpg.Record]:
+    return await conn.fetch(DAILY_SHIFTS)
+
+
+async def monthly_activity(
+    conn: asyncpg.Connection, *, succeeded_payment_status: str, payment_provider: str
+) -> list[asyncpg.Record]:
+    return await conn.fetch(MONTHLY_ACTIVITY, succeeded_payment_status, payment_provider)
 
 
 async def insert_audit(
