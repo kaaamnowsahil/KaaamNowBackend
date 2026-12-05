@@ -6,7 +6,9 @@ import asyncio
 import hashlib
 import secrets
 from datetime import timedelta
+from typing import cast
 
+import asyncpg
 from fastapi import Request, Response
 
 from app.config.settings import load_settings
@@ -31,7 +33,7 @@ log = get_logger(__name__)
 
 
 def _send_login_notice(me, event: str) -> None:
-    """Email/WhatsApp must not block the login response (mobile clients time out)."""
+    """Queue the localized email and WhatsApp notices after a successful sign-in."""
 
     async def _run() -> None:
         try:
@@ -57,7 +59,8 @@ async def finish_cookie_login(request: Request, response: Response, result: OtpV
     user = verify_access_token(result.tokens.access_token, settings)
     now = utc_now()
     user_agent = (request.headers.get("user-agent") or "")[:200] or None
-    async with get_pool().acquire() as conn:
+    async with get_pool().acquire() as acquired:
+        conn = cast(asyncpg.Connection, acquired)
         async with conn.transaction():
             await auth_repository.revoke_refresh_token(
                 conn,
@@ -115,7 +118,8 @@ async def confirm_other_device(request: Request, response: Response, ticket: str
     admin = is_admin_cookie_scope(request.headers)
     now = utc_now()
     user_agent = (request.headers.get("user-agent") or "")[:200] or None
-    async with get_pool().acquire() as conn:
+    async with get_pool().acquire() as acquired:
+        conn = cast(asyncpg.Connection, acquired)
         async with conn.transaction():
             row = await auth_repository.consume_login_ticket(conn, _ticket_hash(ticket), now)
             if row is None:

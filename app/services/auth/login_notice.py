@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import html
+import os
 from datetime import datetime
 from uuid import UUID
 from zoneinfo import ZoneInfo
@@ -26,6 +27,7 @@ from app.services.auth.login_notice_copy import (
     HYPE,
     JOB_FALLBACK,
     LABELS,
+    UNNAMED_GREETING,
     VOICE,
     age_band,
     line,
@@ -95,12 +97,18 @@ def _fields(
     reason: str = "",
 ) -> dict[str, str]:
     business, worker, fallback = LABELS[language]
-    name = me_name.strip() or fallback
+    display_name = me_name.strip()
+    name = display_name or fallback
     label = business if role == ROLE_BUSINESS else worker
     clock = datetime.now(_IST)
     spoken = f"{clock.day} {clock.strftime('%b %Y')}, {clock.strftime('%I:%M %p').lstrip('0')}"
     band = age_band(age)
-    greeting = _fill(line(GREETING, language, band), {"name": name})
+    greeting_template = line(GREETING, language, band)
+    greeting = (
+        _fill(greeting_template, {"name": display_name})
+        if display_name
+        else UNNAMED_GREETING[language]
+    )
     hype_table = HYPE.get(event) or HYPE["login"]
     closer_table = CLOSER.get(event) or CLOSER["login"]
     return {
@@ -256,31 +264,46 @@ async def _post(url: str, *, json_body: dict, headers: dict[str, str]) -> httpx.
         return await client.post(url, json=json_body, headers=headers)
 
 
+def _digits_e164_india(phone: str) -> str:
+    """Strip non-digits; bare 10-digit Indian mobiles get 91 prepended."""
+    digits = "".join(ch for ch in phone if ch.isdigit())
+    if len(digits) == 10:
+        return f"91{digits}"
+    return digits
+
+
 async def _send_whatsapp(phone: str, text: str) -> None:
-    settings = load_settings()
-    project = settings.apitxt_wa_project_ref_id.strip()
-    key = settings.apitxt_auth_key.strip()
+    # Local/dev only via env — not a Settings field (no prod gateway yet).
+    base = os.getenv("WHATSAPP_GATEWAY_URL", "").strip().rstrip("/")
     if not text.strip():
         return
-    if not project or not key:
+    if not base:
         log.warning(
             "login whatsapp skipped",
-            extra=log_extra(missing="APITXT_WA_PROJECT_REF_ID" if not project else "APITXT_AUTH_KEY"),
+            extra=log_extra(missing="WHATSAPP_GATEWAY_URL"),
         )
         return
-    template = settings.apitxt_wa_template_name.strip() or "kaaamnow_notice"
-    response = await _post(
-        settings.apitxt_send_wa_url,
-        json_body={
-            "authkey": key,
-            "template_name": template,
-            "project_ref_id": project,
-            "mobiles": phone.lstrip("+"),
-            "body_params": [text],
-        },
-        headers={"Authorization": f"Bearer {key}"},
-    )
-    if not _accepted(response):
+    to = _digits_e164_india(phone)
+    if not to:
+        log.warning("login whatsapp skipped", extra=log_extra(missing="phone"))
+        return
+    headers: dict[str, str] = {"Content-Type": "application/json"}
+    token = os.getenv("WHATSAPP_GATEWAY_TOKEN", "").strip()
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    try:
+        response = await _post(
+            f"{base}/send",
+            json_body={"to": to, "text": text},
+            headers=headers,
+        )
+    except httpx.HTTPError as exc:
+        log.warning(
+            "login whatsapp gateway request failed",
+            extra=log_extra(error=str(exc)[:160]),
+        )
+        return
+    if response.status_code < 200 or response.status_code >= 300:
         log.warning(
             "login whatsapp was not accepted",
             extra=log_extra(http_status=response.status_code, provider=_provider_note(response)),

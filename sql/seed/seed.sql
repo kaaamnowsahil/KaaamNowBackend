@@ -417,6 +417,1110 @@ WHERE slug IS NULL;
 DELETE FROM customer_messages
 WHERE is_active
   AND (event, language_code, channel, audience, subject, body) IN (
+    ('login', 'en', 'whatsapp', 'worker', '👀 LOOK WHO''S BACK!', '{greeting}
+{hype}
+Your {role} account just popped on at {when}.
+You? Welcome back, let''s find some kaam.
+Not you? Don''t ignore it. Message {support} and we''ll help secure the account. 🛡️
+{voice}
+{closer}'),
+    ('login', 'en', 'email', 'worker', '👀 {name}, LOOK WHO''S BACK!', '{greeting}
+
+{hype}
+
+Your {role} account just came alive at {when}.
+
+If that was you, welcome back. Fresh work is out there, and today can still be a good one.
+
+If this wasn''t you, don''t ignore it. Write to {support} and we''ll help you secure the account. 🛡️
+
+{voice}
+
+{closer}
+
+Lots of loveeeeee,
+Team KaaamNow ❤️'),
+    ('login', 'en', 'whatsapp', 'business', '👀 The crew missed you!', '{greeting}
+{hype}
+Your {role} account just popped on at {when}.
+You? Your workers and jobs are still waiting.
+Not you? Message {support}. We''ll help secure the account. 🛡️
+{voice}
+{closer}'),
+    ('login', 'en', 'email', 'business', '👀 {name}, the crew missed you!', '{greeting}
+
+{hype}
+
+Your {role} account just came alive at {when}.
+
+If that was you, welcome back. Your workers and the jobs you left are still right there.
+
+If this wasn''t you, don''t ignore it. Write to {support} and we''ll help you secure the account. 🛡️
+
+{voice}
+
+{closer}
+
+Lots of loveeeeee,
+Team KaaamNow ❤️'),
+    ('signup', 'en', 'whatsapp', 'worker', '🎉 YOU''RE IN!', '{greeting}
+{hype}
+You''re in. {role} account is LIVE. 🚀
+Go peek at the kaam that fits you.
+Stuck? {support}
+{voice}
+{closer}'),
+    ('signup', 'en', 'email', 'worker', '🎉 IT''S OFFICIAL, {name}!', '{greeting}
+
+{hype}
+
+You just joined the KaaamNow family as a {role}.
+
+The account is live, and a whole stretch of work is waiting to be explored. New jobs, new people, and a real chance to make the day count.
+
+So what are we waiting for? Go look around. If you get stuck, write to {support}.
+
+{voice}
+
+{closer}
+
+Lots of loveeeeee,
+Team KaaamNow ❤️'),
+    ('signup', 'en', 'whatsapp', 'business', '🎉 Your business is IN!', '{greeting}
+{hype}
+{role} account is LIVE. 🚀
+Workers are one tap away when the job is ready.
+Stuck? {support}
+{voice}
+{closer}'),
+    ('signup', 'en', 'email', 'business', '🎉 {name}, your business just joined!', '{greeting}
+
+{hype}
+
+You just brought a {role} onto KaaamNow, and that is a big yes.
+
+From here you can reach workers who can actually do the job, and keep the work moving with them.
+
+When you''re ready, put the work up. Need a hand? {support}.
+
+{voice}
+
+{closer}
+
+Lots of loveeeeee,
+Team KaaamNow ❤️'),
+    ('login', 'hi', 'whatsapp', 'worker', '👀 देखो कौन आ गया!', '{greeting}
+{hype}
+तुम्हारा {role} अकाउंट {when} पर जल उठा।
+तुम थे? वापसी मुबारक, चलो कोई काम ढूँढते हैं।
+तुम नहीं थे? छोड़ना मत। {support} पर लिखो, अकाउंट सुरक्षित करेंगे। 🛡️
+{voice}
+{closer}'),
+    ('login', 'hi', 'email', 'worker', '👀 {name}, देखो कौन आ गया!', '{greeting}
+
+{hype}
+
+तुम्हारा {role} अकाउंट {when} पर जल उठा।
+
+अगर यह तुम थे, तो वापसी मुबारक। नया काम इधर-उधर पड़ा है, और आज अभी भी शानदार हो सकता है।
+
+अगर यह तुम नहीं थे, तो नज़रअंदाज़ मत करना। {support} पर लिखो। हम अकाउंट सुरक्षित करने में मदद करेंगे। 🛡️
+
+{voice}
+
+{closer}
+
+प्यार सहित,
+टीम KaaamNow ❤️'),
+    ('login', 'hi', 'whatsapp', 'business', '👀 टीम तुम्हें याद कर रही थी!', '{greeting}
+{hype}
+तुम्हारा {role} अकाउंट {when} पर जल उठा।
+तुम थे? तुम्हारे वर्कर और काम वहीं इंतज़ार कर रहे हैं।
+तुम नहीं थे? {support} पर लिखो। अकाउंट सुरक्षित करेंगे। 🛡️
+{voice}
+{closer}'),
+    ('login', 'hi', 'email', 'business', '👀 {name}, टीम तुम्हें याद कर रही थी!', '{greeting}
+
+{hype}
+
+तुम्हारा {role} अकाउंट {when} पर जल उठा।
+
+अगर यह तुम थे, तो वापसी मुबारक। तुम्हारे वर्कर और जो काम तुमने छोड़ा था, वहीँ खड़े हैं।
+
+अगर यह तुम नहीं थे, तो नज़रअंदाज़ मत करना। {support} पर लिखो। हम अकाउंट सुरक्षित करने में मदद करेंगे। 🛡️
+
+{voice}
+
+{closer}
+
+प्यार सहित,
+टीम KaaamNow ❤️'),
+    ('signup', 'hi', 'whatsapp', 'worker', '🎉 तुम अंदर हो!', '{greeting}
+{hype}
+तुम आ गए। {role} अकाउंट LIVE है। 🚀
+अपने लायक काम झाँक कर देखो।
+अटको तो {support}
+{voice}
+{closer}'),
+    ('signup', 'hi', 'email', 'worker', '🎉 हो गया {name}, तुम अंदर हो!', '{greeting}
+
+{hype}
+
+तुम KaaamNow परिवार में {role} बनकर आ गए हो।
+
+अकाउंट चालू है, और ढेर सारा काम घूमने का इंतज़ार कर रहा है। नए काम, नए लोग, और दिन को यादगार बनाने का मौका।
+
+तो इंतज़ार किस बात का? इधर-उधर देखो। अटक जाओ तो {support} पर लिख देना।
+
+{voice}
+
+{closer}
+
+प्यार सहित,
+टीम KaaamNow ❤️'),
+    ('signup', 'hi', 'whatsapp', 'business', '🎉 बिज़नेस आ गया!', '{greeting}
+{hype}
+{role} अकाउंट LIVE है। 🚀
+काम तैयार हो तो वर्कर एक टैप दूर हैं।
+अटको तो {support}
+{voice}
+{closer}'),
+    ('signup', 'hi', 'email', 'business', '🎉 {name}, बिज़नेस आ गया!', '{greeting}
+
+{hype}
+
+तुम अपना {role} KaaamNow पर ले आए। यह बड़ा हाँ है।
+
+यहाँ से उन वर्कर तक पहुँच सकते हो जो काम सच में कर सकते हैं, और उनके साथ काम आगे बढ़ा सकते हो।
+
+जब तैयार हो, काम डालो। हाथ चाहिए तो {support}।
+
+{voice}
+
+{closer}
+
+प्यार सहित,
+टीम KaaamNow ❤️'),
+    ('login', 'ta', 'whatsapp', 'worker', '👀 யார் வந்துருக்காங்க!', '{greeting}
+{hype}
+உங்க {role} அக்கவுண்ட் {when}-க்கு ஆன் ஆச்சு.
+நீங்க தான்? வாங்க, வேலை பார்ப்போம்.
+நீங்க இல்லனா விடாதீங்க. {support}-க்கு எழுதுங்க. அக்கவுண்ட்டை பாதுகாக்க உதவுவோம். 🛡️
+{voice}
+{closer}'),
+    ('login', 'ta', 'email', 'worker', '👀 {name}, யார் வந்துருக்காங்க!', '{greeting}
+
+{hype}
+
+உங்க {role} அக்கவுண்ட் {when}-க்கு ஆன் ஆச்சு.
+
+நீங்க தான் என்றால் மீண்டும் வரவேற்கிறோம். புது வேலை வெளியே காத்திருக்கு, இன்னிக்கியும் நல்ல நாளா ஆகலாம்.
+
+நீங்க இல்லனா அதை விடாதீங்க. {support}-க்கு எழுதுங்க. அக்கவுண்ட்டை பாதுகாக்க உதவுவோம். 🛡️
+
+{voice}
+
+{closer}
+
+அன்புடன்,
+KaaamNow குழு ❤️'),
+    ('login', 'ta', 'whatsapp', 'business', '👀 குழு உங்களை மிஸ் பண்ணுச்சு!', '{greeting}
+{hype}
+உங்க {role} அக்கவுண்ட் {when}-க்கு ஆன் ஆச்சு.
+நீங்க தான்? வொர்க்கர்களும் வேலைகளும் அங்கேயே காத்திருக்காங்க.
+நீங்க இல்லனா {support}-க்கு எழுதுங்க. அக்கவுண்ட்டை பாதுகாக்க உதவுவோம். 🛡️
+{voice}
+{closer}'),
+    ('login', 'ta', 'email', 'business', '👀 {name}, குழு உங்களை மிஸ் பண்ணுச்சு!', '{greeting}
+
+{hype}
+
+உங்க {role} அக்கவுண்ட் {when}-க்கு ஆன் ஆச்சு.
+
+நீங்க தான் என்றால் மீண்டும் வரவேற்கிறோம். வொர்க்கர்களும் நீங்க விட்ட வேலைகளும் அங்கேயே இருக்காங்க.
+
+நீங்க இல்லனா அதை விடாதீங்க. {support}-க்கு எழுதுங்க. அக்கவுண்ட்டை பாதுகாக்க உதவுவோம். 🛡️
+
+{voice}
+
+{closer}
+
+அன்புடன்,
+KaaamNow குழு ❤️'),
+    ('signup', 'ta', 'whatsapp', 'worker', '🎉 நீங்க உள்ளே!', '{greeting}
+{hype}
+நீங்க உள்ளே. {role} அக்கவுண்ட் LIVE. 🚀
+உங்களுக்குப் பொருந்தும் வேலையை ஒரு பார்வை பாருங்க.
+மாட்டினா {support}
+{voice}
+{closer}'),
+    ('signup', 'ta', 'email', 'worker', '🎉 ஆஃபிஷியல் {name}, நீங்க உள்ளே!', '{greeting}
+
+{hype}
+
+நீங்க KaaamNow குடும்பத்துல {role} ஆக சேர்ந்தீங்க.
+
+அக்கவுண்ட் ஆன் ஆச்சு. பார்க்க வேலையும், புது ஆளும், இந்த நாளை நினைவில் வைக்க வாய்ப்பும் இருக்கு.
+
+இன்னும் எதற்கு காத்திருக்கீங்க? சுத்தி பாருங்க. மாட்டினா {support}-க்கு எழுதுங்க.
+
+{voice}
+
+{closer}
+
+அன்புடன்,
+KaaamNow குழு ❤️'),
+    ('signup', 'ta', 'whatsapp', 'business', '🎉 பிஸினஸ் உள்ளே வந்துடுச்சு!', '{greeting}
+{hype}
+{role} அக்கவுண்ட் LIVE. 🚀
+வேலை தயாரானதும் வொர்க்கர் ஒரு டேப் தூரம்.
+மாட்டினா {support}
+{voice}
+{closer}'),
+    ('signup', 'ta', 'email', 'business', '🎉 {name}, பிஸினஸ் உள்ளே வந்துடுச்சு!', '{greeting}
+
+{hype}
+
+நீங்க ஒரு {role}-ஐ KaaamNow-க்கு கொண்டு வந்தீங்க. அது பெரிய ஆமாம்.
+
+இங்கிருந்து வேலையை உண்மையா செய்யும் வொர்க்கர்களை அழைக்கலாம், அவங்களோட வேலையை நகர்த்தலாம்.
+
+தயாரானதும் வேலையை போடுங்க. உதவி வேணும்னா {support}.
+
+{voice}
+
+{closer}
+
+அன்புடன்,
+KaaamNow குழு ❤️'),
+    ('login', 'te', 'whatsapp', 'worker', '👀 ఎవరొచ్చారో!', '{greeting}
+{hype}
+మీ {role} ఖాతా {when}కి ఆన్ అయ్యింది.
+మీరేనా? రండి, పని చూద్దాం.
+మీరు కాకపోతే వదిలేయకండి. {support}కి రాయండి. ఖాతాను సురక్షితం చేస్తాం. 🛡️
+{voice}
+{closer}'),
+    ('login', 'te', 'email', 'worker', '👀 {name}, ఎవరొచ్చారో!', '{greeting}
+
+{hype}
+
+మీ {role} ఖాతా {when}కి ఆన్ అయ్యింది.
+
+మీరే అయితే మళ్లీ స్వాగతం. కొత్త పని బయట ఉంది, ఈ రోజు ఇంకా బాగా ఉండొచ్చు.
+
+మీరు కాకపోతే వదిలేయకండి. {support}కి రాయండి. ఖాతాను సురక్షితం చేయడంలో సహాయం చేస్తాం. 🛡️
+
+{voice}
+
+{closer}
+
+ప్రేమతో,
+KaaamNow బృందం ❤️'),
+    ('login', 'te', 'whatsapp', 'business', '👀 టీమ్ మిమ్మల్ని మిస్ చేసింది!', '{greeting}
+{hype}
+మీ {role} ఖాతా {when}కి ఆన్ అయ్యింది.
+మీరేనా? వర్కర్లు మరియు పనులు అక్కడే ఉన్నాయి.
+మీరు కాకపోతే {support}కి రాయండి. ఖాతాను సురక్షితం చేస్తాం. 🛡️
+{voice}
+{closer}'),
+    ('login', 'te', 'email', 'business', '👀 {name}, టీమ్ మిమ్మల్ని మిస్ చేసింది!', '{greeting}
+
+{hype}
+
+మీ {role} ఖాతా {when}కి ఆన్ అయ్యింది.
+
+మీరే అయితే మళ్లీ స్వాగతం. వర్కర్లు మరియు మీరు వదిలిన పనులు అక్కడే ఉన్నాయి.
+
+మీరు కాకపోతే వదిలేయకండి. {support}కి రాయండి. ఖాతాను సురక్షితం చేయడంలో సహాయం చేస్తాం. 🛡️
+
+{voice}
+
+{closer}
+
+ప్రేమతో,
+KaaamNow బృందం ❤️'),
+    ('signup', 'te', 'whatsapp', 'worker', '🎉 మీరు లోపల!', '{greeting}
+{hype}
+మీరు లోపల. {role} ఖాతా LIVE. 🚀
+మీకు సరిపడే పనిని ఒకసారి చూడండి.
+ఇరుక్కుంటే {support}
+{voice}
+{closer}'),
+    ('signup', 'te', 'email', 'worker', '🎉 అధికారికం {name}, మీరు లోపల!', '{greeting}
+
+{hype}
+
+మీరు KaaamNow కుటుంబంలో {role}గా చేరారు.
+
+ఖాతా ఆన్ అయింది. చూడటానికి పని, కొత్త మనుషులు, ఈ రోజును గుర్తుంచుకునే అవకాశం ఉంది.
+
+ఇంకా దేనికి ఎదురు చూస్తున్నారు? చుట్టూ చూడండి. ఇరుక్కుంటే {support}కి రాయండి.
+
+{voice}
+
+{closer}
+
+ప్రేమతో,
+KaaamNow బృందం ❤️'),
+    ('signup', 'te', 'whatsapp', 'business', '🎉 బిజినెస్ లోపలకి వచ్చేసింది!', '{greeting}
+{hype}
+{role} ఖాతా LIVE. 🚀
+పని సిద్ధమైతే వర్కర్ ఒక ట్యాప్ దూరం.
+ఇరుక్కుంటే {support}
+{voice}
+{closer}'),
+    ('signup', 'te', 'email', 'business', '🎉 {name}, బిజినెస్ లోపలకి వచ్చేసింది!', '{greeting}
+
+{hype}
+
+మీరు ఒక {role}ని KaaamNowకి తీసుకొచ్చారు. అది పెద్ద అవును.
+
+ఇక్కడి నుంచి పని నిజంగా చేసే వర్కర్లను చేరుకోవచ్చు, వాళ్లతో పనిని ముందుకు తీసుకెళ్లొచ్చు.
+
+సిద్ధమైతే పని పెట్టండి. సాయం కావాలంటే {support}.
+
+{voice}
+
+{closer}
+
+ప్రేమతో,
+KaaamNow బృందం ❤️'),
+    ('login', 'kn', 'whatsapp', 'worker', '👀 ಯಾರು ಬಂದಿದ್ದಾರೆ!', '{greeting}
+{hype}
+ನಿಮ್ಮ {role} ಖಾತೆ {when}ಗೆ ಆನ್ ಆಯ್ತು.
+ನೀವೇನಾ? ಬನ್ನಿ, ಕೆಲಸ ನೋಡೋಣ.
+ನೀವಲ್ಲದಿದ್ದರೆ ಬಿಡಬೇಡಿ. {support}ಗೆ ಬರೆಯಿರಿ. ಖಾತೆಯನ್ನು ಸುರಕ್ಷಿತವಾಗಿಡ್ತೇವೆ. 🛡️
+{voice}
+{closer}'),
+    ('login', 'kn', 'email', 'worker', '👀 {name}, ಯಾರು ಬಂದಿದ್ದಾರೆ!', '{greeting}
+
+{hype}
+
+ನಿಮ್ಮ {role} ಖಾತೆ {when}ಗೆ ಆನ್ ಆಯ್ತು.
+
+ನೀವೇ ಆದರೆ ಮತ್ತೆ ಸ್ವಾಗತ. ಹೊಸ ಕೆಲಸ ಹೊರಗೆ ಇದೆ, ಇವತ್ತು ಇನ್ನೂ ಚೆನ್ನಾಗಬಹುದು.
+
+ನೀವಲ್ಲದಿದ್ದರೆ ಬಿಡಬೇಡಿ. {support}ಗೆ ಬರೆಯಿರಿ. ಖಾತೆಯನ್ನು ಸುರಕ್ಷಿತವಾಗಿಡಲು ಸಹಾಯ ಮಾಡ್ತೇವೆ. 🛡️
+
+{voice}
+
+{closer}
+
+ಪ್ರೀತಿಯಿಂದ,
+KaaamNow ತಂಡ ❤️'),
+    ('login', 'kn', 'whatsapp', 'business', '👀 ತಂಡ ನಿಮ್ಮನ್ನು ಮಿಸ್ ಮಾಡಿತು!', '{greeting}
+{hype}
+ನಿಮ್ಮ {role} ಖಾತೆ {when}ಗೆ ಆನ್ ಆಯ್ತು.
+ನೀವೇನಾ? ವರ್ಕರ್ ಮತ್ತು ಕೆಲಸ ಅಲ್ಲೇ ಕಾಯ್ತಿದೆ.
+ನೀವಲ್ಲದಿದ್ದರೆ {support}ಗೆ ಬರೆಯಿರಿ. ಖಾತೆಯನ್ನು ಸುರಕ್ಷಿತವಾಗಿಡ್ತೇವೆ. 🛡️
+{voice}
+{closer}'),
+    ('login', 'kn', 'email', 'business', '👀 {name}, ತಂಡ ನಿಮ್ಮನ್ನು ಮಿಸ್ ಮಾಡಿತು!', '{greeting}
+
+{hype}
+
+ನಿಮ್ಮ {role} ಖಾತೆ {when}ಗೆ ಆನ್ ಆಯ್ತು.
+
+ನೀವೇ ಆದರೆ ಮತ್ತೆ ಸ್ವಾಗತ. ವರ್ಕರ್ ಮತ್ತು ನೀವು ಬಿಟ್ಟ ಕೆಲಸ ಅಲ್ಲೇ ಇದೆ.
+
+ನೀವಲ್ಲದಿದ್ದರೆ ಬಿಡಬೇಡಿ. {support}ಗೆ ಬರೆಯಿರಿ. ಖಾತೆಯನ್ನು ಸುರಕ್ಷಿತವಾಗಿಡಲು ಸಹಾಯ ಮಾಡ್ತೇವೆ. 🛡️
+
+{voice}
+
+{closer}
+
+ಪ್ರೀತಿಯಿಂದ,
+KaaamNow ತಂಡ ❤️'),
+    ('signup', 'kn', 'whatsapp', 'worker', '🎉 ನೀವು ಒಳಗೆ!', '{greeting}
+{hype}
+ನೀವು ಒಳಗೆ. {role} ಖಾತೆ LIVE. 🚀
+ನಿಮಗೆ ಹೊಂದುವ ಕೆಲಸವನ್ನು ಒಂದು ನೋಟ ನೋಡಿ.
+ಸಿಕ್ಕಿಬಿದ್ದರೆ {support}
+{voice}
+{closer}'),
+    ('signup', 'kn', 'email', 'worker', '🎉 ಅಧಿಕೃತ {name}, ನೀವು ಒಳಗೆ!', '{greeting}
+
+{hype}
+
+ನೀವು KaaamNow ಕುಟುಂಬದಲ್ಲಿ {role} ಆಗಿ ಸೇರಿದ್ದೀರಿ.
+
+ಖಾತೆ ಆನ್ ಆಗಿದೆ. ನೋಡಲು ಕೆಲಸ, ಹೊಸ ಜನ, ಮತ್ತು ಈ ದಿನವನ್ನು ನೆನಪಿಡುವ ಅವಕಾಶ ಇದೆ.
+
+ಇನ್ನೂ ಯಾಕೆ ಕಾಯ್ತಿದ್ದೀರಿ? ಸುತ್ತ ನೋಡಿ. ಸಿಕ್ಕಿಬಿದ್ದರೆ {support}ಗೆ ಬರೆಯಿರಿ.
+
+{voice}
+
+{closer}
+
+ಪ್ರೀತಿಯಿಂದ,
+KaaamNow ತಂಡ ❤️'),
+    ('signup', 'kn', 'whatsapp', 'business', '🎉 ಬಿಸಿನೆಸ್ ಒಳಗೆ ಬಂದಿದೆ!', '{greeting}
+{hype}
+{role} ಖಾತೆ LIVE. 🚀
+ಕೆಲಸ ಸಿದ್ಧವಾದರೆ ವರ್ಕರ್ ಒಂದು ಟ್ಯಾಪ್ ದೂರ.
+ಸಿಕ್ಕಿಬಿದ್ದರೆ {support}
+{voice}
+{closer}'),
+    ('signup', 'kn', 'email', 'business', '🎉 {name}, ಬಿಸಿನೆಸ್ ಒಳಗೆ ಬಂದಿದೆ!', '{greeting}
+
+{hype}
+
+ನೀವು ಒಂದು {role} ಅನ್ನು KaaamNowಗೆ ತಂದಿದ್ದೀರಿ. ಅದು ದೊಡ್ಡ ಹೌದು.
+
+ಇಲ್ಲಿಂದ ಕೆಲಸವನ್ನು ನಿಜವಾಗಿ ಮಾಡುವ ವರ್ಕರ್‌ಗಳನ್ನು ತಲುಪಬಹುದು, ಅವರ ಜೊತೆ ಕೆಲಸವನ್ನು ಮುಂದೆ ತಳ್ಳಬಹುದು.
+
+ಸಿದ್ಧವಾದಾಗ ಕೆಲಸ ಹಾಕಿ. ಸಹಾಯ ಬೇಕಾದರೆ {support}.
+
+{voice}
+
+{closer}
+
+ಪ್ರೀತಿಯಿಂದ,
+KaaamNow ತಂಡ ❤️'),
+    ('login', 'ml', 'whatsapp', 'worker', '👀 ആരാ വന്നത്!', '{greeting}
+{hype}
+നിങ്ങളുടെ {role} അക്കൗണ്ട് {when}-ന് ഓൺ ആയി.
+നിങ്ങൾ തന്നെയാണോ? വരൂ, ജോലി നോക്കാം.
+നിങ്ങൾ അല്ലെങ്കിൽ വിടരുത്. {support}-ന് എഴുതൂ. അക്കൗണ്ട് സുരക്ഷിതമാക്കാം. 🛡️
+{voice}
+{closer}'),
+    ('login', 'ml', 'email', 'worker', '👀 {name}, ആരാ വന്നത്!', '{greeting}
+
+{hype}
+
+നിങ്ങളുടെ {role} അക്കൗണ്ട് {when}-ന് ഓൺ ആയി.
+
+നിങ്ങൾ തന്നെയാണെങ്കിൽ വീണ്ടും സ്വാഗതം. പുതിയ ജോലി പുറത്തുണ്ട്, ഇന്നും നല്ല ദിവസമാകാം.
+
+നിങ്ങൾ അല്ലെങ്കിൽ അത് വിടരുത്. {support}-ന് എഴുതൂ. അക്കൗണ്ട് സുരക്ഷിതമാക്കാൻ സഹായിക്കും. 🛡️
+
+{voice}
+
+{closer}
+
+സ്നേഹത്തോടെ,
+KaaamNow ടീം ❤️'),
+    ('login', 'ml', 'whatsapp', 'business', '👀 ടീം നിങ്ങളെ മിസ് ചെയ്തു!', '{greeting}
+{hype}
+നിങ്ങളുടെ {role} അക്കൗണ്ട് {when}-ന് ഓൺ ആയി.
+നിങ്ങൾ തന്നെയാണോ? വർക്കർമാരും ജോലികളും അവിടെ തന്നെ.
+നിങ്ങൾ അല്ലെങ്കിൽ {support}-ന് എഴുതൂ. അക്കൗണ്ട് സുരക്ഷിതമാക്കാം. 🛡️
+{voice}
+{closer}'),
+    ('login', 'ml', 'email', 'business', '👀 {name}, ടീം നിങ്ങളെ മിസ് ചെയ്തു!', '{greeting}
+
+{hype}
+
+നിങ്ങളുടെ {role} അക്കൗണ്ട് {when}-ന് ഓൺ ആയി.
+
+നിങ്ങൾ തന്നെയാണെങ്കിൽ വീണ്ടും സ്വാഗതം. വർക്കർമാരും നിങ്ങൾ വിട്ട ജോലികളും അവിടെ തന്നെ.
+
+നിങ്ങൾ അല്ലെങ്കിൽ അത് വിടരുത്. {support}-ന് എഴുതൂ. അക്കൗണ്ട് സുരക്ഷിതമാക്കാൻ സഹായിക്കും. 🛡️
+
+{voice}
+
+{closer}
+
+സ്നേഹത്തോടെ,
+KaaamNow ടീം ❤️'),
+    ('signup', 'ml', 'whatsapp', 'worker', '🎉 നിങ്ങൾ അകത്ത്!', '{greeting}
+{hype}
+നിങ്ങൾ അകത്ത്. {role} അക്കൗണ്ട് LIVE. 🚀
+നിങ്ങൾക്ക് ചേരുന്ന ജോലി ഒന്ന് നോക്കൂ.
+കുഴച്ചാൽ {support}
+{voice}
+{closer}'),
+    ('signup', 'ml', 'email', 'worker', '🎉 ഔദ്യോഗികം {name}, നിങ്ങൾ അകത്ത്!', '{greeting}
+
+{hype}
+
+നിങ്ങൾ KaaamNow കുടുംബത്തിൽ {role} ആയി ചേർന്നു.
+
+അക്കൗണ്ട് ഓൺ ആണ്. നോക്കാൻ ജോലി, പുതിയ ആളുകൾ, ഈ ദിവസം ഓർമ്മയിൽ വെക്കാൻ അവസരവും ഉണ്ട്.
+
+ഇനിയും എന്തിന് കാത്തിരിക്കുന്നു? ചുറ്റും നോക്കൂ. കുഴച്ചാൽ {support}-ന് എഴുതൂ.
+
+{voice}
+
+{closer}
+
+സ്നേഹത്തോടെ,
+KaaamNow ടീം ❤️'),
+    ('signup', 'ml', 'whatsapp', 'business', '🎉 ബിസിനസ് അകത്തെത്തി!', '{greeting}
+{hype}
+{role} അക്കൗണ്ട് LIVE. 🚀
+ജോലി തയ്യാറായാൽ വർക്കർ ഒരു ടാപ് അകലെ.
+കുഴച്ചാൽ {support}
+{voice}
+{closer}'),
+    ('signup', 'ml', 'email', 'business', '🎉 {name}, ബിസിനസ് അകത്തെത്തി!', '{greeting}
+
+{hype}
+
+നിങ്ങൾ ഒരു {role}-നെ KaaamNow-യിലേക്ക് കൊണ്ടുവന്നു. അത് വലിയ ഉവ്വ്.
+
+ഇവിടെ നിന്ന് ജോലി ശരിക്കും ചെയ്യുന്ന വർക്കർമാരെ എത്താം, അവരോടൊപ്പം ജോലി മുന്നോട്ട് കൊണ്ടുപോകാം.
+
+തയ്യാറായാൽ ജോലി ഇടൂ. സഹായം വേണമെങ്കിൽ {support}.
+
+{voice}
+
+{closer}
+
+സ്നേഹത്തോടെ,
+KaaamNow ടീം ❤️'),
+    ('login', 'mr', 'whatsapp', 'worker', '👀 कोण आलंय!', '{greeting}
+{hype}
+तुझा {role} खाता {when} ला चालू झाला.
+तूच आहेस? चल, काम बघूया.
+तू नसशील तर सोडू नकोस. {support} ला लिही. खाते सुरक्षित करू. 🛡️
+{voice}
+{closer}'),
+    ('login', 'mr', 'email', 'worker', '👀 {name}, कोण आलंय!', '{greeting}
+
+{hype}
+
+तुझा {role} खाता {when} ला चालू झाला.
+
+तूच असशील तर परत स्वागत. नवं काम बाहेर आहे, आणि आज अजून छान होऊ शकतो.
+
+तू नसशील तर दुर्लक्ष करू नकोस. {support} ला लिही. खाते सुरक्षित करायला मदत करू. 🛡️
+
+{voice}
+
+{closer}
+
+प्रेमाने,
+टीम KaaamNow ❤️'),
+    ('login', 'mr', 'whatsapp', 'business', '👀 टीम तुझी आठवण करत होती!', '{greeting}
+{hype}
+तुझा {role} खाता {when} ला चालू झाला.
+तूच आहेस? वर्कर आणि काम तिथेच वाट पाहत आहेत.
+तू नसशील तर {support} ला लिही. खाते सुरक्षित करू. 🛡️
+{voice}
+{closer}'),
+    ('login', 'mr', 'email', 'business', '👀 {name}, टीम तुझी आठवण करत होती!', '{greeting}
+
+{hype}
+
+तुझा {role} खाता {when} ला चालू झाला.
+
+तूच असशील तर परत स्वागत. वर्कर आणि तू सोडलेलं काम तिथेच आहे.
+
+तू नसशील तर दुर्लक्ष करू नकोस. {support} ला लिही. खाते सुरक्षित करायला मदत करू. 🛡️
+
+{voice}
+
+{closer}
+
+प्रेमाने,
+टीम KaaamNow ❤️'),
+    ('signup', 'mr', 'whatsapp', 'worker', '🎉 तू आत आहेस!', '{greeting}
+{hype}
+तू आत आहेस. {role} खाता LIVE आहे. 🚀
+तुझ्या लायकीचं काम डोकावून बघ.
+अडकशील तर {support}
+{voice}
+{closer}'),
+    ('signup', 'mr', 'email', 'worker', '🎉 अधिकृत {name}, तू आत आहेस!', '{greeting}
+
+{hype}
+
+तू KaaamNow परिवारात {role} म्हणून सामील झाला आहेस.
+
+खाता चालू आहे. बघायला काम, नवीन लोक, आणि दिवस लक्षात ठेवण्याची संधी आहे.
+
+अजून कशाची वाट बघतोय? इकडे तिकडे बघ. अडकशील तर {support} ला लिही.
+
+{voice}
+
+{closer}
+
+प्रेमाने,
+टीम KaaamNow ❤️'),
+    ('signup', 'mr', 'whatsapp', 'business', '🎉 बिझनेस आत आला!', '{greeting}
+{hype}
+{role} खाता LIVE आहे. 🚀
+काम तयार असेल तर वर्कर एक टॅप दूर आहे.
+अडकशील तर {support}
+{voice}
+{closer}'),
+    ('signup', 'mr', 'email', 'business', '🎉 {name}, बिझनेस आत आला!', '{greeting}
+
+{hype}
+
+तू एक {role} KaaamNow वर आणला आहेस. हे मोठं होय आहे.
+
+इथून काम खरंच करणाऱ्या वर्करपर्यंत पोहोचू शकतोस, आणि त्यांच्यासोबत काम पुढे नेऊ शकतोस.
+
+तयार असशील तर काम टाक. हात हवा असेल तर {support}.
+
+{voice}
+
+{closer}
+
+प्रेमाने,
+टीम KaaamNow ❤️'),
+    ('login', 'bn', 'whatsapp', 'worker', '👀 কে এসেছে!', '{greeting}
+{hype}
+তোমার {role} অ্যাকাউন্ট {when}-এ জ্বলে উঠেছে।
+তুমিই? চলো, কাজ খুঁজি।
+তুমি না হলে ছেড়ে দিয়ো না। {support}-কে লেখো। অ্যাকাউন্ট সুরক্ষিত করব। 🛡️
+{voice}
+{closer}'),
+    ('login', 'bn', 'email', 'worker', '👀 {name}, কে এসেছে!', '{greeting}
+
+{hype}
+
+তোমার {role} অ্যাকাউন্ট {when}-এ জ্বলে উঠেছে।
+
+তুমিই হলে আবার স্বাগত। নতুন কাজ বাইরে আছে, আজও দারুণ হতে পারে।
+
+তুমি না হলে উপেক্ষা কোরো না। {support}-কে লেখো। অ্যাকাউন্ট সুরক্ষিত করতে সাহায্য করব। 🛡️
+
+{voice}
+
+{closer}
+
+ভালোবেসে,
+টিম KaaamNow ❤️'),
+    ('login', 'bn', 'whatsapp', 'business', '👀 টিম তোমাকে মিস করছিল!', '{greeting}
+{hype}
+তোমার {role} অ্যাকাউন্ট {when}-এ জ্বলে উঠেছে।
+তুমিই? তোমার ওয়ার্কার আর কাজ সেখানেই অপেক্ষা করছে।
+তুমি না হলে {support}-কে লেখো। অ্যাকাউন্ট সুরক্ষিত করব। 🛡️
+{voice}
+{closer}'),
+    ('login', 'bn', 'email', 'business', '👀 {name}, টিম তোমাকে মিস করছিল!', '{greeting}
+
+{hype}
+
+তোমার {role} অ্যাকাউন্ট {when}-এ জ্বলে উঠেছে।
+
+তুমিই হলে আবার স্বাগত। ওয়ার্কার আর যে কাজ রেখে গিয়েছিলে, সেখানেই আছে।
+
+তুমি না হলে উপেক্ষা কোরো না। {support}-কে লেখো। অ্যাকাউন্ট সুরক্ষিত করতে সাহায্য করব। 🛡️
+
+{voice}
+
+{closer}
+
+ভালোবেসে,
+টিম KaaamNow ❤️'),
+    ('signup', 'bn', 'whatsapp', 'worker', '🎉 তুমি ভেতরে!', '{greeting}
+{hype}
+তুমি ভেতরে। {role} অ্যাকাউন্ট LIVE। 🚀
+নিজের মতো কাজটা উঁকি মেরে দেখো।
+আটকালে {support}
+{voice}
+{closer}'),
+    ('signup', 'bn', 'email', 'worker', '🎉 অফিসিয়াল {name}, তুমি ভেতরে!', '{greeting}
+
+{hype}
+
+তুমি KaaamNow পরিবারে {role} হয়ে ঢুকেছ।
+
+অ্যাকাউন্ট চালু। দেখার কাজ, নতুন মানুষ, আর দিনটাকে মনে রাখার সুযোগ আছে।
+
+আর কীসের অপেক্ষা? চারপাশ দেখো। আটকালে {support}-কে লেখো।
+
+{voice}
+
+{closer}
+
+ভালোবেসে,
+টিম KaaamNow ❤️'),
+    ('signup', 'bn', 'whatsapp', 'business', '🎉 বিজনেস ভেতরে এসেছে!', '{greeting}
+{hype}
+{role} অ্যাকাউন্ট LIVE। 🚀
+কাজ তৈরি হলে ওয়ার্কার এক ট্যাপ দূরে।
+আটকালে {support}
+{voice}
+{closer}'),
+    ('signup', 'bn', 'email', 'business', '🎉 {name}, বিজনেস ভেতরে এসেছে!', '{greeting}
+
+{hype}
+
+তুমি একটা {role} KaaamNow-তে নিয়ে এসেছ। এটা বড় হ্যাঁ।
+
+এখান থেকে যারা সত্যি কাজ করতে পারে, সেই ওয়ার্কারের কাছে পৌঁছাতে পারবে, আর তাদের সঙ্গে কাজ এগিয়ে নিতে পারবে।
+
+তৈরি হলে কাজ দাও। হাত লাগলে {support}।
+
+{voice}
+
+{closer}
+
+ভালোবেসে,
+টিম KaaamNow ❤️'),
+    ('login', 'gu', 'whatsapp', 'worker', '👀 કોણ આવ્યું!', '{greeting}
+{hype}
+તમારું {role} ખાતું {when} એ ચાલુ થયું.
+તમે જ છો? આવો, કામ જોઈએ.
+તમે ન હો તો છોડશો નહીં. {support} ને લખો. ખાતું સુરક્ષિત કરીશું. 🛡️
+{voice}
+{closer}'),
+    ('login', 'gu', 'email', 'worker', '👀 {name}, કોણ આવ્યું!', '{greeting}
+
+{hype}
+
+તમારું {role} ખાતું {when} એ ચાલુ થયું.
+
+તમે જ હો તો પાછા સ્વાગત. નવું કામ બહાર છે, અને આજે હજુ સરસ થઈ શકે.
+
+તમે ન હો તો અવગણશો નહીં. {support} ને લખો. ખાતું સુરક્ષિત કરવામાં મદદ કરીશું. 🛡️
+
+{voice}
+
+{closer}
+
+પ્રેમથી,
+ટીમ KaaamNow ❤️'),
+    ('login', 'gu', 'whatsapp', 'business', '👀 ટીમ તમને યાદ કરતી હતી!', '{greeting}
+{hype}
+તમારું {role} ખાતું {when} એ ચાલુ થયું.
+તમે જ છો? વર્કર અને કામ ત્યાં જ રાહ જુએ છે.
+તમે ન હો તો {support} ને લખો. ખાતું સુરક્ષિત કરીશું. 🛡️
+{voice}
+{closer}'),
+    ('login', 'gu', 'email', 'business', '👀 {name}, ટીમ તમને યાદ કરતી હતી!', '{greeting}
+
+{hype}
+
+તમારું {role} ખાતું {when} એ ચાલુ થયું.
+
+તમે જ હો તો પાછા સ્વાગત. વર્કર અને તમે મૂકેલું કામ ત્યાં જ છે.
+
+તમે ન હો તો અવગણશો નહીં. {support} ને લખો. ખાતું સુરક્ષિત કરવામાં મદદ કરીશું. 🛡️
+
+{voice}
+
+{closer}
+
+પ્રેમથી,
+ટીમ KaaamNow ❤️'),
+    ('signup', 'gu', 'whatsapp', 'worker', '🎉 તમે અંદર છો!', '{greeting}
+{hype}
+તમે અંદર છો. {role} ખાતું LIVE છે. 🚀
+તમને અનુકૂળ કામ ડોકિયું કરીને જુઓ.
+અટકો તો {support}
+{voice}
+{closer}'),
+    ('signup', 'gu', 'email', 'worker', '🎉 ઓફિશિયલ {name}, તમે અંદર છો!', '{greeting}
+
+{hype}
+
+તમે KaaamNow પરિવારમાં {role} તરીકે જોડાયા છો.
+
+ખાતું ચાલુ છે. જોવા કામ, નવા લોકો, અને દિવસને યાદ રાખવાની તક છે.
+
+હજી શાની રાહ જુઓ છો? આસપાસ જુઓ. અટકો તો {support} ને લખો.
+
+{voice}
+
+{closer}
+
+પ્રેમથી,
+ટીમ KaaamNow ❤️'),
+    ('signup', 'gu', 'whatsapp', 'business', '🎉 બિઝનેસ અંદર આવ્યો!', '{greeting}
+{hype}
+{role} ખાતું LIVE છે. 🚀
+કામ તૈયાર હોય તો વર્કર એક ટેપ દૂર છે.
+અટકો તો {support}
+{voice}
+{closer}'),
+    ('signup', 'gu', 'email', 'business', '🎉 {name}, બિઝનેસ અંદર આવ્યો!', '{greeting}
+
+{hype}
+
+તમે એક {role} KaaamNow પર લાવ્યા છો. એ મોટો હા છે.
+
+અહીંથી કામ ખરેખર કરી શકે તેવા વર્કર સુધી પહોંચી શકો, અને તેમની સાથે કામ આગળ વધારી શકો.
+
+તૈયાર હો ત્યારે કામ મૂકો. હાથ જોઈએ તો {support}.
+
+{voice}
+
+{closer}
+
+પ્રેમથી,
+ટીમ KaaamNow ❤️'),
+    ('login', 'pa', 'whatsapp', 'worker', '👀 ਕੌਣ ਆਇਆ!', '{greeting}
+{hype}
+ਤੁਹਾਡਾ {role} ਖਾਤਾ {when} ਤੇ ਜਗ ਪਿਆ।
+ਤੁਸੀਂ ਹੀ ਸੀ? ਆਓ, ਕੰਮ ਲੱਭੀਏ।
+ਤੁਸੀਂ ਨਹੀਂ ਸੀ ਤਾਂ ਛੱਡਣਾ ਨਾ। {support} ਨੂੰ ਲਿਖੋ। ਖਾਤਾ ਸੁਰੱਖਿਅਤ ਕਰਾਂਗੇ। 🛡️
+{voice}
+{closer}'),
+    ('login', 'pa', 'email', 'worker', '👀 {name}, ਕੌਣ ਆਇਆ!', '{greeting}
+
+{hype}
+
+ਤੁਹਾਡਾ {role} ਖਾਤਾ {when} ਤੇ ਜਗ ਪਿਆ।
+
+ਜੇ ਤੁਸੀਂ ਹੀ ਸੀ ਤਾਂ ਮੁੜ ਜੀ ਆਇਆਂ ਨੂੰ। ਨਵਾਂ ਕੰਮ ਬਾਹਰ ਹੈ, ਅੱਜ ਹਾਲੇ ਵੀ ਵਧੀਆ ਹੋ ਸਕਦਾ ਹੈ।
+
+ਜੇ ਤੁਸੀਂ ਨਹੀਂ ਸੀ ਤਾਂ ਅਣਡਿੱਠਾ ਨਾ ਕਰੋ। {support} ਨੂੰ ਲਿਖੋ। ਖਾਤਾ ਸੁਰੱਖਿਅਤ ਕਰਨ ਵਿੱਚ ਮਦਦ ਕਰਾਂਗੇ। 🛡️
+
+{voice}
+
+{closer}
+
+ਪਿਆਰ ਸਹਿਤ,
+ਟੀਮ KaaamNow ❤️'),
+    ('login', 'pa', 'whatsapp', 'business', '👀 ਟੀਮ ਤੁਹਾਨੂੰ ਯਾਦ ਕਰ ਰਹੀ ਸੀ!', '{greeting}
+{hype}
+ਤੁਹਾਡਾ {role} ਖਾਤਾ {when} ਤੇ ਜਗ ਪਿਆ।
+ਤੁਸੀਂ ਹੀ ਸੀ? ਵਰਕਰ ਅਤੇ ਕੰਮ ਉੱਥੇ ਹੀ ਉਡੀਕ ਰਹੇ ਹਨ।
+ਤੁਸੀਂ ਨਹੀਂ ਸੀ ਤਾਂ {support} ਨੂੰ ਲਿਖੋ। ਖਾਤਾ ਸੁਰੱਖਿਅਤ ਕਰਾਂਗੇ। 🛡️
+{voice}
+{closer}'),
+    ('login', 'pa', 'email', 'business', '👀 {name}, ਟੀਮ ਤੁਹਾਨੂੰ ਯਾਦ ਕਰ ਰਹੀ ਸੀ!', '{greeting}
+
+{hype}
+
+ਤੁਹਾਡਾ {role} ਖਾਤਾ {when} ਤੇ ਜਗ ਪਿਆ।
+
+ਜੇ ਤੁਸੀਂ ਹੀ ਸੀ ਤਾਂ ਮੁੜ ਜੀ ਆਇਆਂ ਨੂੰ। ਵਰਕਰ ਅਤੇ ਜੋ ਕੰਮ ਛੱਡਿਆ ਸੀ, ਉੱਥੇ ਹੀ ਹੈ।
+
+ਜੇ ਤੁਸੀਂ ਨਹੀਂ ਸੀ ਤਾਂ ਅਣਡਿੱਠਾ ਨਾ ਕਰੋ। {support} ਨੂੰ ਲਿਖੋ। ਖਾਤਾ ਸੁਰੱਖਿਅਤ ਕਰਨ ਵਿੱਚ ਮਦਦ ਕਰਾਂਗੇ। 🛡️
+
+{voice}
+
+{closer}
+
+ਪਿਆਰ ਸਹਿਤ,
+ਟੀਮ KaaamNow ❤️'),
+    ('signup', 'pa', 'whatsapp', 'worker', '🎉 ਤੁਸੀਂ ਅੰਦਰ ਹੋ!', '{greeting}
+{hype}
+ਤੁਸੀਂ ਅੰਦਰ ਹੋ। {role} ਖਾਤਾ LIVE ਹੈ। 🚀
+ਆਪਣੇ ਵਰਗਾ ਕੰਮ ਝਾਤੀ ਮਾਰ ਕੇ ਵੇਖੋ।
+ਫਸੋ ਤਾਂ {support}
+{voice}
+{closer}'),
+    ('signup', 'pa', 'email', 'worker', '🎉 ਅਧਿਕਾਰਤ {name}, ਤੁਸੀਂ ਅੰਦਰ ਹੋ!', '{greeting}
+
+{hype}
+
+ਤੁਸੀਂ KaaamNow ਪਰਿਵਾਰ ਵਿੱਚ {role} ਬਣ ਕੇ ਆਏ ਹੋ।
+
+ਖਾਤਾ ਚਾਲੂ ਹੈ। ਵੇਖਣ ਲਈ ਕੰਮ, ਨਵੇਂ ਲੋਕ, ਅਤੇ ਦਿਨ ਨੂੰ ਯਾਦ ਰੱਖਣ ਦਾ ਮੌਕਾ ਹੈ।
+
+ਹਜੇ ਕਿਸ ਦੀ ਉਡੀਕ? ਆਲੇ-ਦੁਆਲੇ ਵੇਖੋ। ਫਸੋ ਤਾਂ {support} ਨੂੰ ਲਿਖੋ।
+
+{voice}
+
+{closer}
+
+ਪਿਆਰ ਸਹਿਤ,
+ਟੀਮ KaaamNow ❤️'),
+    ('signup', 'pa', 'whatsapp', 'business', '🎉 ਬਿਜ਼ਨਸ ਅੰਦਰ ਆ ਗਿਆ!', '{greeting}
+{hype}
+{role} ਖਾਤਾ LIVE ਹੈ। 🚀
+ਕੰਮ ਤਿਆਰ ਹੋਵੇ ਤਾਂ ਵਰਕਰ ਇੱਕ ਟੈਪ ਦੂਰ ਹੈ।
+ਫਸੋ ਤਾਂ {support}
+{voice}
+{closer}'),
+    ('signup', 'pa', 'email', 'business', '🎉 {name}, ਬਿਜ਼ਨਸ ਅੰਦਰ ਆ ਗਿਆ!', '{greeting}
+
+{hype}
+
+ਤੁਸੀਂ ਇੱਕ {role} KaaamNow ਤੇ ਲਿਆਏ ਹੋ। ਇਹ ਵੱਡਾ ਹਾਂ ਹੈ।
+
+ਇੱਥੋਂ ਉਹਨਾਂ ਵਰਕਰ ਤੱਕ ਪਹੁੰਚ ਸਕਦੇ ਹੋ ਜੋ ਕੰਮ ਸੱਚਮੁੱਚ ਕਰ ਸਕਦੇ ਹਨ, ਅਤੇ ਉਹਨਾਂ ਨਾਲ ਕੰਮ ਅੱਗੇ ਵਧਾ ਸਕਦੇ ਹੋ।
+
+ਤਿਆਰ ਹੋਵੋ ਤਾਂ ਕੰਮ ਪਾਓ। ਹੱਥ ਚਾਹੀਦਾ ਹੋਵੇ ਤਾਂ {support}।
+
+{voice}
+
+{closer}
+
+ਪਿਆਰ ਸਹਿਤ,
+ਟੀਮ KaaamNow ❤️'),
+    ('login', 'or', 'whatsapp', 'worker', '👀 କିଏ ଆସିଛି!', '{greeting}
+{hype}
+ତୁମର {role} ଖାତା {when}ରେ ଜଳିଗଲା।
+ତୁମେ ହେଲେ? ଆସ, କାମ ଖୋଜିବା।
+ତୁମେ ନୁହଁ କହିଲେ ଛାଡ଼ିବ ନାହିଁ। {support}କୁ ଲେଖ। ଖାତା ସୁରକ୍ଷିତ କରିବୁ। 🛡️
+{voice}
+{closer}'),
+    ('login', 'or', 'email', 'worker', '👀 {name}, କିଏ ଆସିଛି!', '{greeting}
+
+{hype}
+
+ତୁମର {role} ଖାତା {when}ରେ ଜଳିଗଲା।
+
+ତୁମେ ହେଲେ ପୁଣି ସ୍ୱାଗତ। ନୂଆ କାମ ବାହାରେ ଅଛି, ଆଜି ଏବେ ବି ଭଲ ହୋଇପାରେ।
+
+ତୁମେ ନୁହଁ କହିଲେ ଅଣଦେଖା କର ନାହିଁ। {support}କୁ ଲେଖ। ଖାତା ସୁରକ୍ଷିତ କରିବାରେ ସାହାଯ୍ୟ କରିବୁ। 🛡️
+
+{voice}
+
+{closer}
+
+ଭଲପାଇ,
+ଟିମ KaaamNow ❤️'),
+    ('login', 'or', 'whatsapp', 'business', '👀 ଟିମ୍ ତୁମକୁ ମନେ କରୁଥିଲା!', '{greeting}
+{hype}
+ତୁମର {role} ଖାତା {when}ରେ ଜଳିଗଲା।
+ତୁମେ ହେଲେ? ୱର୍କର ଓ କାମ ସେଠି ଅପେକ୍ଷା କରୁଛନ୍ତି।
+ତୁମେ ନୁହଁ କହିଲେ {support}କୁ ଲେଖ। ଖାତା ସୁରକ୍ଷିତ କରିବୁ। 🛡️
+{voice}
+{closer}'),
+    ('login', 'or', 'email', 'business', '👀 {name}, ଟିମ୍ ତୁମକୁ ମନେ କରୁଥିଲା!', '{greeting}
+
+{hype}
+
+ତୁମର {role} ଖାତା {when}ରେ ଜଳିଗଲା।
+
+ତୁମେ ହେଲେ ପୁଣି ସ୍ୱାଗତ। ୱର୍କର ଓ ଯେଉଁ କାମ ଛାଡ଼ିଥିଲ, ସେଠି ଅଛି।
+
+ତୁମେ ନୁହଁ କହିଲେ ଅଣଦେଖା କର ନାହିଁ। {support}କୁ ଲେଖ। ଖାତା ସୁରକ୍ଷିତ କରିବାରେ ସାହାଯ୍ୟ କରିବୁ। 🛡️
+
+{voice}
+
+{closer}
+
+ଭଲପାଇ,
+ଟିମ KaaamNow ❤️'),
+    ('signup', 'or', 'whatsapp', 'worker', '🎉 ତୁମେ ଭିତରେ!', '{greeting}
+{hype}
+ତୁମେ ଭିତରେ। {role} ଖାତା LIVE। 🚀
+ନିଜ ପାଇଁ କାମ ଉଁକି ମାରି ଦେଖ।
+ଅଟକିଲେ {support}
+{voice}
+{closer}'),
+    ('signup', 'or', 'email', 'worker', '🎉 ଅଫିସିଆଲ {name}, ତୁମେ ଭିତରେ!', '{greeting}
+
+{hype}
+
+ତୁମେ KaaamNow ପରିବାରରେ {role} ହୋଇ ଯୋଗ ଦେଲ।
+
+ଖାତା ଚାଲୁ। ଦେଖିବାକୁ କାମ, ନୂଆ ଲୋକ, ଆଉ ଦିନକୁ ମନେ ରଖିବାର ସୁଯୋଗ ଅଛି।
+
+ଆଉ କଣ ଅପେକ୍ଷା? ଚାରିପଟ ଦେଖ। ଅଟକିଲେ {support}କୁ ଲେଖ।
+
+{voice}
+
+{closer}
+
+ଭଲପାଇ,
+ଟିମ KaaamNow ❤️'),
+    ('signup', 'or', 'whatsapp', 'business', '🎉 ବିଜନେସ ଭିତରକୁ ଆସିଛି!', '{greeting}
+{hype}
+{role} ଖାତା LIVE। 🚀
+କାମ ତିଆରି ହେଲେ ୱର୍କର ଗୋଟିଏ ଟ୍ୟାପ୍ ଦୂର।
+ଅଟକିଲେ {support}
+{voice}
+{closer}'),
+    ('signup', 'or', 'email', 'business', '🎉 {name}, ବିଜନେସ ଭିତରକୁ ଆସିଛି!', '{greeting}
+
+{hype}
+
+ତୁମେ ଗୋଟିଏ {role} KaaamNowକୁ ଆଣିଛ। ଏହା ବଡ଼ ହଁ।
+
+ଏଠାରୁ ଯେଉଁମାନେ କାମ ସତରେ କରିପାରିବେ, ସେହି ୱର୍କର ପାଖକୁ ଯାଇପାରିବ, ଆଉ ସେମାନଙ୍କ ସହ କାମ ଆଗେଇ ପାରିବ।
+
+ତିଆରି ହେଲେ କାମ ଦିଅ। ହାତ ଲାଗିଲେ {support}।
+
+{voice}
+
+{closer}
+
+ଭଲପାଇ,
+ଟିମ KaaamNow ❤️'),
+    ('login', 'ur', 'whatsapp', 'worker', '👀 کون آ گیا!', '{greeting}
+{hype}
+تمہارا {role} اکاؤنٹ {when} پر جاگ اٹھا۔
+تم ہی تھے؟ آؤ، کوئی کام ڈھونڈتے ہیں۔
+تم نہیں تھے تو نظرانداز نہ کرو۔ {support} کو لکھو، اکاؤنٹ محفوظ کریں گے۔ 🛡️
+{voice}
+{closer}'),
+    ('login', 'ur', 'email', 'worker', '👀 {name}، کون آ گیا!', '{greeting}
+
+{hype}
+
+تمہارا {role} اکاؤنٹ {when} پر جاگ اٹھا۔
+
+اگر تم ہی تھے تو واپسی مبارک۔ نیا کام باہر موجود ہے، اور آج اب بھی شاندار ہو سکتا ہے۔
+
+اگر تم نہیں تھے تو اسے نظرانداز نہ کرو۔ {support} کو لکھو۔ اکاؤنٹ محفوظ کرنے میں مدد کریں گے۔ 🛡️
+
+{voice}
+
+{closer}
+
+پیار کے ساتھ,
+ٹیم KaaamNow ❤️'),
+    ('login', 'ur', 'whatsapp', 'business', '👀 ٹیم تمہیں یاد کر رہی تھی!', '{greeting}
+{hype}
+تمہارا {role} اکاؤنٹ {when} پر جاگ اٹھا۔
+تم ہی تھے؟ ورکر اور کام وہیں انتظار کر رہے ہیں۔
+تم نہیں تھے تو {support} کو لکھو۔ اکاؤنٹ محفوظ کریں گے۔ 🛡️
+{voice}
+{closer}'),
+    ('login', 'ur', 'email', 'business', '👀 {name}، ٹیم تمہیں یاد کر رہی تھی!', '{greeting}
+
+{hype}
+
+تمہارا {role} اکاؤنٹ {when} پر جاگ اٹھا۔
+
+اگر تم ہی تھے تو واپسی مبارک۔ ورکر اور جو کام چھوڑا تھا، وہیں کھڑا ہے۔
+
+اگر تم نہیں تھے تو اسے نظرانداز نہ کرو۔ {support} کو لکھو۔ اکاؤنٹ محفوظ کرنے میں مدد کریں گے۔ 🛡️
+
+{voice}
+
+{closer}
+
+پیار کے ساتھ,
+ٹیم KaaamNow ❤️'),
+    ('signup', 'ur', 'whatsapp', 'worker', '🎉 تم اندر ہو!', '{greeting}
+{hype}
+تم اندر ہو۔ {role} اکاؤنٹ LIVE ہے۔ 🚀
+اپنے لائق کام پر ایک نظر ڈالو۔
+اٹکو تو {support}
+{voice}
+{closer}'),
+    ('signup', 'ur', 'email', 'worker', '🎉 باضابطہ {name}، تم اندر ہو!', '{greeting}
+
+{hype}
+
+تم KaaamNow خاندان میں {role} بن کر آ گئے ہو۔
+
+اکاؤنٹ چل رہا ہے۔ دیکھنے کو کام، نئے لوگ، اور دن کو یادگار بنانے کا موقع ہے۔
+
+ابھی کس بات کا انتظار؟ ادھر ادھر دیکھو۔ اٹکو تو {support} کو لکھ دو۔
+
+{voice}
+
+{closer}
+
+پیار کے ساتھ,
+ٹیم KaaamNow ❤️'),
+    ('signup', 'ur', 'whatsapp', 'business', '🎉 بزنس اندر آ گیا!', '{greeting}
+{hype}
+{role} اکاؤنٹ LIVE ہے۔ 🚀
+کام تیار ہو تو ورکر ایک ٹیپ دور ہے۔
+اٹکو تو {support}
+{voice}
+{closer}'),
+    ('signup', 'ur', 'email', 'business', '🎉 {name}، بزنس اندر آ گیا!', '{greeting}
+
+{hype}
+
+تم ایک {role} KaaamNow پر لے آئے۔ یہ بڑا ہاں ہے۔
+
+یہاں سے ان ورکر تک پہنچ سکتے ہو جو کام سچ میں کر سکتے ہیں، اور ان کے ساتھ کام آگے بڑھا سکتے ہو۔
+
+تیار ہو تو کام ڈالو۔ ہاتھ چاہیے تو {support}۔
+
+{voice}
+
+{closer}
+
+پیار کے ساتھ,
+ٹیم KaaamNow ❤️'),
     ('login', 'en', 'whatsapp', 'worker', 'You''re back', '{greeting}
 Your {role} account opened at {when}.
 If that was you, welcome back. {voice}
@@ -1214,98 +2318,50 @@ If something about this completion looks wrong, tell {support}. We''re the Kaaam
 INSERT INTO customer_messages (event, language_code, channel, audience, subject, body)
 SELECT event, language_code, channel, audience, subject, body
 FROM (VALUES
-    ('login', 'en', 'whatsapp', 'worker', '👀 LOOK WHO''S BACK!', '{greeting}
+    ('login', 'en', 'whatsapp', 'worker', 'New sign-in', '{greeting}
 {hype}
-Your {role} account just popped on at {when}.
-You? Welcome back, let''s find some kaam.
-Not you? Don''t ignore it. Message {support} and we''ll help secure the account. 🛡️
-{voice}
-{closer}'),
-    ('login', 'en', 'email', 'worker', '👀 {name}, LOOK WHO''S BACK!', '{greeting}
+Your {role} account was signed in at {when}.
+If you don’t recognize this sign-in, contact {support} and we’ll help secure the account.'),
+    ('login', 'en', 'email', 'worker', 'New sign-in', '{greeting}
 
 {hype}
 
-Your {role} account just came alive at {when}.
+Your {role} account was signed in at {when}.
 
-If that was you, welcome back. Fresh work is out there, and today can still be a good one.
-
-If this wasn''t you, don''t ignore it. Write to {support} and we''ll help you secure the account. 🛡️
-
-{voice}
-
-{closer}
-
-Lots of loveeeeee,
-Team KaaamNow ❤️'),
-    ('login', 'en', 'whatsapp', 'business', '👀 The crew missed you!', '{greeting}
+If you don’t recognize this sign-in, contact {support} and we’ll help secure the account.'),
+    ('login', 'en', 'whatsapp', 'business', 'New sign-in', '{greeting}
 {hype}
-Your {role} account just popped on at {when}.
-You? Your workers and jobs are still waiting.
-Not you? Message {support}. We''ll help secure the account. 🛡️
-{voice}
-{closer}'),
-    ('login', 'en', 'email', 'business', '👀 {name}, the crew missed you!', '{greeting}
+Your {role} account was signed in at {when}.
+If you don’t recognize this sign-in, contact {support} and we’ll help secure the account.'),
+    ('login', 'en', 'email', 'business', 'New sign-in', '{greeting}
 
 {hype}
 
-Your {role} account just came alive at {when}.
+Your {role} account was signed in at {when}.
 
-If that was you, welcome back. Your workers and the jobs you left are still right there.
-
-If this wasn''t you, don''t ignore it. Write to {support} and we''ll help you secure the account. 🛡️
-
-{voice}
-
-{closer}
-
-Lots of loveeeeee,
-Team KaaamNow ❤️'),
-    ('signup', 'en', 'whatsapp', 'worker', '🎉 YOU''RE IN!', '{greeting}
+If you don’t recognize this sign-in, contact {support} and we’ll help secure the account.'),
+    ('signup', 'en', 'whatsapp', 'worker', 'Welcome to KaaamNow', '{greeting}
 {hype}
-You''re in. {role} account is LIVE. 🚀
-Go peek at the kaam that fits you.
-Stuck? {support}
-{voice}
-{closer}'),
-    ('signup', 'en', 'email', 'worker', '🎉 IT''S OFFICIAL, {name}!', '{greeting}
+Find work that fits you.
+Need a hand? Contact {support}.'),
+    ('signup', 'en', 'email', 'worker', 'Welcome to KaaamNow', '{greeting}
 
 {hype}
 
-You just joined the KaaamNow family as a {role}.
+Find work that fits you.
 
-The account is live, and a whole stretch of work is waiting to be explored. New jobs, new people, and a real chance to make the day count.
-
-So what are we waiting for? Go look around. If you get stuck, write to {support}.
-
-{voice}
-
-{closer}
-
-Lots of loveeeeee,
-Team KaaamNow ❤️'),
-    ('signup', 'en', 'whatsapp', 'business', '🎉 Your business is IN!', '{greeting}
+Need a hand? Contact {support}.'),
+    ('signup', 'en', 'whatsapp', 'business', 'Welcome to KaaamNow', '{greeting}
 {hype}
-{role} account is LIVE. 🚀
-Workers are one tap away when the job is ready.
-Stuck? {support}
-{voice}
-{closer}'),
-    ('signup', 'en', 'email', 'business', '🎉 {name}, your business just joined!', '{greeting}
+Post a job and find Workers for it.
+Need a hand? Contact {support}.'),
+    ('signup', 'en', 'email', 'business', 'Welcome to KaaamNow', '{greeting}
 
 {hype}
 
-You just brought a {role} onto KaaamNow, and that is a big yes.
+Post a job and find Workers for it.
 
-From here you can reach workers who can actually do the job, and keep the work moving with them.
-
-When you''re ready, put the work up. Need a hand? {support}.
-
-{voice}
-
-{closer}
-
-Lots of loveeeeee,
-Team KaaamNow ❤️'),
+Need a hand? Contact {support}.'),
     ('order_complete', 'en', 'whatsapp', 'worker', '🏆 BOOOOM! DONE!', '{greeting}
 {hype}
 {job}? DONE. 🏆
@@ -1352,98 +2408,50 @@ Thank you for running it with your worker. If this looks wrong, tell {support}.
 
 Lots of loveeeeee,
 Team KaaamNow ❤️'),
-    ('login', 'hi', 'whatsapp', 'worker', '👀 देखो कौन आ गया!', '{greeting}
+    ('login', 'hi', 'whatsapp', 'worker', 'नया साइन-इन', '{greeting}
 {hype}
-तुम्हारा {role} अकाउंट {when} पर जल उठा।
-तुम थे? वापसी मुबारक, चलो कोई काम ढूँढते हैं।
-तुम नहीं थे? छोड़ना मत। {support} पर लिखो, अकाउंट सुरक्षित करेंगे। 🛡️
-{voice}
-{closer}'),
-    ('login', 'hi', 'email', 'worker', '👀 {name}, देखो कौन आ गया!', '{greeting}
+{when} को आपके {role} अकाउंट में साइन-इन हुआ।
+अगर आपने साइन-इन नहीं किया, तो {support} पर लिखें। हम अकाउंट सुरक्षित करने में मदद करेंगे।'),
+    ('login', 'hi', 'email', 'worker', 'नया साइन-इन', '{greeting}
 
 {hype}
 
-तुम्हारा {role} अकाउंट {when} पर जल उठा।
+{when} को आपके {role} अकाउंट में साइन-इन हुआ।
 
-अगर यह तुम थे, तो वापसी मुबारक। नया काम इधर-उधर पड़ा है, और आज अभी भी शानदार हो सकता है।
-
-अगर यह तुम नहीं थे, तो नज़रअंदाज़ मत करना। {support} पर लिखो। हम अकाउंट सुरक्षित करने में मदद करेंगे। 🛡️
-
-{voice}
-
-{closer}
-
-प्यार सहित,
-टीम KaaamNow ❤️'),
-    ('login', 'hi', 'whatsapp', 'business', '👀 टीम तुम्हें याद कर रही थी!', '{greeting}
+अगर आपने साइन-इन नहीं किया, तो {support} पर लिखें। हम अकाउंट सुरक्षित करने में मदद करेंगे।'),
+    ('login', 'hi', 'whatsapp', 'business', 'नया साइन-इन', '{greeting}
 {hype}
-तुम्हारा {role} अकाउंट {when} पर जल उठा।
-तुम थे? तुम्हारे वर्कर और काम वहीं इंतज़ार कर रहे हैं।
-तुम नहीं थे? {support} पर लिखो। अकाउंट सुरक्षित करेंगे। 🛡️
-{voice}
-{closer}'),
-    ('login', 'hi', 'email', 'business', '👀 {name}, टीम तुम्हें याद कर रही थी!', '{greeting}
+{when} को आपके {role} अकाउंट में साइन-इन हुआ।
+अगर आपने साइन-इन नहीं किया, तो {support} पर लिखें। हम अकाउंट सुरक्षित करने में मदद करेंगे।'),
+    ('login', 'hi', 'email', 'business', 'नया साइन-इन', '{greeting}
 
 {hype}
 
-तुम्हारा {role} अकाउंट {when} पर जल उठा।
+{when} को आपके {role} अकाउंट में साइन-इन हुआ।
 
-अगर यह तुम थे, तो वापसी मुबारक। तुम्हारे वर्कर और जो काम तुमने छोड़ा था, वहीँ खड़े हैं।
-
-अगर यह तुम नहीं थे, तो नज़रअंदाज़ मत करना। {support} पर लिखो। हम अकाउंट सुरक्षित करने में मदद करेंगे। 🛡️
-
-{voice}
-
-{closer}
-
-प्यार सहित,
-टीम KaaamNow ❤️'),
-    ('signup', 'hi', 'whatsapp', 'worker', '🎉 तुम अंदर हो!', '{greeting}
+अगर आपने साइन-इन नहीं किया, तो {support} पर लिखें। हम अकाउंट सुरक्षित करने में मदद करेंगे।'),
+    ('signup', 'hi', 'whatsapp', 'worker', 'KaaamNow में स्वागत है', '{greeting}
 {hype}
-तुम आ गए। {role} अकाउंट LIVE है। 🚀
-अपने लायक काम झाँक कर देखो।
-अटको तो {support}
-{voice}
-{closer}'),
-    ('signup', 'hi', 'email', 'worker', '🎉 हो गया {name}, तुम अंदर हो!', '{greeting}
+अपनी पसंद का काम ढूँढें।
+मदद के लिए {support} पर लिखें।'),
+    ('signup', 'hi', 'email', 'worker', 'KaaamNow में स्वागत है', '{greeting}
 
 {hype}
 
-तुम KaaamNow परिवार में {role} बनकर आ गए हो।
+अपनी पसंद का काम ढूँढें।
 
-अकाउंट चालू है, और ढेर सारा काम घूमने का इंतज़ार कर रहा है। नए काम, नए लोग, और दिन को यादगार बनाने का मौका।
-
-तो इंतज़ार किस बात का? इधर-उधर देखो। अटक जाओ तो {support} पर लिख देना।
-
-{voice}
-
-{closer}
-
-प्यार सहित,
-टीम KaaamNow ❤️'),
-    ('signup', 'hi', 'whatsapp', 'business', '🎉 बिज़नेस आ गया!', '{greeting}
+मदद के लिए {support} पर लिखें।'),
+    ('signup', 'hi', 'whatsapp', 'business', 'KaaamNow में स्वागत है', '{greeting}
 {hype}
-{role} अकाउंट LIVE है। 🚀
-काम तैयार हो तो वर्कर एक टैप दूर हैं।
-अटको तो {support}
-{voice}
-{closer}'),
-    ('signup', 'hi', 'email', 'business', '🎉 {name}, बिज़नेस आ गया!', '{greeting}
+काम पोस्ट करें और उसके लिए वर्कर ढूँढें।
+मदद के लिए {support} पर लिखें।'),
+    ('signup', 'hi', 'email', 'business', 'KaaamNow में स्वागत है', '{greeting}
 
 {hype}
 
-तुम अपना {role} KaaamNow पर ले आए। यह बड़ा हाँ है।
+काम पोस्ट करें और उसके लिए वर्कर ढूँढें।
 
-यहाँ से उन वर्कर तक पहुँच सकते हो जो काम सच में कर सकते हैं, और उनके साथ काम आगे बढ़ा सकते हो।
-
-जब तैयार हो, काम डालो। हाथ चाहिए तो {support}।
-
-{voice}
-
-{closer}
-
-प्यार सहित,
-टीम KaaamNow ❤️'),
+मदद के लिए {support} पर लिखें।'),
     ('order_complete', 'hi', 'whatsapp', 'worker', '🏆 बूम! काम खत्म!', '{greeting}
 {hype}
 {job}? हो गया। 🏆
@@ -1490,98 +2498,50 @@ Team KaaamNow ❤️'),
 
 प्यार सहित,
 टीम KaaamNow ❤️'),
-    ('login', 'ta', 'whatsapp', 'worker', '👀 யார் வந்துருக்காங்க!', '{greeting}
+    ('login', 'ta', 'whatsapp', 'worker', 'புதிய உள்நுழைவு', '{greeting}
 {hype}
-உங்க {role} அக்கவுண்ட் {when}-க்கு ஆன் ஆச்சு.
-நீங்க தான்? வாங்க, வேலை பார்ப்போம்.
-நீங்க இல்லனா விடாதீங்க. {support}-க்கு எழுதுங்க. அக்கவுண்ட்டை பாதுகாக்க உதவுவோம். 🛡️
-{voice}
-{closer}'),
-    ('login', 'ta', 'email', 'worker', '👀 {name}, யார் வந்துருக்காங்க!', '{greeting}
+{when} அன்று உங்கள் {role} கணக்கில் உள்நுழைவு நடந்தது.
+நீங்கள் உள்நுழையவில்லை என்றால், {support} முகவரிக்கு எழுதுங்கள். கணக்கைப் பாதுகாக்க உதவுவோம்.'),
+    ('login', 'ta', 'email', 'worker', 'புதிய உள்நுழைவு', '{greeting}
 
 {hype}
 
-உங்க {role} அக்கவுண்ட் {when}-க்கு ஆன் ஆச்சு.
+{when} அன்று உங்கள் {role} கணக்கில் உள்நுழைவு நடந்தது.
 
-நீங்க தான் என்றால் மீண்டும் வரவேற்கிறோம். புது வேலை வெளியே காத்திருக்கு, இன்னிக்கியும் நல்ல நாளா ஆகலாம்.
-
-நீங்க இல்லனா அதை விடாதீங்க. {support}-க்கு எழுதுங்க. அக்கவுண்ட்டை பாதுகாக்க உதவுவோம். 🛡️
-
-{voice}
-
-{closer}
-
-அன்புடன்,
-KaaamNow குழு ❤️'),
-    ('login', 'ta', 'whatsapp', 'business', '👀 குழு உங்களை மிஸ் பண்ணுச்சு!', '{greeting}
+நீங்கள் உள்நுழையவில்லை என்றால், {support} முகவரிக்கு எழுதுங்கள். கணக்கைப் பாதுகாக்க உதவுவோம்.'),
+    ('login', 'ta', 'whatsapp', 'business', 'புதிய உள்நுழைவு', '{greeting}
 {hype}
-உங்க {role} அக்கவுண்ட் {when}-க்கு ஆன் ஆச்சு.
-நீங்க தான்? வொர்க்கர்களும் வேலைகளும் அங்கேயே காத்திருக்காங்க.
-நீங்க இல்லனா {support}-க்கு எழுதுங்க. அக்கவுண்ட்டை பாதுகாக்க உதவுவோம். 🛡️
-{voice}
-{closer}'),
-    ('login', 'ta', 'email', 'business', '👀 {name}, குழு உங்களை மிஸ் பண்ணுச்சு!', '{greeting}
+{when} அன்று உங்கள் {role} கணக்கில் உள்நுழைவு நடந்தது.
+நீங்கள் உள்நுழையவில்லை என்றால், {support} முகவரிக்கு எழுதுங்கள். கணக்கைப் பாதுகாக்க உதவுவோம்.'),
+    ('login', 'ta', 'email', 'business', 'புதிய உள்நுழைவு', '{greeting}
 
 {hype}
 
-உங்க {role} அக்கவுண்ட் {when}-க்கு ஆன் ஆச்சு.
+{when} அன்று உங்கள் {role} கணக்கில் உள்நுழைவு நடந்தது.
 
-நீங்க தான் என்றால் மீண்டும் வரவேற்கிறோம். வொர்க்கர்களும் நீங்க விட்ட வேலைகளும் அங்கேயே இருக்காங்க.
-
-நீங்க இல்லனா அதை விடாதீங்க. {support}-க்கு எழுதுங்க. அக்கவுண்ட்டை பாதுகாக்க உதவுவோம். 🛡️
-
-{voice}
-
-{closer}
-
-அன்புடன்,
-KaaamNow குழு ❤️'),
-    ('signup', 'ta', 'whatsapp', 'worker', '🎉 நீங்க உள்ளே!', '{greeting}
+நீங்கள் உள்நுழையவில்லை என்றால், {support} முகவரிக்கு எழுதுங்கள். கணக்கைப் பாதுகாக்க உதவுவோம்.'),
+    ('signup', 'ta', 'whatsapp', 'worker', 'KaaamNow-க்கு வரவேற்கிறோம்', '{greeting}
 {hype}
-நீங்க உள்ளே. {role} அக்கவுண்ட் LIVE. 🚀
-உங்களுக்குப் பொருந்தும் வேலையை ஒரு பார்வை பாருங்க.
-மாட்டினா {support}
-{voice}
-{closer}'),
-    ('signup', 'ta', 'email', 'worker', '🎉 ஆஃபிஷியல் {name}, நீங்க உள்ளே!', '{greeting}
+உங்களுக்குப் பொருத்தமான வேலையைத் தேடுங்கள்.
+உதவிக்கு {support} முகவரிக்கு எழுதுங்கள்.'),
+    ('signup', 'ta', 'email', 'worker', 'KaaamNow-க்கு வரவேற்கிறோம்', '{greeting}
 
 {hype}
 
-நீங்க KaaamNow குடும்பத்துல {role} ஆக சேர்ந்தீங்க.
+உங்களுக்குப் பொருத்தமான வேலையைத் தேடுங்கள்.
 
-அக்கவுண்ட் ஆன் ஆச்சு. பார்க்க வேலையும், புது ஆளும், இந்த நாளை நினைவில் வைக்க வாய்ப்பும் இருக்கு.
-
-இன்னும் எதற்கு காத்திருக்கீங்க? சுத்தி பாருங்க. மாட்டினா {support}-க்கு எழுதுங்க.
-
-{voice}
-
-{closer}
-
-அன்புடன்,
-KaaamNow குழு ❤️'),
-    ('signup', 'ta', 'whatsapp', 'business', '🎉 பிஸினஸ் உள்ளே வந்துடுச்சு!', '{greeting}
+உதவிக்கு {support} முகவரிக்கு எழுதுங்கள்.'),
+    ('signup', 'ta', 'whatsapp', 'business', 'KaaamNow-க்கு வரவேற்கிறோம்', '{greeting}
 {hype}
-{role} அக்கவுண்ட் LIVE. 🚀
-வேலை தயாரானதும் வொர்க்கர் ஒரு டேப் தூரம்.
-மாட்டினா {support}
-{voice}
-{closer}'),
-    ('signup', 'ta', 'email', 'business', '🎉 {name}, பிஸினஸ் உள்ளே வந்துடுச்சு!', '{greeting}
+வேலையைப் பதிவிட்டு, அதற்கான ஆட்களைத் தேடுங்கள்.
+உதவிக்கு {support} முகவரிக்கு எழுதுங்கள்.'),
+    ('signup', 'ta', 'email', 'business', 'KaaamNow-க்கு வரவேற்கிறோம்', '{greeting}
 
 {hype}
 
-நீங்க ஒரு {role}-ஐ KaaamNow-க்கு கொண்டு வந்தீங்க. அது பெரிய ஆமாம்.
+வேலையைப் பதிவிட்டு, அதற்கான ஆட்களைத் தேடுங்கள்.
 
-இங்கிருந்து வேலையை உண்மையா செய்யும் வொர்க்கர்களை அழைக்கலாம், அவங்களோட வேலையை நகர்த்தலாம்.
-
-தயாரானதும் வேலையை போடுங்க. உதவி வேணும்னா {support}.
-
-{voice}
-
-{closer}
-
-அன்புடன்,
-KaaamNow குழு ❤️'),
+உதவிக்கு {support} முகவரிக்கு எழுதுங்கள்.'),
     ('order_complete', 'ta', 'whatsapp', 'worker', '🏆 பூம்! முடிஞ்சுது!', '{greeting}
 {hype}
 {job}? முடிஞ்சுது. 🏆
@@ -1628,98 +2588,50 @@ KaaamNow குழு ❤️'),
 
 அன்புடன்,
 KaaamNow குழு ❤️'),
-    ('login', 'te', 'whatsapp', 'worker', '👀 ఎవరొచ్చారో!', '{greeting}
+    ('login', 'te', 'whatsapp', 'worker', 'కొత్త సైన్-ఇన్', '{greeting}
 {hype}
-మీ {role} ఖాతా {when}కి ఆన్ అయ్యింది.
-మీరేనా? రండి, పని చూద్దాం.
-మీరు కాకపోతే వదిలేయకండి. {support}కి రాయండి. ఖాతాను సురక్షితం చేస్తాం. 🛡️
-{voice}
-{closer}'),
-    ('login', 'te', 'email', 'worker', '👀 {name}, ఎవరొచ్చారో!', '{greeting}
+{when} సమయంలో మీ {role} ఖాతాలో సైన్-ఇన్ జరిగింది.
+మీరు సైన్-ఇన్ చేయకపోతే, {support}కి రాయండి. మీ ఖాతాను సురక్షితంగా ఉంచడంలో సహాయం చేస్తాం.'),
+    ('login', 'te', 'email', 'worker', 'కొత్త సైన్-ఇన్', '{greeting}
 
 {hype}
 
-మీ {role} ఖాతా {when}కి ఆన్ అయ్యింది.
+{when} సమయంలో మీ {role} ఖాతాలో సైన్-ఇన్ జరిగింది.
 
-మీరే అయితే మళ్లీ స్వాగతం. కొత్త పని బయట ఉంది, ఈ రోజు ఇంకా బాగా ఉండొచ్చు.
-
-మీరు కాకపోతే వదిలేయకండి. {support}కి రాయండి. ఖాతాను సురక్షితం చేయడంలో సహాయం చేస్తాం. 🛡️
-
-{voice}
-
-{closer}
-
-ప్రేమతో,
-KaaamNow బృందం ❤️'),
-    ('login', 'te', 'whatsapp', 'business', '👀 టీమ్ మిమ్మల్ని మిస్ చేసింది!', '{greeting}
+మీరు సైన్-ఇన్ చేయకపోతే, {support}కి రాయండి. మీ ఖాతాను సురక్షితంగా ఉంచడంలో సహాయం చేస్తాం.'),
+    ('login', 'te', 'whatsapp', 'business', 'కొత్త సైన్-ఇన్', '{greeting}
 {hype}
-మీ {role} ఖాతా {when}కి ఆన్ అయ్యింది.
-మీరేనా? వర్కర్లు మరియు పనులు అక్కడే ఉన్నాయి.
-మీరు కాకపోతే {support}కి రాయండి. ఖాతాను సురక్షితం చేస్తాం. 🛡️
-{voice}
-{closer}'),
-    ('login', 'te', 'email', 'business', '👀 {name}, టీమ్ మిమ్మల్ని మిస్ చేసింది!', '{greeting}
+{when} సమయంలో మీ {role} ఖాతాలో సైన్-ఇన్ జరిగింది.
+మీరు సైన్-ఇన్ చేయకపోతే, {support}కి రాయండి. మీ ఖాతాను సురక్షితంగా ఉంచడంలో సహాయం చేస్తాం.'),
+    ('login', 'te', 'email', 'business', 'కొత్త సైన్-ఇన్', '{greeting}
 
 {hype}
 
-మీ {role} ఖాతా {when}కి ఆన్ అయ్యింది.
+{when} సమయంలో మీ {role} ఖాతాలో సైన్-ఇన్ జరిగింది.
 
-మీరే అయితే మళ్లీ స్వాగతం. వర్కర్లు మరియు మీరు వదిలిన పనులు అక్కడే ఉన్నాయి.
-
-మీరు కాకపోతే వదిలేయకండి. {support}కి రాయండి. ఖాతాను సురక్షితం చేయడంలో సహాయం చేస్తాం. 🛡️
-
-{voice}
-
-{closer}
-
-ప్రేమతో,
-KaaamNow బృందం ❤️'),
-    ('signup', 'te', 'whatsapp', 'worker', '🎉 మీరు లోపల!', '{greeting}
+మీరు సైన్-ఇన్ చేయకపోతే, {support}కి రాయండి. మీ ఖాతాను సురక్షితంగా ఉంచడంలో సహాయం చేస్తాం.'),
+    ('signup', 'te', 'whatsapp', 'worker', 'KaaamNowకి స్వాగతం', '{greeting}
 {hype}
-మీరు లోపల. {role} ఖాతా LIVE. 🚀
-మీకు సరిపడే పనిని ఒకసారి చూడండి.
-ఇరుక్కుంటే {support}
-{voice}
-{closer}'),
-    ('signup', 'te', 'email', 'worker', '🎉 అధికారికం {name}, మీరు లోపల!', '{greeting}
+మీకు సరిపోయే పనిని వెతకండి.
+సహాయం కోసం {support}కి రాయండి.'),
+    ('signup', 'te', 'email', 'worker', 'KaaamNowకి స్వాగతం', '{greeting}
 
 {hype}
 
-మీరు KaaamNow కుటుంబంలో {role}గా చేరారు.
+మీకు సరిపోయే పనిని వెతకండి.
 
-ఖాతా ఆన్ అయింది. చూడటానికి పని, కొత్త మనుషులు, ఈ రోజును గుర్తుంచుకునే అవకాశం ఉంది.
-
-ఇంకా దేనికి ఎదురు చూస్తున్నారు? చుట్టూ చూడండి. ఇరుక్కుంటే {support}కి రాయండి.
-
-{voice}
-
-{closer}
-
-ప్రేమతో,
-KaaamNow బృందం ❤️'),
-    ('signup', 'te', 'whatsapp', 'business', '🎉 బిజినెస్ లోపలకి వచ్చేసింది!', '{greeting}
+సహాయం కోసం {support}కి రాయండి.'),
+    ('signup', 'te', 'whatsapp', 'business', 'KaaamNowకి స్వాగతం', '{greeting}
 {hype}
-{role} ఖాతా LIVE. 🚀
-పని సిద్ధమైతే వర్కర్ ఒక ట్యాప్ దూరం.
-ఇరుక్కుంటే {support}
-{voice}
-{closer}'),
-    ('signup', 'te', 'email', 'business', '🎉 {name}, బిజినెస్ లోపలకి వచ్చేసింది!', '{greeting}
+పనిని పోస్ట్ చేసి, దానికి తగిన వారిని వెతకండి.
+సహాయం కోసం {support}కి రాయండి.'),
+    ('signup', 'te', 'email', 'business', 'KaaamNowకి స్వాగతం', '{greeting}
 
 {hype}
 
-మీరు ఒక {role}ని KaaamNowకి తీసుకొచ్చారు. అది పెద్ద అవును.
+పనిని పోస్ట్ చేసి, దానికి తగిన వారిని వెతకండి.
 
-ఇక్కడి నుంచి పని నిజంగా చేసే వర్కర్లను చేరుకోవచ్చు, వాళ్లతో పనిని ముందుకు తీసుకెళ్లొచ్చు.
-
-సిద్ధమైతే పని పెట్టండి. సాయం కావాలంటే {support}.
-
-{voice}
-
-{closer}
-
-ప్రేమతో,
-KaaamNow బృందం ❤️'),
+సహాయం కోసం {support}కి రాయండి.'),
     ('order_complete', 'te', 'whatsapp', 'worker', '🏆 బూమ్! అయిపోయింది!', '{greeting}
 {hype}
 {job}? అయిపోయింది. 🏆
@@ -1766,98 +2678,50 @@ KaaamNow బృందం ❤️'),
 
 ప్రేమతో,
 KaaamNow బృందం ❤️'),
-    ('login', 'kn', 'whatsapp', 'worker', '👀 ಯಾರು ಬಂದಿದ್ದಾರೆ!', '{greeting}
+    ('login', 'kn', 'whatsapp', 'worker', 'ಹೊಸ ಸೈನ್-ಇನ್', '{greeting}
 {hype}
-ನಿಮ್ಮ {role} ಖಾತೆ {when}ಗೆ ಆನ್ ಆಯ್ತು.
-ನೀವೇನಾ? ಬನ್ನಿ, ಕೆಲಸ ನೋಡೋಣ.
-ನೀವಲ್ಲದಿದ್ದರೆ ಬಿಡಬೇಡಿ. {support}ಗೆ ಬರೆಯಿರಿ. ಖಾತೆಯನ್ನು ಸುರಕ್ಷಿತವಾಗಿಡ್ತೇವೆ. 🛡️
-{voice}
-{closer}'),
-    ('login', 'kn', 'email', 'worker', '👀 {name}, ಯಾರು ಬಂದಿದ್ದಾರೆ!', '{greeting}
+{when} ಸಮಯದಲ್ಲಿ ನಿಮ್ಮ {role} ಖಾತೆಗೆ ಸೈನ್-ಇನ್ ಮಾಡಲಾಗಿದೆ.
+ನೀವು ಸೈನ್-ಇನ್ ಮಾಡಿಲ್ಲದಿದ್ದರೆ, {support}ಗೆ ಬರೆಯಿರಿ. ಖಾತೆಯನ್ನು ಸುರಕ್ಷಿತವಾಗಿರಿಸಲು ನೆರವಾಗುತ್ತೇವೆ.'),
+    ('login', 'kn', 'email', 'worker', 'ಹೊಸ ಸೈನ್-ಇನ್', '{greeting}
 
 {hype}
 
-ನಿಮ್ಮ {role} ಖಾತೆ {when}ಗೆ ಆನ್ ಆಯ್ತು.
+{when} ಸಮಯದಲ್ಲಿ ನಿಮ್ಮ {role} ಖಾತೆಗೆ ಸೈನ್-ಇನ್ ಮಾಡಲಾಗಿದೆ.
 
-ನೀವೇ ಆದರೆ ಮತ್ತೆ ಸ್ವಾಗತ. ಹೊಸ ಕೆಲಸ ಹೊರಗೆ ಇದೆ, ಇವತ್ತು ಇನ್ನೂ ಚೆನ್ನಾಗಬಹುದು.
-
-ನೀವಲ್ಲದಿದ್ದರೆ ಬಿಡಬೇಡಿ. {support}ಗೆ ಬರೆಯಿರಿ. ಖಾತೆಯನ್ನು ಸುರಕ್ಷಿತವಾಗಿಡಲು ಸಹಾಯ ಮಾಡ್ತೇವೆ. 🛡️
-
-{voice}
-
-{closer}
-
-ಪ್ರೀತಿಯಿಂದ,
-KaaamNow ತಂಡ ❤️'),
-    ('login', 'kn', 'whatsapp', 'business', '👀 ತಂಡ ನಿಮ್ಮನ್ನು ಮಿಸ್ ಮಾಡಿತು!', '{greeting}
+ನೀವು ಸೈನ್-ಇನ್ ಮಾಡಿಲ್ಲದಿದ್ದರೆ, {support}ಗೆ ಬರೆಯಿರಿ. ಖಾತೆಯನ್ನು ಸುರಕ್ಷಿತವಾಗಿರಿಸಲು ನೆರವಾಗುತ್ತೇವೆ.'),
+    ('login', 'kn', 'whatsapp', 'business', 'ಹೊಸ ಸೈನ್-ಇನ್', '{greeting}
 {hype}
-ನಿಮ್ಮ {role} ಖಾತೆ {when}ಗೆ ಆನ್ ಆಯ್ತು.
-ನೀವೇನಾ? ವರ್ಕರ್ ಮತ್ತು ಕೆಲಸ ಅಲ್ಲೇ ಕಾಯ್ತಿದೆ.
-ನೀವಲ್ಲದಿದ್ದರೆ {support}ಗೆ ಬರೆಯಿರಿ. ಖಾತೆಯನ್ನು ಸುರಕ್ಷಿತವಾಗಿಡ್ತೇವೆ. 🛡️
-{voice}
-{closer}'),
-    ('login', 'kn', 'email', 'business', '👀 {name}, ತಂಡ ನಿಮ್ಮನ್ನು ಮಿಸ್ ಮಾಡಿತು!', '{greeting}
+{when} ಸಮಯದಲ್ಲಿ ನಿಮ್ಮ {role} ಖಾತೆಗೆ ಸೈನ್-ಇನ್ ಮಾಡಲಾಗಿದೆ.
+ನೀವು ಸೈನ್-ಇನ್ ಮಾಡಿಲ್ಲದಿದ್ದರೆ, {support}ಗೆ ಬರೆಯಿರಿ. ಖಾತೆಯನ್ನು ಸುರಕ್ಷಿತವಾಗಿರಿಸಲು ನೆರವಾಗುತ್ತೇವೆ.'),
+    ('login', 'kn', 'email', 'business', 'ಹೊಸ ಸೈನ್-ಇನ್', '{greeting}
 
 {hype}
 
-ನಿಮ್ಮ {role} ಖಾತೆ {when}ಗೆ ಆನ್ ಆಯ್ತು.
+{when} ಸಮಯದಲ್ಲಿ ನಿಮ್ಮ {role} ಖಾತೆಗೆ ಸೈನ್-ಇನ್ ಮಾಡಲಾಗಿದೆ.
 
-ನೀವೇ ಆದರೆ ಮತ್ತೆ ಸ್ವಾಗತ. ವರ್ಕರ್ ಮತ್ತು ನೀವು ಬಿಟ್ಟ ಕೆಲಸ ಅಲ್ಲೇ ಇದೆ.
-
-ನೀವಲ್ಲದಿದ್ದರೆ ಬಿಡಬೇಡಿ. {support}ಗೆ ಬರೆಯಿರಿ. ಖಾತೆಯನ್ನು ಸುರಕ್ಷಿತವಾಗಿಡಲು ಸಹಾಯ ಮಾಡ್ತೇವೆ. 🛡️
-
-{voice}
-
-{closer}
-
-ಪ್ರೀತಿಯಿಂದ,
-KaaamNow ತಂಡ ❤️'),
-    ('signup', 'kn', 'whatsapp', 'worker', '🎉 ನೀವು ಒಳಗೆ!', '{greeting}
+ನೀವು ಸೈನ್-ಇನ್ ಮಾಡಿಲ್ಲದಿದ್ದರೆ, {support}ಗೆ ಬರೆಯಿರಿ. ಖಾತೆಯನ್ನು ಸುರಕ್ಷಿತವಾಗಿರಿಸಲು ನೆರವಾಗುತ್ತೇವೆ.'),
+    ('signup', 'kn', 'whatsapp', 'worker', 'KaaamNowಗೆ ಸುಸ್ವಾಗತ', '{greeting}
 {hype}
-ನೀವು ಒಳಗೆ. {role} ಖಾತೆ LIVE. 🚀
-ನಿಮಗೆ ಹೊಂದುವ ಕೆಲಸವನ್ನು ಒಂದು ನೋಟ ನೋಡಿ.
-ಸಿಕ್ಕಿಬಿದ್ದರೆ {support}
-{voice}
-{closer}'),
-    ('signup', 'kn', 'email', 'worker', '🎉 ಅಧಿಕೃತ {name}, ನೀವು ಒಳಗೆ!', '{greeting}
+ನಿಮಗೆ ಹೊಂದುವ ಕೆಲಸವನ್ನು ಹುಡುಕಿ.
+ಸಹಾಯಕ್ಕೆ {support}ಗೆ ಬರೆಯಿರಿ.'),
+    ('signup', 'kn', 'email', 'worker', 'KaaamNowಗೆ ಸುಸ್ವಾಗತ', '{greeting}
 
 {hype}
 
-ನೀವು KaaamNow ಕುಟುಂಬದಲ್ಲಿ {role} ಆಗಿ ಸೇರಿದ್ದೀರಿ.
+ನಿಮಗೆ ಹೊಂದುವ ಕೆಲಸವನ್ನು ಹುಡುಕಿ.
 
-ಖಾತೆ ಆನ್ ಆಗಿದೆ. ನೋಡಲು ಕೆಲಸ, ಹೊಸ ಜನ, ಮತ್ತು ಈ ದಿನವನ್ನು ನೆನಪಿಡುವ ಅವಕಾಶ ಇದೆ.
-
-ಇನ್ನೂ ಯಾಕೆ ಕಾಯ್ತಿದ್ದೀರಿ? ಸುತ್ತ ನೋಡಿ. ಸಿಕ್ಕಿಬಿದ್ದರೆ {support}ಗೆ ಬರೆಯಿರಿ.
-
-{voice}
-
-{closer}
-
-ಪ್ರೀತಿಯಿಂದ,
-KaaamNow ತಂಡ ❤️'),
-    ('signup', 'kn', 'whatsapp', 'business', '🎉 ಬಿಸಿನೆಸ್ ಒಳಗೆ ಬಂದಿದೆ!', '{greeting}
+ಸಹಾಯಕ್ಕೆ {support}ಗೆ ಬರೆಯಿರಿ.'),
+    ('signup', 'kn', 'whatsapp', 'business', 'KaaamNowಗೆ ಸುಸ್ವಾಗತ', '{greeting}
 {hype}
-{role} ಖಾತೆ LIVE. 🚀
-ಕೆಲಸ ಸಿದ್ಧವಾದರೆ ವರ್ಕರ್ ಒಂದು ಟ್ಯಾಪ್ ದೂರ.
-ಸಿಕ್ಕಿಬಿದ್ದರೆ {support}
-{voice}
-{closer}'),
-    ('signup', 'kn', 'email', 'business', '🎉 {name}, ಬಿಸಿನೆಸ್ ಒಳಗೆ ಬಂದಿದೆ!', '{greeting}
+ಕೆಲಸವನ್ನು ಪೋಸ್ಟ್ ಮಾಡಿ, ಅದಕ್ಕೆ ತಕ್ಕವರನ್ನು ಹುಡುಕಿ.
+ಸಹಾಯಕ್ಕೆ {support}ಗೆ ಬರೆಯಿರಿ.'),
+    ('signup', 'kn', 'email', 'business', 'KaaamNowಗೆ ಸುಸ್ವಾಗತ', '{greeting}
 
 {hype}
 
-ನೀವು ಒಂದು {role} ಅನ್ನು KaaamNowಗೆ ತಂದಿದ್ದೀರಿ. ಅದು ದೊಡ್ಡ ಹೌದು.
+ಕೆಲಸವನ್ನು ಪೋಸ್ಟ್ ಮಾಡಿ, ಅದಕ್ಕೆ ತಕ್ಕವರನ್ನು ಹುಡುಕಿ.
 
-ಇಲ್ಲಿಂದ ಕೆಲಸವನ್ನು ನಿಜವಾಗಿ ಮಾಡುವ ವರ್ಕರ್‌ಗಳನ್ನು ತಲುಪಬಹುದು, ಅವರ ಜೊತೆ ಕೆಲಸವನ್ನು ಮುಂದೆ ತಳ್ಳಬಹುದು.
-
-ಸಿದ್ಧವಾದಾಗ ಕೆಲಸ ಹಾಕಿ. ಸಹಾಯ ಬೇಕಾದರೆ {support}.
-
-{voice}
-
-{closer}
-
-ಪ್ರೀತಿಯಿಂದ,
-KaaamNow ತಂಡ ❤️'),
+ಸಹಾಯಕ್ಕೆ {support}ಗೆ ಬರೆಯಿರಿ.'),
     ('order_complete', 'kn', 'whatsapp', 'worker', '🏆 ಬೂಮ್! ಮುಗಿಯಿತು!', '{greeting}
 {hype}
 {job}? ಮುಗಿಯಿತು. 🏆
@@ -1904,98 +2768,50 @@ KaaamNow ತಂಡ ❤️'),
 
 ಪ್ರೀತಿಯಿಂದ,
 KaaamNow ತಂಡ ❤️'),
-    ('login', 'ml', 'whatsapp', 'worker', '👀 ആരാ വന്നത്!', '{greeting}
+    ('login', 'ml', 'whatsapp', 'worker', 'പുതിയ സൈൻ-ഇൻ', '{greeting}
 {hype}
-നിങ്ങളുടെ {role} അക്കൗണ്ട് {when}-ന് ഓൺ ആയി.
-നിങ്ങൾ തന്നെയാണോ? വരൂ, ജോലി നോക്കാം.
-നിങ്ങൾ അല്ലെങ്കിൽ വിടരുത്. {support}-ന് എഴുതൂ. അക്കൗണ്ട് സുരക്ഷിതമാക്കാം. 🛡️
-{voice}
-{closer}'),
-    ('login', 'ml', 'email', 'worker', '👀 {name}, ആരാ വന്നത്!', '{greeting}
+{when} സമയത്ത് നിങ്ങളുടെ {role} അക്കൗണ്ടിൽ സൈൻ ഇൻ ചെയ്തു.
+സൈൻ ഇൻ ചെയ്തത് നിങ്ങളല്ലെങ്കിൽ {support} എന്ന വിലാസത്തിൽ എഴുതുക. അക്കൗണ്ട് സുരക്ഷിതമാക്കാൻ സഹായിക്കാം.'),
+    ('login', 'ml', 'email', 'worker', 'പുതിയ സൈൻ-ഇൻ', '{greeting}
 
 {hype}
 
-നിങ്ങളുടെ {role} അക്കൗണ്ട് {when}-ന് ഓൺ ആയി.
+{when} സമയത്ത് നിങ്ങളുടെ {role} അക്കൗണ്ടിൽ സൈൻ ഇൻ ചെയ്തു.
 
-നിങ്ങൾ തന്നെയാണെങ്കിൽ വീണ്ടും സ്വാഗതം. പുതിയ ജോലി പുറത്തുണ്ട്, ഇന്നും നല്ല ദിവസമാകാം.
-
-നിങ്ങൾ അല്ലെങ്കിൽ അത് വിടരുത്. {support}-ന് എഴുതൂ. അക്കൗണ്ട് സുരക്ഷിതമാക്കാൻ സഹായിക്കും. 🛡️
-
-{voice}
-
-{closer}
-
-സ്നേഹത്തോടെ,
-KaaamNow ടീം ❤️'),
-    ('login', 'ml', 'whatsapp', 'business', '👀 ടീം നിങ്ങളെ മിസ് ചെയ്തു!', '{greeting}
+സൈൻ ഇൻ ചെയ്തത് നിങ്ങളല്ലെങ്കിൽ {support} എന്ന വിലാസത്തിൽ എഴുതുക. അക്കൗണ്ട് സുരക്ഷിതമാക്കാൻ സഹായിക്കാം.'),
+    ('login', 'ml', 'whatsapp', 'business', 'പുതിയ സൈൻ-ഇൻ', '{greeting}
 {hype}
-നിങ്ങളുടെ {role} അക്കൗണ്ട് {when}-ന് ഓൺ ആയി.
-നിങ്ങൾ തന്നെയാണോ? വർക്കർമാരും ജോലികളും അവിടെ തന്നെ.
-നിങ്ങൾ അല്ലെങ്കിൽ {support}-ന് എഴുതൂ. അക്കൗണ്ട് സുരക്ഷിതമാക്കാം. 🛡️
-{voice}
-{closer}'),
-    ('login', 'ml', 'email', 'business', '👀 {name}, ടീം നിങ്ങളെ മിസ് ചെയ്തു!', '{greeting}
+{when} സമയത്ത് നിങ്ങളുടെ {role} അക്കൗണ്ടിൽ സൈൻ ഇൻ ചെയ്തു.
+സൈൻ ഇൻ ചെയ്തത് നിങ്ങളല്ലെങ്കിൽ {support} എന്ന വിലാസത്തിൽ എഴുതുക. അക്കൗണ്ട് സുരക്ഷിതമാക്കാൻ സഹായിക്കാം.'),
+    ('login', 'ml', 'email', 'business', 'പുതിയ സൈൻ-ഇൻ', '{greeting}
 
 {hype}
 
-നിങ്ങളുടെ {role} അക്കൗണ്ട് {when}-ന് ഓൺ ആയി.
+{when} സമയത്ത് നിങ്ങളുടെ {role} അക്കൗണ്ടിൽ സൈൻ ഇൻ ചെയ്തു.
 
-നിങ്ങൾ തന്നെയാണെങ്കിൽ വീണ്ടും സ്വാഗതം. വർക്കർമാരും നിങ്ങൾ വിട്ട ജോലികളും അവിടെ തന്നെ.
-
-നിങ്ങൾ അല്ലെങ്കിൽ അത് വിടരുത്. {support}-ന് എഴുതൂ. അക്കൗണ്ട് സുരക്ഷിതമാക്കാൻ സഹായിക്കും. 🛡️
-
-{voice}
-
-{closer}
-
-സ്നേഹത്തോടെ,
-KaaamNow ടീം ❤️'),
-    ('signup', 'ml', 'whatsapp', 'worker', '🎉 നിങ്ങൾ അകത്ത്!', '{greeting}
+സൈൻ ഇൻ ചെയ്തത് നിങ്ങളല്ലെങ്കിൽ {support} എന്ന വിലാസത്തിൽ എഴുതുക. അക്കൗണ്ട് സുരക്ഷിതമാക്കാൻ സഹായിക്കാം.'),
+    ('signup', 'ml', 'whatsapp', 'worker', 'KaaamNow-ലേക്ക് സ്വാഗതം', '{greeting}
 {hype}
-നിങ്ങൾ അകത്ത്. {role} അക്കൗണ്ട് LIVE. 🚀
-നിങ്ങൾക്ക് ചേരുന്ന ജോലി ഒന്ന് നോക്കൂ.
-കുഴച്ചാൽ {support}
-{voice}
-{closer}'),
-    ('signup', 'ml', 'email', 'worker', '🎉 ഔദ്യോഗികം {name}, നിങ്ങൾ അകത്ത്!', '{greeting}
+നിങ്ങൾക്ക് ചേരുന്ന ജോലി കണ്ടെത്തൂ.
+സഹായത്തിന് {support} എന്ന വിലാസത്തിൽ എഴുതൂ.'),
+    ('signup', 'ml', 'email', 'worker', 'KaaamNow-ലേക്ക് സ്വാഗതം', '{greeting}
 
 {hype}
 
-നിങ്ങൾ KaaamNow കുടുംബത്തിൽ {role} ആയി ചേർന്നു.
+നിങ്ങൾക്ക് ചേരുന്ന ജോലി കണ്ടെത്തൂ.
 
-അക്കൗണ്ട് ഓൺ ആണ്. നോക്കാൻ ജോലി, പുതിയ ആളുകൾ, ഈ ദിവസം ഓർമ്മയിൽ വെക്കാൻ അവസരവും ഉണ്ട്.
-
-ഇനിയും എന്തിന് കാത്തിരിക്കുന്നു? ചുറ്റും നോക്കൂ. കുഴച്ചാൽ {support}-ന് എഴുതൂ.
-
-{voice}
-
-{closer}
-
-സ്നേഹത്തോടെ,
-KaaamNow ടീം ❤️'),
-    ('signup', 'ml', 'whatsapp', 'business', '🎉 ബിസിനസ് അകത്തെത്തി!', '{greeting}
+സഹായത്തിന് {support} എന്ന വിലാസത്തിൽ എഴുതൂ.'),
+    ('signup', 'ml', 'whatsapp', 'business', 'KaaamNow-ലേക്ക് സ്വാഗതം', '{greeting}
 {hype}
-{role} അക്കൗണ്ട് LIVE. 🚀
-ജോലി തയ്യാറായാൽ വർക്കർ ഒരു ടാപ് അകലെ.
-കുഴച്ചാൽ {support}
-{voice}
-{closer}'),
-    ('signup', 'ml', 'email', 'business', '🎉 {name}, ബിസിനസ് അകത്തെത്തി!', '{greeting}
+ജോലി പോസ്റ്റ് ചെയ്ത് അതിന് ആളെ കണ്ടെത്തൂ.
+സഹായത്തിന് {support} എന്ന വിലാസത്തിൽ എഴുതൂ.'),
+    ('signup', 'ml', 'email', 'business', 'KaaamNow-ലേക്ക് സ്വാഗതം', '{greeting}
 
 {hype}
 
-നിങ്ങൾ ഒരു {role}-നെ KaaamNow-യിലേക്ക് കൊണ്ടുവന്നു. അത് വലിയ ഉവ്വ്.
+ജോലി പോസ്റ്റ് ചെയ്ത് അതിന് ആളെ കണ്ടെത്തൂ.
 
-ഇവിടെ നിന്ന് ജോലി ശരിക്കും ചെയ്യുന്ന വർക്കർമാരെ എത്താം, അവരോടൊപ്പം ജോലി മുന്നോട്ട് കൊണ്ടുപോകാം.
-
-തയ്യാറായാൽ ജോലി ഇടൂ. സഹായം വേണമെങ്കിൽ {support}.
-
-{voice}
-
-{closer}
-
-സ്നേഹത്തോടെ,
-KaaamNow ടീം ❤️'),
+സഹായത്തിന് {support} എന്ന വിലാസത്തിൽ എഴുതൂ.'),
     ('order_complete', 'ml', 'whatsapp', 'worker', '🏆 ബൂം! കഴിഞ്ഞു!', '{greeting}
 {hype}
 {job}? കഴിഞ്ഞു. 🏆
@@ -2042,98 +2858,50 @@ KaaamNow ടീം ❤️'),
 
 സ്നേഹത്തോടെ,
 KaaamNow ടീം ❤️'),
-    ('login', 'mr', 'whatsapp', 'worker', '👀 कोण आलंय!', '{greeting}
+    ('login', 'mr', 'whatsapp', 'worker', 'नवीन साइन-इन', '{greeting}
 {hype}
-तुझा {role} खाता {when} ला चालू झाला.
-तूच आहेस? चल, काम बघूया.
-तू नसशील तर सोडू नकोस. {support} ला लिही. खाते सुरक्षित करू. 🛡️
-{voice}
-{closer}'),
-    ('login', 'mr', 'email', 'worker', '👀 {name}, कोण आलंय!', '{greeting}
+{when} रोजी तुमच्या {role} खात्यात साइन-इन झाले.
+हे साइन-इन तुम्ही केले नसेल, तर {support} वर लिहा. खाते सुरक्षित करण्यासाठी आम्ही मदत करू.'),
+    ('login', 'mr', 'email', 'worker', 'नवीन साइन-इन', '{greeting}
 
 {hype}
 
-तुझा {role} खाता {when} ला चालू झाला.
+{when} रोजी तुमच्या {role} खात्यात साइन-इन झाले.
 
-तूच असशील तर परत स्वागत. नवं काम बाहेर आहे, आणि आज अजून छान होऊ शकतो.
-
-तू नसशील तर दुर्लक्ष करू नकोस. {support} ला लिही. खाते सुरक्षित करायला मदत करू. 🛡️
-
-{voice}
-
-{closer}
-
-प्रेमाने,
-टीम KaaamNow ❤️'),
-    ('login', 'mr', 'whatsapp', 'business', '👀 टीम तुझी आठवण करत होती!', '{greeting}
+हे साइन-इन तुम्ही केले नसेल, तर {support} वर लिहा. खाते सुरक्षित करण्यासाठी आम्ही मदत करू.'),
+    ('login', 'mr', 'whatsapp', 'business', 'नवीन साइन-इन', '{greeting}
 {hype}
-तुझा {role} खाता {when} ला चालू झाला.
-तूच आहेस? वर्कर आणि काम तिथेच वाट पाहत आहेत.
-तू नसशील तर {support} ला लिही. खाते सुरक्षित करू. 🛡️
-{voice}
-{closer}'),
-    ('login', 'mr', 'email', 'business', '👀 {name}, टीम तुझी आठवण करत होती!', '{greeting}
+{when} रोजी तुमच्या {role} खात्यात साइन-इन झाले.
+हे साइन-इन तुम्ही केले नसेल, तर {support} वर लिहा. खाते सुरक्षित करण्यासाठी आम्ही मदत करू.'),
+    ('login', 'mr', 'email', 'business', 'नवीन साइन-इन', '{greeting}
 
 {hype}
 
-तुझा {role} खाता {when} ला चालू झाला.
+{when} रोजी तुमच्या {role} खात्यात साइन-इन झाले.
 
-तूच असशील तर परत स्वागत. वर्कर आणि तू सोडलेलं काम तिथेच आहे.
-
-तू नसशील तर दुर्लक्ष करू नकोस. {support} ला लिही. खाते सुरक्षित करायला मदत करू. 🛡️
-
-{voice}
-
-{closer}
-
-प्रेमाने,
-टीम KaaamNow ❤️'),
-    ('signup', 'mr', 'whatsapp', 'worker', '🎉 तू आत आहेस!', '{greeting}
+हे साइन-इन तुम्ही केले नसेल, तर {support} वर लिहा. खाते सुरक्षित करण्यासाठी आम्ही मदत करू.'),
+    ('signup', 'mr', 'whatsapp', 'worker', 'KaaamNow वर स्वागत आहे', '{greeting}
 {hype}
-तू आत आहेस. {role} खाता LIVE आहे. 🚀
-तुझ्या लायकीचं काम डोकावून बघ.
-अडकशील तर {support}
-{voice}
-{closer}'),
-    ('signup', 'mr', 'email', 'worker', '🎉 अधिकृत {name}, तू आत आहेस!', '{greeting}
+तुमच्या पसंतीचे काम शोधा.
+मदतीसाठी {support} वर लिहा.'),
+    ('signup', 'mr', 'email', 'worker', 'KaaamNow वर स्वागत आहे', '{greeting}
 
 {hype}
 
-तू KaaamNow परिवारात {role} म्हणून सामील झाला आहेस.
+तुमच्या पसंतीचे काम शोधा.
 
-खाता चालू आहे. बघायला काम, नवीन लोक, आणि दिवस लक्षात ठेवण्याची संधी आहे.
-
-अजून कशाची वाट बघतोय? इकडे तिकडे बघ. अडकशील तर {support} ला लिही.
-
-{voice}
-
-{closer}
-
-प्रेमाने,
-टीम KaaamNow ❤️'),
-    ('signup', 'mr', 'whatsapp', 'business', '🎉 बिझनेस आत आला!', '{greeting}
+मदतीसाठी {support} वर लिहा.'),
+    ('signup', 'mr', 'whatsapp', 'business', 'KaaamNow वर स्वागत आहे', '{greeting}
 {hype}
-{role} खाता LIVE आहे. 🚀
-काम तयार असेल तर वर्कर एक टॅप दूर आहे.
-अडकशील तर {support}
-{voice}
-{closer}'),
-    ('signup', 'mr', 'email', 'business', '🎉 {name}, बिझनेस आत आला!', '{greeting}
+काम पोस्ट करा आणि त्यासाठी कामगार शोधा.
+मदतीसाठी {support} वर लिहा.'),
+    ('signup', 'mr', 'email', 'business', 'KaaamNow वर स्वागत आहे', '{greeting}
 
 {hype}
 
-तू एक {role} KaaamNow वर आणला आहेस. हे मोठं होय आहे.
+काम पोस्ट करा आणि त्यासाठी कामगार शोधा.
 
-इथून काम खरंच करणाऱ्या वर्करपर्यंत पोहोचू शकतोस, आणि त्यांच्यासोबत काम पुढे नेऊ शकतोस.
-
-तयार असशील तर काम टाक. हात हवा असेल तर {support}.
-
-{voice}
-
-{closer}
-
-प्रेमाने,
-टीम KaaamNow ❤️'),
+मदतीसाठी {support} वर लिहा.'),
     ('order_complete', 'mr', 'whatsapp', 'worker', '🏆 बूम! संपलं!', '{greeting}
 {hype}
 {job}? संपलं. 🏆
@@ -2180,98 +2948,50 @@ KaaamNow ടീം ❤️'),
 
 प्रेमाने,
 टीम KaaamNow ❤️'),
-    ('login', 'bn', 'whatsapp', 'worker', '👀 কে এসেছে!', '{greeting}
+    ('login', 'bn', 'whatsapp', 'worker', 'নতুন সাইন-ইন', '{greeting}
 {hype}
-তোমার {role} অ্যাকাউন্ট {when}-এ জ্বলে উঠেছে।
-তুমিই? চলো, কাজ খুঁজি।
-তুমি না হলে ছেড়ে দিয়ো না। {support}-কে লেখো। অ্যাকাউন্ট সুরক্ষিত করব। 🛡️
-{voice}
-{closer}'),
-    ('login', 'bn', 'email', 'worker', '👀 {name}, কে এসেছে!', '{greeting}
+{when}-এ আপনার {role} অ্যাকাউন্টে সাইন-ইন হয়েছে।
+আপনি সাইন-ইন করে না থাকলে {support}-এ লিখুন। অ্যাকাউন্ট সুরক্ষিত করতে আমরা সাহায্য করব।'),
+    ('login', 'bn', 'email', 'worker', 'নতুন সাইন-ইন', '{greeting}
 
 {hype}
 
-তোমার {role} অ্যাকাউন্ট {when}-এ জ্বলে উঠেছে।
+{when}-এ আপনার {role} অ্যাকাউন্টে সাইন-ইন হয়েছে।
 
-তুমিই হলে আবার স্বাগত। নতুন কাজ বাইরে আছে, আজও দারুণ হতে পারে।
-
-তুমি না হলে উপেক্ষা কোরো না। {support}-কে লেখো। অ্যাকাউন্ট সুরক্ষিত করতে সাহায্য করব। 🛡️
-
-{voice}
-
-{closer}
-
-ভালোবেসে,
-টিম KaaamNow ❤️'),
-    ('login', 'bn', 'whatsapp', 'business', '👀 টিম তোমাকে মিস করছিল!', '{greeting}
+আপনি সাইন-ইন করে না থাকলে {support}-এ লিখুন। অ্যাকাউন্ট সুরক্ষিত করতে আমরা সাহায্য করব।'),
+    ('login', 'bn', 'whatsapp', 'business', 'নতুন সাইন-ইন', '{greeting}
 {hype}
-তোমার {role} অ্যাকাউন্ট {when}-এ জ্বলে উঠেছে।
-তুমিই? তোমার ওয়ার্কার আর কাজ সেখানেই অপেক্ষা করছে।
-তুমি না হলে {support}-কে লেখো। অ্যাকাউন্ট সুরক্ষিত করব। 🛡️
-{voice}
-{closer}'),
-    ('login', 'bn', 'email', 'business', '👀 {name}, টিম তোমাকে মিস করছিল!', '{greeting}
+{when}-এ আপনার {role} অ্যাকাউন্টে সাইন-ইন হয়েছে।
+আপনি সাইন-ইন করে না থাকলে {support}-এ লিখুন। অ্যাকাউন্ট সুরক্ষিত করতে আমরা সাহায্য করব।'),
+    ('login', 'bn', 'email', 'business', 'নতুন সাইন-ইন', '{greeting}
 
 {hype}
 
-তোমার {role} অ্যাকাউন্ট {when}-এ জ্বলে উঠেছে।
+{when}-এ আপনার {role} অ্যাকাউন্টে সাইন-ইন হয়েছে।
 
-তুমিই হলে আবার স্বাগত। ওয়ার্কার আর যে কাজ রেখে গিয়েছিলে, সেখানেই আছে।
-
-তুমি না হলে উপেক্ষা কোরো না। {support}-কে লেখো। অ্যাকাউন্ট সুরক্ষিত করতে সাহায্য করব। 🛡️
-
-{voice}
-
-{closer}
-
-ভালোবেসে,
-টিম KaaamNow ❤️'),
-    ('signup', 'bn', 'whatsapp', 'worker', '🎉 তুমি ভেতরে!', '{greeting}
+আপনি সাইন-ইন করে না থাকলে {support}-এ লিখুন। অ্যাকাউন্ট সুরক্ষিত করতে আমরা সাহায্য করব।'),
+    ('signup', 'bn', 'whatsapp', 'worker', 'KaaamNow-তে স্বাগতম', '{greeting}
 {hype}
-তুমি ভেতরে। {role} অ্যাকাউন্ট LIVE। 🚀
-নিজের মতো কাজটা উঁকি মেরে দেখো।
-আটকালে {support}
-{voice}
-{closer}'),
-    ('signup', 'bn', 'email', 'worker', '🎉 অফিসিয়াল {name}, তুমি ভেতরে!', '{greeting}
+আপনার পছন্দের কাজ খুঁজে নিন।
+সাহায্যের জন্য {support}-এ লিখুন।'),
+    ('signup', 'bn', 'email', 'worker', 'KaaamNow-তে স্বাগতম', '{greeting}
 
 {hype}
 
-তুমি KaaamNow পরিবারে {role} হয়ে ঢুকেছ।
+আপনার পছন্দের কাজ খুঁজে নিন।
 
-অ্যাকাউন্ট চালু। দেখার কাজ, নতুন মানুষ, আর দিনটাকে মনে রাখার সুযোগ আছে।
-
-আর কীসের অপেক্ষা? চারপাশ দেখো। আটকালে {support}-কে লেখো।
-
-{voice}
-
-{closer}
-
-ভালোবেসে,
-টিম KaaamNow ❤️'),
-    ('signup', 'bn', 'whatsapp', 'business', '🎉 বিজনেস ভেতরে এসেছে!', '{greeting}
+সাহায্যের জন্য {support}-এ লিখুন।'),
+    ('signup', 'bn', 'whatsapp', 'business', 'KaaamNow-তে স্বাগতম', '{greeting}
 {hype}
-{role} অ্যাকাউন্ট LIVE। 🚀
-কাজ তৈরি হলে ওয়ার্কার এক ট্যাপ দূরে।
-আটকালে {support}
-{voice}
-{closer}'),
-    ('signup', 'bn', 'email', 'business', '🎉 {name}, বিজনেস ভেতরে এসেছে!', '{greeting}
+কাজ পোস্ট করুন এবং তার জন্য কর্মী খুঁজুন।
+সাহায্যের জন্য {support}-এ লিখুন।'),
+    ('signup', 'bn', 'email', 'business', 'KaaamNow-তে স্বাগতম', '{greeting}
 
 {hype}
 
-তুমি একটা {role} KaaamNow-তে নিয়ে এসেছ। এটা বড় হ্যাঁ।
+কাজ পোস্ট করুন এবং তার জন্য কর্মী খুঁজুন।
 
-এখান থেকে যারা সত্যি কাজ করতে পারে, সেই ওয়ার্কারের কাছে পৌঁছাতে পারবে, আর তাদের সঙ্গে কাজ এগিয়ে নিতে পারবে।
-
-তৈরি হলে কাজ দাও। হাত লাগলে {support}।
-
-{voice}
-
-{closer}
-
-ভালোবেসে,
-টিম KaaamNow ❤️'),
+সাহায্যের জন্য {support}-এ লিখুন।'),
     ('order_complete', 'bn', 'whatsapp', 'worker', '🏆 বুম! শেষ!', '{greeting}
 {hype}
 {job}? হয়ে গেছে। 🏆
@@ -2318,98 +3038,50 @@ KaaamNow ടീം ❤️'),
 
 ভালোবেসে,
 টিম KaaamNow ❤️'),
-    ('login', 'gu', 'whatsapp', 'worker', '👀 કોણ આવ્યું!', '{greeting}
+    ('login', 'gu', 'whatsapp', 'worker', 'નવું સાઇન-ઇન', '{greeting}
 {hype}
-તમારું {role} ખાતું {when} એ ચાલુ થયું.
-તમે જ છો? આવો, કામ જોઈએ.
-તમે ન હો તો છોડશો નહીં. {support} ને લખો. ખાતું સુરક્ષિત કરીશું. 🛡️
-{voice}
-{closer}'),
-    ('login', 'gu', 'email', 'worker', '👀 {name}, કોણ આવ્યું!', '{greeting}
+{when}ના રોજ તમારા {role} એકાઉન્ટમાં સાઇન-ઇન થયું.
+જો તમે સાઇન-ઇન ન કર્યું હોય, તો {support} પર લખો. એકાઉન્ટ સુરક્ષિત કરવામાં અમે મદદ કરીશું.'),
+    ('login', 'gu', 'email', 'worker', 'નવું સાઇન-ઇન', '{greeting}
 
 {hype}
 
-તમારું {role} ખાતું {when} એ ચાલુ થયું.
+{when}ના રોજ તમારા {role} એકાઉન્ટમાં સાઇન-ઇન થયું.
 
-તમે જ હો તો પાછા સ્વાગત. નવું કામ બહાર છે, અને આજે હજુ સરસ થઈ શકે.
-
-તમે ન હો તો અવગણશો નહીં. {support} ને લખો. ખાતું સુરક્ષિત કરવામાં મદદ કરીશું. 🛡️
-
-{voice}
-
-{closer}
-
-પ્રેમથી,
-ટીમ KaaamNow ❤️'),
-    ('login', 'gu', 'whatsapp', 'business', '👀 ટીમ તમને યાદ કરતી હતી!', '{greeting}
+જો તમે સાઇન-ઇન ન કર્યું હોય, તો {support} પર લખો. એકાઉન્ટ સુરક્ષિત કરવામાં અમે મદદ કરીશું.'),
+    ('login', 'gu', 'whatsapp', 'business', 'નવું સાઇન-ઇન', '{greeting}
 {hype}
-તમારું {role} ખાતું {when} એ ચાલુ થયું.
-તમે જ છો? વર્કર અને કામ ત્યાં જ રાહ જુએ છે.
-તમે ન હો તો {support} ને લખો. ખાતું સુરક્ષિત કરીશું. 🛡️
-{voice}
-{closer}'),
-    ('login', 'gu', 'email', 'business', '👀 {name}, ટીમ તમને યાદ કરતી હતી!', '{greeting}
+{when}ના રોજ તમારા {role} એકાઉન્ટમાં સાઇન-ઇન થયું.
+જો તમે સાઇન-ઇન ન કર્યું હોય, તો {support} પર લખો. એકાઉન્ટ સુરક્ષિત કરવામાં અમે મદદ કરીશું.'),
+    ('login', 'gu', 'email', 'business', 'નવું સાઇન-ઇન', '{greeting}
 
 {hype}
 
-તમારું {role} ખાતું {when} એ ચાલુ થયું.
+{when}ના રોજ તમારા {role} એકાઉન્ટમાં સાઇન-ઇન થયું.
 
-તમે જ હો તો પાછા સ્વાગત. વર્કર અને તમે મૂકેલું કામ ત્યાં જ છે.
-
-તમે ન હો તો અવગણશો નહીં. {support} ને લખો. ખાતું સુરક્ષિત કરવામાં મદદ કરીશું. 🛡️
-
-{voice}
-
-{closer}
-
-પ્રેમથી,
-ટીમ KaaamNow ❤️'),
-    ('signup', 'gu', 'whatsapp', 'worker', '🎉 તમે અંદર છો!', '{greeting}
+જો તમે સાઇન-ઇન ન કર્યું હોય, તો {support} પર લખો. એકાઉન્ટ સુરક્ષિત કરવામાં અમે મદદ કરીશું.'),
+    ('signup', 'gu', 'whatsapp', 'worker', 'KaaamNow પર સ્વાગત છે', '{greeting}
 {hype}
-તમે અંદર છો. {role} ખાતું LIVE છે. 🚀
-તમને અનુકૂળ કામ ડોકિયું કરીને જુઓ.
-અટકો તો {support}
-{voice}
-{closer}'),
-    ('signup', 'gu', 'email', 'worker', '🎉 ઓફિશિયલ {name}, તમે અંદર છો!', '{greeting}
+તમને અનુકૂળ કામ શોધો.
+મદદ માટે {support} પર લખો.'),
+    ('signup', 'gu', 'email', 'worker', 'KaaamNow પર સ્વાગત છે', '{greeting}
 
 {hype}
 
-તમે KaaamNow પરિવારમાં {role} તરીકે જોડાયા છો.
+તમને અનુકૂળ કામ શોધો.
 
-ખાતું ચાલુ છે. જોવા કામ, નવા લોકો, અને દિવસને યાદ રાખવાની તક છે.
-
-હજી શાની રાહ જુઓ છો? આસપાસ જુઓ. અટકો તો {support} ને લખો.
-
-{voice}
-
-{closer}
-
-પ્રેમથી,
-ટીમ KaaamNow ❤️'),
-    ('signup', 'gu', 'whatsapp', 'business', '🎉 બિઝનેસ અંદર આવ્યો!', '{greeting}
+મદદ માટે {support} પર લખો.'),
+    ('signup', 'gu', 'whatsapp', 'business', 'KaaamNow પર સ્વાગત છે', '{greeting}
 {hype}
-{role} ખાતું LIVE છે. 🚀
-કામ તૈયાર હોય તો વર્કર એક ટેપ દૂર છે.
-અટકો તો {support}
-{voice}
-{closer}'),
-    ('signup', 'gu', 'email', 'business', '🎉 {name}, બિઝનેસ અંદર આવ્યો!', '{greeting}
+કામ પોસ્ટ કરો અને તેના માટે કામદારો શોધો.
+મદદ માટે {support} પર લખો.'),
+    ('signup', 'gu', 'email', 'business', 'KaaamNow પર સ્વાગત છે', '{greeting}
 
 {hype}
 
-તમે એક {role} KaaamNow પર લાવ્યા છો. એ મોટો હા છે.
+કામ પોસ્ટ કરો અને તેના માટે કામદારો શોધો.
 
-અહીંથી કામ ખરેખર કરી શકે તેવા વર્કર સુધી પહોંચી શકો, અને તેમની સાથે કામ આગળ વધારી શકો.
-
-તૈયાર હો ત્યારે કામ મૂકો. હાથ જોઈએ તો {support}.
-
-{voice}
-
-{closer}
-
-પ્રેમથી,
-ટીમ KaaamNow ❤️'),
+મદદ માટે {support} પર લખો.'),
     ('order_complete', 'gu', 'whatsapp', 'worker', '🏆 બૂમ! પૂરું!', '{greeting}
 {hype}
 {job}? પૂરું. 🏆
@@ -2456,98 +3128,50 @@ KaaamNow ടീം ❤️'),
 
 પ્રેમથી,
 ટીમ KaaamNow ❤️'),
-    ('login', 'pa', 'whatsapp', 'worker', '👀 ਕੌਣ ਆਇਆ!', '{greeting}
+    ('login', 'pa', 'whatsapp', 'worker', 'ਨਵਾਂ ਸਾਈਨ-ਇਨ', '{greeting}
 {hype}
-ਤੁਹਾਡਾ {role} ਖਾਤਾ {when} ਤੇ ਜਗ ਪਿਆ।
-ਤੁਸੀਂ ਹੀ ਸੀ? ਆਓ, ਕੰਮ ਲੱਭੀਏ।
-ਤੁਸੀਂ ਨਹੀਂ ਸੀ ਤਾਂ ਛੱਡਣਾ ਨਾ। {support} ਨੂੰ ਲਿਖੋ। ਖਾਤਾ ਸੁਰੱਖਿਅਤ ਕਰਾਂਗੇ। 🛡️
-{voice}
-{closer}'),
-    ('login', 'pa', 'email', 'worker', '👀 {name}, ਕੌਣ ਆਇਆ!', '{greeting}
+{when} ਵੇਲੇ ਤੁਹਾਡੇ {role} ਖਾਤੇ ਵਿੱਚ ਸਾਈਨ-ਇਨ ਹੋਇਆ।
+ਜੇ ਤੁਸੀਂ ਸਾਈਨ-ਇਨ ਨਹੀਂ ਕੀਤਾ, ਤਾਂ {support} ’ਤੇ ਲਿਖੋ। ਅਸੀਂ ਖਾਤਾ ਸੁਰੱਖਿਅਤ ਕਰਨ ਵਿੱਚ ਮਦਦ ਕਰਾਂਗੇ।'),
+    ('login', 'pa', 'email', 'worker', 'ਨਵਾਂ ਸਾਈਨ-ਇਨ', '{greeting}
 
 {hype}
 
-ਤੁਹਾਡਾ {role} ਖਾਤਾ {when} ਤੇ ਜਗ ਪਿਆ।
+{when} ਵੇਲੇ ਤੁਹਾਡੇ {role} ਖਾਤੇ ਵਿੱਚ ਸਾਈਨ-ਇਨ ਹੋਇਆ।
 
-ਜੇ ਤੁਸੀਂ ਹੀ ਸੀ ਤਾਂ ਮੁੜ ਜੀ ਆਇਆਂ ਨੂੰ। ਨਵਾਂ ਕੰਮ ਬਾਹਰ ਹੈ, ਅੱਜ ਹਾਲੇ ਵੀ ਵਧੀਆ ਹੋ ਸਕਦਾ ਹੈ।
-
-ਜੇ ਤੁਸੀਂ ਨਹੀਂ ਸੀ ਤਾਂ ਅਣਡਿੱਠਾ ਨਾ ਕਰੋ। {support} ਨੂੰ ਲਿਖੋ। ਖਾਤਾ ਸੁਰੱਖਿਅਤ ਕਰਨ ਵਿੱਚ ਮਦਦ ਕਰਾਂਗੇ। 🛡️
-
-{voice}
-
-{closer}
-
-ਪਿਆਰ ਸਹਿਤ,
-ਟੀਮ KaaamNow ❤️'),
-    ('login', 'pa', 'whatsapp', 'business', '👀 ਟੀਮ ਤੁਹਾਨੂੰ ਯਾਦ ਕਰ ਰਹੀ ਸੀ!', '{greeting}
+ਜੇ ਤੁਸੀਂ ਸਾਈਨ-ਇਨ ਨਹੀਂ ਕੀਤਾ, ਤਾਂ {support} ’ਤੇ ਲਿਖੋ। ਅਸੀਂ ਖਾਤਾ ਸੁਰੱਖਿਅਤ ਕਰਨ ਵਿੱਚ ਮਦਦ ਕਰਾਂਗੇ।'),
+    ('login', 'pa', 'whatsapp', 'business', 'ਨਵਾਂ ਸਾਈਨ-ਇਨ', '{greeting}
 {hype}
-ਤੁਹਾਡਾ {role} ਖਾਤਾ {when} ਤੇ ਜਗ ਪਿਆ।
-ਤੁਸੀਂ ਹੀ ਸੀ? ਵਰਕਰ ਅਤੇ ਕੰਮ ਉੱਥੇ ਹੀ ਉਡੀਕ ਰਹੇ ਹਨ।
-ਤੁਸੀਂ ਨਹੀਂ ਸੀ ਤਾਂ {support} ਨੂੰ ਲਿਖੋ। ਖਾਤਾ ਸੁਰੱਖਿਅਤ ਕਰਾਂਗੇ। 🛡️
-{voice}
-{closer}'),
-    ('login', 'pa', 'email', 'business', '👀 {name}, ਟੀਮ ਤੁਹਾਨੂੰ ਯਾਦ ਕਰ ਰਹੀ ਸੀ!', '{greeting}
+{when} ਵੇਲੇ ਤੁਹਾਡੇ {role} ਖਾਤੇ ਵਿੱਚ ਸਾਈਨ-ਇਨ ਹੋਇਆ।
+ਜੇ ਤੁਸੀਂ ਸਾਈਨ-ਇਨ ਨਹੀਂ ਕੀਤਾ, ਤਾਂ {support} ’ਤੇ ਲਿਖੋ। ਅਸੀਂ ਖਾਤਾ ਸੁਰੱਖਿਅਤ ਕਰਨ ਵਿੱਚ ਮਦਦ ਕਰਾਂਗੇ।'),
+    ('login', 'pa', 'email', 'business', 'ਨਵਾਂ ਸਾਈਨ-ਇਨ', '{greeting}
 
 {hype}
 
-ਤੁਹਾਡਾ {role} ਖਾਤਾ {when} ਤੇ ਜਗ ਪਿਆ।
+{when} ਵੇਲੇ ਤੁਹਾਡੇ {role} ਖਾਤੇ ਵਿੱਚ ਸਾਈਨ-ਇਨ ਹੋਇਆ।
 
-ਜੇ ਤੁਸੀਂ ਹੀ ਸੀ ਤਾਂ ਮੁੜ ਜੀ ਆਇਆਂ ਨੂੰ। ਵਰਕਰ ਅਤੇ ਜੋ ਕੰਮ ਛੱਡਿਆ ਸੀ, ਉੱਥੇ ਹੀ ਹੈ।
-
-ਜੇ ਤੁਸੀਂ ਨਹੀਂ ਸੀ ਤਾਂ ਅਣਡਿੱਠਾ ਨਾ ਕਰੋ। {support} ਨੂੰ ਲਿਖੋ। ਖਾਤਾ ਸੁਰੱਖਿਅਤ ਕਰਨ ਵਿੱਚ ਮਦਦ ਕਰਾਂਗੇ। 🛡️
-
-{voice}
-
-{closer}
-
-ਪਿਆਰ ਸਹਿਤ,
-ਟੀਮ KaaamNow ❤️'),
-    ('signup', 'pa', 'whatsapp', 'worker', '🎉 ਤੁਸੀਂ ਅੰਦਰ ਹੋ!', '{greeting}
+ਜੇ ਤੁਸੀਂ ਸਾਈਨ-ਇਨ ਨਹੀਂ ਕੀਤਾ, ਤਾਂ {support} ’ਤੇ ਲਿਖੋ। ਅਸੀਂ ਖਾਤਾ ਸੁਰੱਖਿਅਤ ਕਰਨ ਵਿੱਚ ਮਦਦ ਕਰਾਂਗੇ।'),
+    ('signup', 'pa', 'whatsapp', 'worker', 'KaaamNow ’ਤੇ ਜੀ ਆਇਆਂ ਨੂੰ', '{greeting}
 {hype}
-ਤੁਸੀਂ ਅੰਦਰ ਹੋ। {role} ਖਾਤਾ LIVE ਹੈ। 🚀
-ਆਪਣੇ ਵਰਗਾ ਕੰਮ ਝਾਤੀ ਮਾਰ ਕੇ ਵੇਖੋ।
-ਫਸੋ ਤਾਂ {support}
-{voice}
-{closer}'),
-    ('signup', 'pa', 'email', 'worker', '🎉 ਅਧਿਕਾਰਤ {name}, ਤੁਸੀਂ ਅੰਦਰ ਹੋ!', '{greeting}
+ਆਪਣੀ ਪਸੰਦ ਦਾ ਕੰਮ ਲੱਭੋ।
+ਮਦਦ ਲਈ {support} ’ਤੇ ਲਿਖੋ।'),
+    ('signup', 'pa', 'email', 'worker', 'KaaamNow ’ਤੇ ਜੀ ਆਇਆਂ ਨੂੰ', '{greeting}
 
 {hype}
 
-ਤੁਸੀਂ KaaamNow ਪਰਿਵਾਰ ਵਿੱਚ {role} ਬਣ ਕੇ ਆਏ ਹੋ।
+ਆਪਣੀ ਪਸੰਦ ਦਾ ਕੰਮ ਲੱਭੋ।
 
-ਖਾਤਾ ਚਾਲੂ ਹੈ। ਵੇਖਣ ਲਈ ਕੰਮ, ਨਵੇਂ ਲੋਕ, ਅਤੇ ਦਿਨ ਨੂੰ ਯਾਦ ਰੱਖਣ ਦਾ ਮੌਕਾ ਹੈ।
-
-ਹਜੇ ਕਿਸ ਦੀ ਉਡੀਕ? ਆਲੇ-ਦੁਆਲੇ ਵੇਖੋ। ਫਸੋ ਤਾਂ {support} ਨੂੰ ਲਿਖੋ।
-
-{voice}
-
-{closer}
-
-ਪਿਆਰ ਸਹਿਤ,
-ਟੀਮ KaaamNow ❤️'),
-    ('signup', 'pa', 'whatsapp', 'business', '🎉 ਬਿਜ਼ਨਸ ਅੰਦਰ ਆ ਗਿਆ!', '{greeting}
+ਮਦਦ ਲਈ {support} ’ਤੇ ਲਿਖੋ।'),
+    ('signup', 'pa', 'whatsapp', 'business', 'KaaamNow ’ਤੇ ਜੀ ਆਇਆਂ ਨੂੰ', '{greeting}
 {hype}
-{role} ਖਾਤਾ LIVE ਹੈ। 🚀
-ਕੰਮ ਤਿਆਰ ਹੋਵੇ ਤਾਂ ਵਰਕਰ ਇੱਕ ਟੈਪ ਦੂਰ ਹੈ।
-ਫਸੋ ਤਾਂ {support}
-{voice}
-{closer}'),
-    ('signup', 'pa', 'email', 'business', '🎉 {name}, ਬਿਜ਼ਨਸ ਅੰਦਰ ਆ ਗਿਆ!', '{greeting}
+ਕੰਮ ਪੋਸਟ ਕਰੋ ਅਤੇ ਉਸ ਲਈ ਵਰਕਰ ਲੱਭੋ।
+ਮਦਦ ਲਈ {support} ’ਤੇ ਲਿਖੋ।'),
+    ('signup', 'pa', 'email', 'business', 'KaaamNow ’ਤੇ ਜੀ ਆਇਆਂ ਨੂੰ', '{greeting}
 
 {hype}
 
-ਤੁਸੀਂ ਇੱਕ {role} KaaamNow ਤੇ ਲਿਆਏ ਹੋ। ਇਹ ਵੱਡਾ ਹਾਂ ਹੈ।
+ਕੰਮ ਪੋਸਟ ਕਰੋ ਅਤੇ ਉਸ ਲਈ ਵਰਕਰ ਲੱਭੋ।
 
-ਇੱਥੋਂ ਉਹਨਾਂ ਵਰਕਰ ਤੱਕ ਪਹੁੰਚ ਸਕਦੇ ਹੋ ਜੋ ਕੰਮ ਸੱਚਮੁੱਚ ਕਰ ਸਕਦੇ ਹਨ, ਅਤੇ ਉਹਨਾਂ ਨਾਲ ਕੰਮ ਅੱਗੇ ਵਧਾ ਸਕਦੇ ਹੋ।
-
-ਤਿਆਰ ਹੋਵੋ ਤਾਂ ਕੰਮ ਪਾਓ। ਹੱਥ ਚਾਹੀਦਾ ਹੋਵੇ ਤਾਂ {support}।
-
-{voice}
-
-{closer}
-
-ਪਿਆਰ ਸਹਿਤ,
-ਟੀਮ KaaamNow ❤️'),
+ਮਦਦ ਲਈ {support} ’ਤੇ ਲਿਖੋ।'),
     ('order_complete', 'pa', 'whatsapp', 'worker', '🏆 ਬੂਮ! ਮੁੱਕਿਆ!', '{greeting}
 {hype}
 {job}? ਹੋ ਗਿਆ। 🏆
@@ -2594,98 +3218,50 @@ KaaamNow ടീം ❤️'),
 
 ਪਿਆਰ ਸਹਿਤ,
 ਟੀਮ KaaamNow ❤️'),
-    ('login', 'or', 'whatsapp', 'worker', '👀 କିଏ ଆସିଛି!', '{greeting}
+    ('login', 'or', 'whatsapp', 'worker', 'ନୂଆ ସାଇନ୍-ଇନ୍', '{greeting}
 {hype}
-ତୁମର {role} ଖାତା {when}ରେ ଜଳିଗଲା।
-ତୁମେ ହେଲେ? ଆସ, କାମ ଖୋଜିବା।
-ତୁମେ ନୁହଁ କହିଲେ ଛାଡ଼ିବ ନାହିଁ। {support}କୁ ଲେଖ। ଖାତା ସୁରକ୍ଷିତ କରିବୁ। 🛡️
-{voice}
-{closer}'),
-    ('login', 'or', 'email', 'worker', '👀 {name}, କିଏ ଆସିଛି!', '{greeting}
+{when}ରେ ଆପଣଙ୍କ {role} ଆକାଉଣ୍ଟରେ ସାଇନ୍-ଇନ୍ ହୋଇଛି।
+ଆପଣ ସାଇନ୍-ଇନ୍ କରି ନଥିଲେ, {support}କୁ ଲେଖନ୍ତୁ। ଆକାଉଣ୍ଟ ସୁରକ୍ଷିତ କରିବାରେ ଆମେ ସାହାଯ୍ୟ କରିବୁ।'),
+    ('login', 'or', 'email', 'worker', 'ନୂଆ ସାଇନ୍-ଇନ୍', '{greeting}
 
 {hype}
 
-ତୁମର {role} ଖାତା {when}ରେ ଜଳିଗଲା।
+{when}ରେ ଆପଣଙ୍କ {role} ଆକାଉଣ୍ଟରେ ସାଇନ୍-ଇନ୍ ହୋଇଛି।
 
-ତୁମେ ହେଲେ ପୁଣି ସ୍ୱାଗତ। ନୂଆ କାମ ବାହାରେ ଅଛି, ଆଜି ଏବେ ବି ଭଲ ହୋଇପାରେ।
-
-ତୁମେ ନୁହଁ କହିଲେ ଅଣଦେଖା କର ନାହିଁ। {support}କୁ ଲେଖ। ଖାତା ସୁରକ୍ଷିତ କରିବାରେ ସାହାଯ୍ୟ କରିବୁ। 🛡️
-
-{voice}
-
-{closer}
-
-ଭଲପାଇ,
-ଟିମ KaaamNow ❤️'),
-    ('login', 'or', 'whatsapp', 'business', '👀 ଟିମ୍ ତୁମକୁ ମନେ କରୁଥିଲା!', '{greeting}
+ଆପଣ ସାଇନ୍-ଇନ୍ କରି ନଥିଲେ, {support}କୁ ଲେଖନ୍ତୁ। ଆକାଉଣ୍ଟ ସୁରକ୍ଷିତ କରିବାରେ ଆମେ ସାହାଯ୍ୟ କରିବୁ।'),
+    ('login', 'or', 'whatsapp', 'business', 'ନୂଆ ସାଇନ୍-ଇନ୍', '{greeting}
 {hype}
-ତୁମର {role} ଖାତା {when}ରେ ଜଳିଗଲା।
-ତୁମେ ହେଲେ? ୱର୍କର ଓ କାମ ସେଠି ଅପେକ୍ଷା କରୁଛନ୍ତି।
-ତୁମେ ନୁହଁ କହିଲେ {support}କୁ ଲେଖ। ଖାତା ସୁରକ୍ଷିତ କରିବୁ। 🛡️
-{voice}
-{closer}'),
-    ('login', 'or', 'email', 'business', '👀 {name}, ଟିମ୍ ତୁମକୁ ମନେ କରୁଥିଲା!', '{greeting}
+{when}ରେ ଆପଣଙ୍କ {role} ଆକାଉଣ୍ଟରେ ସାଇନ୍-ଇନ୍ ହୋଇଛି।
+ଆପଣ ସାଇନ୍-ଇନ୍ କରି ନଥିଲେ, {support}କୁ ଲେଖନ୍ତୁ। ଆକାଉଣ୍ଟ ସୁରକ୍ଷିତ କରିବାରେ ଆମେ ସାହାଯ୍ୟ କରିବୁ।'),
+    ('login', 'or', 'email', 'business', 'ନୂଆ ସାଇନ୍-ଇନ୍', '{greeting}
 
 {hype}
 
-ତୁମର {role} ଖାତା {when}ରେ ଜଳିଗଲା।
+{when}ରେ ଆପଣଙ୍କ {role} ଆକାଉଣ୍ଟରେ ସାଇନ୍-ଇନ୍ ହୋଇଛି।
 
-ତୁମେ ହେଲେ ପୁଣି ସ୍ୱାଗତ। ୱର୍କର ଓ ଯେଉଁ କାମ ଛାଡ଼ିଥିଲ, ସେଠି ଅଛି।
-
-ତୁମେ ନୁହଁ କହିଲେ ଅଣଦେଖା କର ନାହିଁ। {support}କୁ ଲେଖ। ଖାତା ସୁରକ୍ଷିତ କରିବାରେ ସାହାଯ୍ୟ କରିବୁ। 🛡️
-
-{voice}
-
-{closer}
-
-ଭଲପାଇ,
-ଟିମ KaaamNow ❤️'),
-    ('signup', 'or', 'whatsapp', 'worker', '🎉 ତୁମେ ଭିତରେ!', '{greeting}
+ଆପଣ ସାଇନ୍-ଇନ୍ କରି ନଥିଲେ, {support}କୁ ଲେଖନ୍ତୁ। ଆକାଉଣ୍ଟ ସୁରକ୍ଷିତ କରିବାରେ ଆମେ ସାହାଯ୍ୟ କରିବୁ।'),
+    ('signup', 'or', 'whatsapp', 'worker', 'KaaamNowକୁ ସ୍ୱାଗତ', '{greeting}
 {hype}
-ତୁମେ ଭିତରେ। {role} ଖାତା LIVE। 🚀
-ନିଜ ପାଇଁ କାମ ଉଁକି ମାରି ଦେଖ।
-ଅଟକିଲେ {support}
-{voice}
-{closer}'),
-    ('signup', 'or', 'email', 'worker', '🎉 ଅଫିସିଆଲ {name}, ତୁମେ ଭିତରେ!', '{greeting}
+ଆପଣଙ୍କ ପସନ୍ଦର କାମ ଖୋଜନ୍ତୁ।
+ସାହାଯ୍ୟ ପାଇଁ {support}କୁ ଲେଖନ୍ତୁ।'),
+    ('signup', 'or', 'email', 'worker', 'KaaamNowକୁ ସ୍ୱାଗତ', '{greeting}
 
 {hype}
 
-ତୁମେ KaaamNow ପରିବାରରେ {role} ହୋଇ ଯୋଗ ଦେଲ।
+ଆପଣଙ୍କ ପସନ୍ଦର କାମ ଖୋଜନ୍ତୁ।
 
-ଖାତା ଚାଲୁ। ଦେଖିବାକୁ କାମ, ନୂଆ ଲୋକ, ଆଉ ଦିନକୁ ମନେ ରଖିବାର ସୁଯୋଗ ଅଛି।
-
-ଆଉ କଣ ଅପେକ୍ଷା? ଚାରିପଟ ଦେଖ। ଅଟକିଲେ {support}କୁ ଲେଖ।
-
-{voice}
-
-{closer}
-
-ଭଲପାଇ,
-ଟିମ KaaamNow ❤️'),
-    ('signup', 'or', 'whatsapp', 'business', '🎉 ବିଜନେସ ଭିତରକୁ ଆସିଛି!', '{greeting}
+ସାହାଯ୍ୟ ପାଇଁ {support}କୁ ଲେଖନ୍ତୁ।'),
+    ('signup', 'or', 'whatsapp', 'business', 'KaaamNowକୁ ସ୍ୱାଗତ', '{greeting}
 {hype}
-{role} ଖାତା LIVE। 🚀
-କାମ ତିଆରି ହେଲେ ୱର୍କର ଗୋଟିଏ ଟ୍ୟାପ୍ ଦୂର।
-ଅଟକିଲେ {support}
-{voice}
-{closer}'),
-    ('signup', 'or', 'email', 'business', '🎉 {name}, ବିଜନେସ ଭିତରକୁ ଆସିଛି!', '{greeting}
+କାମ ପୋଷ୍ଟ କରନ୍ତୁ ଏବଂ ସେଥିପାଇଁ କର୍ମୀ ଖୋଜନ୍ତୁ।
+ସାହାଯ୍ୟ ପାଇଁ {support}କୁ ଲେଖନ୍ତୁ।'),
+    ('signup', 'or', 'email', 'business', 'KaaamNowକୁ ସ୍ୱାଗତ', '{greeting}
 
 {hype}
 
-ତୁମେ ଗୋଟିଏ {role} KaaamNowକୁ ଆଣିଛ। ଏହା ବଡ଼ ହଁ।
+କାମ ପୋଷ୍ଟ କରନ୍ତୁ ଏବଂ ସେଥିପାଇଁ କର୍ମୀ ଖୋଜନ୍ତୁ।
 
-ଏଠାରୁ ଯେଉଁମାନେ କାମ ସତରେ କରିପାରିବେ, ସେହି ୱର୍କର ପାଖକୁ ଯାଇପାରିବ, ଆଉ ସେମାନଙ୍କ ସହ କାମ ଆଗେଇ ପାରିବ।
-
-ତିଆରି ହେଲେ କାମ ଦିଅ। ହାତ ଲାଗିଲେ {support}।
-
-{voice}
-
-{closer}
-
-ଭଲପାଇ,
-ଟିମ KaaamNow ❤️'),
+ସାହାଯ୍ୟ ପାଇଁ {support}କୁ ଲେଖନ୍ତୁ।'),
     ('order_complete', 'or', 'whatsapp', 'worker', '🏆 ବୁମ! ସରିଲା!', '{greeting}
 {hype}
 {job}? ସରିଗଲା। 🏆
@@ -2732,98 +3308,50 @@ KaaamNow ടീം ❤️'),
 
 ଭଲପାଇ,
 ଟିମ KaaamNow ❤️'),
-    ('login', 'ur', 'whatsapp', 'worker', '👀 کون آ گیا!', '{greeting}
+    ('login', 'ur', 'whatsapp', 'worker', 'نیا سائن اِن', '{greeting}
 {hype}
-تمہارا {role} اکاؤنٹ {when} پر جاگ اٹھا۔
-تم ہی تھے؟ آؤ، کوئی کام ڈھونڈتے ہیں۔
-تم نہیں تھے تو نظرانداز نہ کرو۔ {support} کو لکھو، اکاؤنٹ محفوظ کریں گے۔ 🛡️
-{voice}
-{closer}'),
-    ('login', 'ur', 'email', 'worker', '👀 {name}، کون آ گیا!', '{greeting}
+{when} پر آپ کے {role} اکاؤنٹ میں سائن اِن ہوا۔
+اگر آپ نے سائن اِن نہیں کیا تو {support} پر لکھیں۔ ہم اکاؤنٹ محفوظ کرنے میں مدد کریں گے۔'),
+    ('login', 'ur', 'email', 'worker', 'نیا سائن اِن', '{greeting}
 
 {hype}
 
-تمہارا {role} اکاؤنٹ {when} پر جاگ اٹھا۔
+{when} پر آپ کے {role} اکاؤنٹ میں سائن اِن ہوا۔
 
-اگر تم ہی تھے تو واپسی مبارک۔ نیا کام باہر موجود ہے، اور آج اب بھی شاندار ہو سکتا ہے۔
-
-اگر تم نہیں تھے تو اسے نظرانداز نہ کرو۔ {support} کو لکھو۔ اکاؤنٹ محفوظ کرنے میں مدد کریں گے۔ 🛡️
-
-{voice}
-
-{closer}
-
-پیار کے ساتھ,
-ٹیم KaaamNow ❤️'),
-    ('login', 'ur', 'whatsapp', 'business', '👀 ٹیم تمہیں یاد کر رہی تھی!', '{greeting}
+اگر آپ نے سائن اِن نہیں کیا تو {support} پر لکھیں۔ ہم اکاؤنٹ محفوظ کرنے میں مدد کریں گے۔'),
+    ('login', 'ur', 'whatsapp', 'business', 'نیا سائن اِن', '{greeting}
 {hype}
-تمہارا {role} اکاؤنٹ {when} پر جاگ اٹھا۔
-تم ہی تھے؟ ورکر اور کام وہیں انتظار کر رہے ہیں۔
-تم نہیں تھے تو {support} کو لکھو۔ اکاؤنٹ محفوظ کریں گے۔ 🛡️
-{voice}
-{closer}'),
-    ('login', 'ur', 'email', 'business', '👀 {name}، ٹیم تمہیں یاد کر رہی تھی!', '{greeting}
+{when} پر آپ کے {role} اکاؤنٹ میں سائن اِن ہوا۔
+اگر آپ نے سائن اِن نہیں کیا تو {support} پر لکھیں۔ ہم اکاؤنٹ محفوظ کرنے میں مدد کریں گے۔'),
+    ('login', 'ur', 'email', 'business', 'نیا سائن اِن', '{greeting}
 
 {hype}
 
-تمہارا {role} اکاؤنٹ {when} پر جاگ اٹھا۔
+{when} پر آپ کے {role} اکاؤنٹ میں سائن اِن ہوا۔
 
-اگر تم ہی تھے تو واپسی مبارک۔ ورکر اور جو کام چھوڑا تھا، وہیں کھڑا ہے۔
-
-اگر تم نہیں تھے تو اسے نظرانداز نہ کرو۔ {support} کو لکھو۔ اکاؤنٹ محفوظ کرنے میں مدد کریں گے۔ 🛡️
-
-{voice}
-
-{closer}
-
-پیار کے ساتھ,
-ٹیم KaaamNow ❤️'),
-    ('signup', 'ur', 'whatsapp', 'worker', '🎉 تم اندر ہو!', '{greeting}
+اگر آپ نے سائن اِن نہیں کیا تو {support} پر لکھیں۔ ہم اکاؤنٹ محفوظ کرنے میں مدد کریں گے۔'),
+    ('signup', 'ur', 'whatsapp', 'worker', 'KaaamNow میں خوش آمدید', '{greeting}
 {hype}
-تم اندر ہو۔ {role} اکاؤنٹ LIVE ہے۔ 🚀
-اپنے لائق کام پر ایک نظر ڈالو۔
-اٹکو تو {support}
-{voice}
-{closer}'),
-    ('signup', 'ur', 'email', 'worker', '🎉 باضابطہ {name}، تم اندر ہو!', '{greeting}
+اپنی پسند کا کام تلاش کریں۔
+مدد کے لیے {support} پر لکھیں۔'),
+    ('signup', 'ur', 'email', 'worker', 'KaaamNow میں خوش آمدید', '{greeting}
 
 {hype}
 
-تم KaaamNow خاندان میں {role} بن کر آ گئے ہو۔
+اپنی پسند کا کام تلاش کریں۔
 
-اکاؤنٹ چل رہا ہے۔ دیکھنے کو کام، نئے لوگ، اور دن کو یادگار بنانے کا موقع ہے۔
-
-ابھی کس بات کا انتظار؟ ادھر ادھر دیکھو۔ اٹکو تو {support} کو لکھ دو۔
-
-{voice}
-
-{closer}
-
-پیار کے ساتھ,
-ٹیم KaaamNow ❤️'),
-    ('signup', 'ur', 'whatsapp', 'business', '🎉 بزنس اندر آ گیا!', '{greeting}
+مدد کے لیے {support} پر لکھیں۔'),
+    ('signup', 'ur', 'whatsapp', 'business', 'KaaamNow میں خوش آمدید', '{greeting}
 {hype}
-{role} اکاؤنٹ LIVE ہے۔ 🚀
-کام تیار ہو تو ورکر ایک ٹیپ دور ہے۔
-اٹکو تو {support}
-{voice}
-{closer}'),
-    ('signup', 'ur', 'email', 'business', '🎉 {name}، بزنس اندر آ گیا!', '{greeting}
+کام پوسٹ کریں اور اس کے لیے ورکر تلاش کریں۔
+مدد کے لیے {support} پر لکھیں۔'),
+    ('signup', 'ur', 'email', 'business', 'KaaamNow میں خوش آمدید', '{greeting}
 
 {hype}
 
-تم ایک {role} KaaamNow پر لے آئے۔ یہ بڑا ہاں ہے۔
+کام پوسٹ کریں اور اس کے لیے ورکر تلاش کریں۔
 
-یہاں سے ان ورکر تک پہنچ سکتے ہو جو کام سچ میں کر سکتے ہیں، اور ان کے ساتھ کام آگے بڑھا سکتے ہو۔
-
-تیار ہو تو کام ڈالو۔ ہاتھ چاہیے تو {support}۔
-
-{voice}
-
-{closer}
-
-پیار کے ساتھ,
-ٹیم KaaamNow ❤️'),
+مدد کے لیے {support} پر لکھیں۔'),
     ('order_complete', 'ur', 'whatsapp', 'worker', '🏆 بوم! ختم!', '{greeting}
 {hype}
 {job}? ہو گیا۔ 🏆

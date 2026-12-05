@@ -66,6 +66,12 @@ show_missing = true
 skip_covered = false
 precision = 1
 
+[tool.basedpyright]
+venvPath = "."
+venv = ".venv"
+pythonVersion = "3.12"
+extraPaths = ["."]
+
 [tool.ruff]
 line-length = 100
 target-version = "py312"
