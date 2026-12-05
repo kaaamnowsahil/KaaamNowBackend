@@ -7,6 +7,7 @@ from fastapi import FastAPI
 from app.routes.admin.account_action_router import router as admin_account_action_router
 from app.routes.admin.account_deletion_router import router as admin_account_deletion_router
 from app.routes.admin.admin_crud_router import router as admin_crud_router
+from app.routes.admin.admin_route_ledger_router import router as admin_route_ledger_router
 from app.routes.attendance.attendance_router import business_router as attendance_business_router
 from app.routes.attendance.attendance_router import worker_router as attendance_worker_router
 from app.routes.auth.auth_router import router as auth_router
@@ -54,6 +55,8 @@ _ROUTERS = (
     admin_override_router,
     admin_withdrawals_router,
     admin_live_work_router,
+    # Before admin_crud_router: /admin/route/* must not match /admin/{resource}/{id}.
+    admin_route_ledger_router,
     admin_crud_router,
     notifications_router,
     business_live_work_router,
