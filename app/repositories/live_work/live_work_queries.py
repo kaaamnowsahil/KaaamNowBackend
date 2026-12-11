@@ -29,7 +29,7 @@ INSERT INTO live_pricing_audit (
 VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
 """
 LIST_AUDIT = """
-SELECT * FROM live_pricing_audit ORDER BY changed_at DESC, field LIMIT $1 OFFSET $2
+SELECT * FROM live_pricing_audit ORDER BY changed_at, field LIMIT $1 OFFSET $2
 """
 COUNT_AUDIT = "SELECT count(*) FROM live_pricing_audit"
 
@@ -401,7 +401,7 @@ LEFT JOIN users u ON u.id = wp.user_id
 ADMIN_LIST_BOOKINGS = f"""
 {_ADMIN_BOOKING_SELECT}
 WHERE ($1::text IS NULL OR b.shift_status = $1)
-ORDER BY b.created_at DESC
+ORDER BY b.created_at
 LIMIT $2 OFFSET $3
 """
 ADMIN_GET_BOOKING = f"{_ADMIN_BOOKING_SELECT} WHERE b.shift_id = $1"
@@ -422,7 +422,7 @@ SELECT r.*, s.job_title FROM live_refunds r JOIN shifts s ON s.id = r.shift_id
 ADMIN_LIST_REFUNDS = f"""
 {_ADMIN_REFUND_SELECT}
 WHERE ($1::text IS NULL OR r.status = $1)
-ORDER BY r.created_at DESC
+ORDER BY r.created_at
 LIMIT $2 OFFSET $3
 """
 ADMIN_COUNT_REFUNDS = "SELECT count(*) FROM live_refunds WHERE ($1::text IS NULL OR status = $1)"

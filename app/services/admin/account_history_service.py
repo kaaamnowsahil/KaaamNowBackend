@@ -389,7 +389,7 @@ async def _worker_work(conn, user_id: UUID) -> list[CompletedWorkItem]:
         LEFT JOIN ratings r ON r.assignment_id = a.id AND r.direction = 'business_to_worker'
         WHERE wp.user_id = $1
           AND a.status IN ('checked_out', 'approved')
-        ORDER BY 1 DESC
+        ORDER BY 1
         """,
         user_id,
     )
@@ -418,7 +418,7 @@ async def _business_work(conn, user_id: UUID) -> list[CompletedWorkItem]:
         LEFT JOIN attendance_records att ON att.assignment_id = a.id
         LEFT JOIN ratings r ON r.assignment_id = a.id AND r.direction = 'business_to_worker'
         WHERE bp.user_id = $1
-        ORDER BY 1 DESC
+        ORDER BY 1
         """,
         user_id,
     )

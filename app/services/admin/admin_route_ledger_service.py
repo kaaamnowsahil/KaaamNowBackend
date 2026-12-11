@@ -157,7 +157,7 @@ async def list_payments(
             LEFT JOIN business_profiles b ON b.id = p.business_profile_id
             LEFT JOIN shifts s ON s.id = i.shift_id
             WHERE {where}
-            ORDER BY p.created_at DESC
+            ORDER BY p.created_at
             LIMIT ${limit_i} OFFSET ${offset_i}
             """,
             *args,
@@ -227,7 +227,7 @@ async def list_transfers(
             JOIN worker_profiles wp ON wp.id = w.worker_profile_id
             JOIN users u ON u.id = wp.user_id
             WHERE {where}
-            ORDER BY w.created_at DESC
+            ORDER BY w.created_at
             LIMIT ${limit_i} OFFSET ${offset_i}
             """,
             *args,
@@ -295,7 +295,7 @@ async def list_refunds(
             LEFT JOIN payments p ON p.id = r.payment_id
             LEFT JOIN business_profiles b ON b.id = p.business_profile_id
             WHERE {where}
-            ORDER BY r.created_at DESC
+            ORDER BY r.created_at
             LIMIT ${limit_i} OFFSET ${offset_i}
             """,
             *args,

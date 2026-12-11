@@ -265,8 +265,8 @@ async def shifts_by_status(conn: asyncpg.Connection) -> list[asyncpg.Record]:
     return await conn.fetch(SHIFTS_BY_STATUS)
 
 
-async def daily_shifts(conn: asyncpg.Connection) -> list[asyncpg.Record]:
-    return await conn.fetch(DAILY_SHIFTS)
+async def daily_shifts(conn: asyncpg.Connection, *, payment_provider: str) -> list[asyncpg.Record]:
+    return await conn.fetch(DAILY_SHIFTS, payment_provider)
 
 
 async def monthly_activity(

@@ -243,8 +243,9 @@ LEFT JOIN tickets t ON t.month_start = m.month_start
 ORDER BY m.month_start
 """
 
-# One row per India calendar day for the last 12 months, through today.
-# Posted = a shift left draft that day. Live = a live shift that started that day.
+# One row per India calendar day, earliest day first, for the last 12 months through today.
+# Every count is only that day. A day with no rows is 0. Nothing is carried over from another day.
+# $1 is the payment provider.
 DAILY_SHIFTS = """
 WITH bounds AS (
     SELECT (date_trunc('month', now() AT TIME ZONE 'Asia/Kolkata') - interval '11 months')::date AS start_day,
@@ -275,13 +276,114 @@ live AS (
       AND (COALESCE(started_at, starts_at) AT TIME ZONE 'Asia/Kolkata')::date BETWEEN
           (SELECT start_day FROM bounds) AND (SELECT today FROM bounds)
     GROUP BY 1
+),
+workers AS (
+    SELECT (created_at AT TIME ZONE 'Asia/Kolkata')::date AS day,
+           count(*)::int AS workers
+    FROM worker_profiles
+    WHERE (created_at AT TIME ZONE 'Asia/Kolkata')::date BETWEEN
+          (SELECT start_day FROM bounds) AND (SELECT today FROM bounds)
+    GROUP BY 1
+),
+businesses AS (
+    SELECT (created_at AT TIME ZONE 'Asia/Kolkata')::date AS day,
+           count(*)::int AS businesses
+    FROM business_profiles
+    WHERE (created_at AT TIME ZONE 'Asia/Kolkata')::date BETWEEN
+          (SELECT start_day FROM bounds) AND (SELECT today FROM bounds)
+    GROUP BY 1
+),
+cancelled AS (
+    SELECT (COALESCE(cancelled_at, updated_at) AT TIME ZONE 'Asia/Kolkata')::date AS day,
+           count(*)::int AS cancellations
+    FROM shifts
+    WHERE status = 'cancelled'
+      AND (COALESCE(cancelled_at, updated_at) AT TIME ZONE 'Asia/Kolkata')::date BETWEEN
+          (SELECT start_day FROM bounds) AND (SELECT today FROM bounds)
+    GROUP BY 1
+),
+completed AS (
+    SELECT (COALESCE(completed_at, updated_at) AT TIME ZONE 'Asia/Kolkata')::date AS day,
+           count(*)::int AS work_completed
+    FROM shifts
+    WHERE status = 'completed'
+      AND (COALESCE(completed_at, updated_at) AT TIME ZONE 'Asia/Kolkata')::date BETWEEN
+          (SELECT start_day FROM bounds) AND (SELECT today FROM bounds)
+    GROUP BY 1
+),
+open_work AS (
+    SELECT (created_at AT TIME ZONE 'Asia/Kolkata')::date AS day,
+           count(*)::int AS work_pending
+    FROM shifts
+    WHERE status IN ('draft', 'awaiting_payment', 'searching', 'open', 'filled', 'in_progress')
+      AND (created_at AT TIME ZONE 'Asia/Kolkata')::date BETWEEN
+          (SELECT start_day FROM bounds) AND (SELECT today FROM bounds)
+    GROUP BY 1
+),
+payment_counts AS (
+    SELECT (
+               CASE
+                   WHEN status = 'succeeded' THEN COALESCE(paid_at, created_at)
+                   ELSE created_at
+               END AT TIME ZONE 'Asia/Kolkata'
+           )::date AS day,
+           count(*) FILTER (WHERE status = 'succeeded')::int AS payments_succeeded,
+           count(*) FILTER (WHERE status = 'cancelled')::int AS payments_cancelled,
+           count(*) FILTER (WHERE status = 'pending')::int AS payments_pending
+    FROM payments
+    WHERE provider = $1
+      AND status IN ('succeeded', 'cancelled', 'pending')
+      AND (
+              CASE
+                  WHEN status = 'succeeded' THEN COALESCE(paid_at, created_at)
+                  ELSE created_at
+              END AT TIME ZONE 'Asia/Kolkata'
+          )::date BETWEEN (SELECT start_day FROM bounds) AND (SELECT today FROM bounds)
+    GROUP BY 1
+),
+tickets AS (
+    SELECT (
+               CASE
+                   WHEN status = 'closed' THEN COALESCE(resolved_at, updated_at)
+                   ELSE created_at
+               END AT TIME ZONE 'Asia/Kolkata'
+           )::date AS day,
+           count(*) FILTER (WHERE status = 'open')::int AS tickets_open,
+           count(*) FILTER (WHERE status = 'in_progress')::int AS tickets_in_progress,
+           count(*) FILTER (WHERE status = 'closed')::int AS tickets_closed
+    FROM support_tickets
+    WHERE (
+              CASE
+                  WHEN status = 'closed' THEN COALESCE(resolved_at, updated_at)
+                  ELSE created_at
+              END AT TIME ZONE 'Asia/Kolkata'
+          )::date BETWEEN (SELECT start_day FROM bounds) AND (SELECT today FROM bounds)
+    GROUP BY 1
 )
 SELECT to_char(d.day, 'YYYY-MM-DD') AS day,
        COALESCE(p.posted, 0) AS posted,
-       COALESCE(l.live, 0) AS live
+       COALESCE(l.live, 0) AS live,
+       COALESCE(w.workers, 0) AS workers,
+       COALESCE(b.businesses, 0) AS businesses,
+       COALESCE(c.cancellations, 0) AS cancellations,
+       COALESCE(done.work_completed, 0) AS work_completed,
+       COALESCE(open_work.work_pending, 0) AS work_pending,
+       COALESCE(pc.payments_succeeded, 0) AS payments_succeeded,
+       COALESCE(pc.payments_cancelled, 0) AS payments_cancelled,
+       COALESCE(pc.payments_pending, 0) AS payments_pending,
+       COALESCE(t.tickets_open, 0) AS tickets_open,
+       COALESCE(t.tickets_in_progress, 0) AS tickets_in_progress,
+       COALESCE(t.tickets_closed, 0) AS tickets_closed
 FROM days d
 LEFT JOIN posted p ON p.day = d.day
 LEFT JOIN live l ON l.day = d.day
+LEFT JOIN workers w ON w.day = d.day
+LEFT JOIN businesses b ON b.day = d.day
+LEFT JOIN cancelled c ON c.day = d.day
+LEFT JOIN completed done ON done.day = d.day
+LEFT JOIN open_work ON open_work.day = d.day
+LEFT JOIN payment_counts pc ON pc.day = d.day
+LEFT JOIN tickets t ON t.day = d.day
 ORDER BY d.day
 """
 

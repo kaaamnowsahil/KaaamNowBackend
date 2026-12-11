@@ -71,6 +71,17 @@ class AdminDay(BaseModel):
     day: str = Field(description="Calendar day in India, YYYY-MM-DD.")
     posted: int = Field(default=0, description="Shifts posted that day.")
     live: int = Field(default=0, description="Live shifts that started that day.")
+    workers: int = Field(default=0, description="Worker profiles created that day.")
+    businesses: int = Field(default=0, description="Business profiles created that day.")
+    cancellations: int = Field(default=0, description="Shifts cancelled that day.")
+    work_completed: int = Field(default=0, description="Shifts completed that day.")
+    work_pending: int = Field(default=0, description="Shifts still open that were created that day.")
+    payments_succeeded: int = Field(default=0, description="Succeeded payments that day.")
+    payments_cancelled: int = Field(default=0, description="Cancelled payments that day.")
+    payments_pending: int = Field(default=0, description="Pending payments that day.")
+    tickets_open: int = Field(default=0, description="Support tickets opened that day and still open.")
+    tickets_in_progress: int = Field(default=0, description="Support tickets still in progress from that day.")
+    tickets_closed: int = Field(default=0, description="Support tickets closed that day.")
 
 
 class AdminMetricsOverview(BaseModel):

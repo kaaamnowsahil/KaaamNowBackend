@@ -22,7 +22,7 @@ WHERE a.id = $1
 LIST_INVOICES = """
 SELECT invoice_kind || ' invoice (' || status || ')' AS description, total_minor,
        refund_due_minor, promo_discount_minor, issued_at
-FROM shift_invoices WHERE shift_id = $1 ORDER BY issued_at DESC
+FROM shift_invoices WHERE shift_id = $1 ORDER BY issued_at
 """
 
 LIST_CHARGES = """
@@ -30,29 +30,29 @@ SELECT party, event, fee_minor, worker_compensation_minor, business_retained_min
        created_at
 FROM cancellation_charges
 WHERE assignment_id = $1 OR (shift_id = $2 AND assignment_id IS NULL)
-ORDER BY created_at DESC
+ORDER BY created_at
 """
 
 LIST_WORKER_ENTRIES = """
 SELECT entry_type, amount_minor, description, created_at
-FROM earning_ledger_entries WHERE assignment_id = $1 ORDER BY created_at DESC
+FROM earning_ledger_entries WHERE assignment_id = $1 ORDER BY created_at
 """
 
 LIST_STRIKES = """
 SELECT weight, reason, voided_at, void_reason, created_at
-FROM worker_strikes WHERE assignment_id = $1 ORDER BY created_at DESC
+FROM worker_strikes WHERE assignment_id = $1 ORDER BY created_at
 """
 
 LIST_VOUCHERS = """
 SELECT p.code, p.is_active, p.used_count, p.valid_until, p.created_at
 FROM cancellation_charges c JOIN promo_codes p ON p.id = c.voucher_promo_id
 WHERE c.assignment_id = $1 OR (c.shift_id = $2 AND c.assignment_id IS NULL)
-ORDER BY p.created_at DESC
+ORDER BY p.created_at
 """
 
 LIST_OVERRIDES = """
 SELECT id, action, amount_minor, reason, admin_user_id, support_ticket_id, created_at
-FROM admin_overrides WHERE assignment_id = $1 ORDER BY created_at DESC
+FROM admin_overrides WHERE assignment_id = $1 ORDER BY created_at
 """
 
 SUM_WAIVABLE = """
